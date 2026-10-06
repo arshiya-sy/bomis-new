@@ -1,0 +1,207 @@
+/* InstagramSection — isolated, self-contained styles.
+   Does not touch html/body/#root or any other component's CSS. */
+
+.instagram-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden; /* scoped to this section only — never applied globally */
+  background: #0B1B3D;
+  padding-top: clamp(60px, 7vw, 90px);
+  padding-bottom: clamp(60px, 7vw, 90px);
+  isolation: isolate;
+}
+
+/* Large decorative Instagram icon — fixed, never part of the moving
+   track, partially cropped by the left edge. Sits ABOVE the photo
+   strip so photos can visually travel behind it. */
+.instagram-fixed-icon {
+  position: absolute;
+  top: 50%;
+  left: clamp(-90px, -7vw, -40px);
+  transform: translateY(-52%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.instagram-fixed-icon__svg {
+  width: clamp(190px, 18vw, 300px);
+  height: auto;
+  color: #EF4444;
+  opacity: 0.92;
+  display: block;
+}
+
+/* Marquee viewport */
+.instagram-marquee-viewport {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+.instagram-track {
+  display: flex;
+  width: max-content;
+  animation: instagram-marquee 35s linear infinite;
+  will-change: transform;
+}
+
+.instagram-marquee-viewport:hover .instagram-track,
+.instagram-marquee-viewport:focus-within .instagram-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instagram-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes instagram-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.instagram-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: clamp(16px, 1.8vw, 24px);
+  padding-left: clamp(120px, 12vw, 220px);
+  padding-right: clamp(8px, 0.9vw, 12px);
+}
+
+/* Individual photo card — always sharp, clickable, clean by default */
+.instagram-card {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(270px, 25vw, 390px);
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.instagram-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: none;
+  opacity: 1;
+}
+
+/* Hover overlay — appears only on the individual hovered photo */
+.instagram-card__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 20px;
+  background: linear-gradient(
+    to top,
+    rgba(11, 27, 61, 0.88),
+    rgba(11, 27, 61, 0.15)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.instagram-card:hover .instagram-card__overlay,
+.instagram-card:focus-visible .instagram-card__overlay {
+  opacity: 1;
+}
+
+.instagram-card__icon {
+  width: 26px;
+  height: 26px;
+  color: #EF4444;
+  transform: translateY(8px);
+  transition: transform 0.3s ease;
+}
+
+.instagram-card__text {
+  display: flex;
+  flex-direction: column;
+  color: #FFFFFF;
+  transform: translateY(8px);
+  transition: transform 0.3s ease;
+}
+
+.instagram-card:hover .instagram-card__icon,
+.instagram-card:focus-visible .instagram-card__icon,
+.instagram-card:hover .instagram-card__text,
+.instagram-card:focus-visible .instagram-card__text {
+  transform: translateY(0);
+}
+
+.instagram-card__text-small {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.instagram-card__text-large {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+}
+
+.instagram-card:focus-visible {
+  outline: 2px solid #FAFAF8;
+  outline-offset: 3px;
+}
+
+/* Touch devices: small always-visible icon instead of the hover overlay */
+.instagram-card__touch-icon {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .instagram-card__touch-icon {
+    display: block;
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 22px;
+    height: 22px;
+    padding: 5px;
+    box-sizing: content-box;
+    color: #FFFFFF;
+    background: rgba(11, 27, 61, 0.55);
+    border-radius: 50%;
+  }
+}
+
+/* Mobile sizing */
+@media (max-width: 640px) {
+  .instagram-fixed-icon__svg {
+    width: clamp(110px, 30vw, 160px);
+    opacity: 0.55;
+  }
+
+  .instagram-fixed-icon {
+    left: -14vw;
+  }
+
+  .instagram-group {
+    padding-left: 20vw;
+    gap: 14px;
+  }
+
+  .instagram-card {
+    width: 62vw;
+  }
+}

@@ -1,0 +1,853 @@
+.purpose-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background: #fafaf8;
+    color: #0b1b3d;
+  }
+
+  .purpose-container {
+    position: relative;
+    z-index: 2;
+
+    width: min(1400px, 100%);
+    margin: 0 auto;
+
+    padding:
+      clamp(90px, 11vh, 140px)
+      clamp(30px, 6vw, 90px)
+      clamp(60px, 8vh, 100px);
+  }
+
+
+  /* ─────────────────────────────
+     BACKGROUND TEXT
+  ───────────────────────────── */
+
+  .purpose-watermark {
+    position: absolute;
+
+    right: -2vw;
+    top: 47%;
+
+    transform: translateY(-50%) rotate(-90deg);
+
+    color: rgba(11, 42, 91, 0.025);
+
+    font-size: clamp(8rem, 18vw, 20rem);
+    font-weight: 900;
+
+    letter-spacing: -0.07em;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+    user-select: none;
+  }
+
+
+  /* ─────────────────────────────
+     EYEBROW
+  ───────────────────────────── */
+
+  .purpose-eyebrow {
+    margin-bottom: 22px;
+
+    color: #ef4444;
+
+    font-size: 0.72rem;
+    font-weight: 800;
+
+    letter-spacing: 0.24em;
+  }
+
+
+  /* ─────────────────────────────
+     HEADING
+  ───────────────────────────── */
+
+  .purpose-heading {
+    max-width: 1100px;
+
+    margin: 0;
+
+    color: #0b1b3d;
+
+    font-size: clamp(3.2rem, 6vw, 6.7rem);
+    font-weight: 800;
+
+    line-height: 0.96;
+
+    letter-spacing: -0.055em;
+  }
+
+  .purpose-heading span {
+    color: #0b2a5b;
+  }
+
+
+  /* Small red accent */
+  .purpose-accent {
+    width: 76px;
+    height: 5px;
+
+    margin-top: 34px;
+
+    border-radius: 100px;
+
+    background: #ef4444;
+  }
+
+
+  /* ─────────────────────────────
+     COPY
+  ───────────────────────────── */
+
+  .purpose-copy {
+    max-width: 950px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: clamp(30px, 5vw, 70px);
+
+    margin-top: clamp(45px, 6vh, 70px);
+  }
+
+  .purpose-copy p {
+    margin: 0;
+
+    color: #4a5261;
+
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+
+    line-height: 1.75;
+  }
+
+  .purpose-copy strong {
+    color: #0b1b3d;
+
+    font-weight: 700;
+  }
+
+
+  /* ─────────────────────────────────────────────────────────────
+     VISUAL: doodles + overlapping student photographs + clouds
+
+     Everything in here lives inside one relatively-positioned block
+     so the doodle/notes layers, the photo composition and the cloud
+     silhouette all share the same coordinate space. Nothing here is
+     absolutely positioned against the whole section, so it can never
+     reach into Sections 1/3/4.
+  ───────────────────────────────────────────────────────────── */
+
+  .purpose-visual {
+    position: relative;
+    margin-top: clamp(20px, 3vh, 40px);
+  }
+
+
+  /* ---- doodles + handwritten notes layer ---- */
+
+  .purpose-doodles,
+  .purpose-notes {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+  }
+
+  .purpose-doodles {
+    z-index: 6;
+  }
+
+  .purpose-notes {
+    z-index: 7;
+  }
+
+  .doodle {
+    position: absolute;
+
+    opacity: 0.9;
+  }
+
+  .doodle--navy { color: #0b1b3d; }
+  .doodle--red { color: #ef4444; }
+  .doodle--yellow { color: #f5b83d; }
+  .doodle--sky { color: #7cc2f2; }
+
+  .doodle--pencil {
+    top: 0%;
+    left: 3%;
+
+    width: clamp(30px, 3.6vw, 44px);
+
+    transform: rotate(-10deg);
+  }
+
+  .doodle--book {
+    top: 4%;
+    right: 5%;
+
+    width: clamp(34px, 4.2vw, 52px);
+
+    transform: rotate(6deg);
+  }
+
+  .doodle--plane {
+    top: 20%;
+    right: 0%;
+
+    width: clamp(28px, 3.6vw, 42px);
+
+    transform: rotate(6deg);
+  }
+
+  .doodle--arrow {
+    top: 1%;
+    left: 34%;
+
+    width: clamp(34px, 4.4vw, 52px);
+
+    transform: rotate(-4deg);
+  }
+
+  .doodle--bulb {
+    top: 32%;
+    left: 0%;
+
+    width: clamp(24px, 3vw, 36px);
+
+    transform: rotate(-3deg);
+  }
+
+  .doodle--sparkle-a {
+    top: 10%;
+    left: 21%;
+
+    width: clamp(16px, 1.8vw, 22px);
+  }
+
+  .doodle--sparkle-b {
+    bottom: 30%;
+    right: 15%;
+
+    width: clamp(13px, 1.5vw, 18px);
+  }
+
+  .doodle--stars {
+    top: 2%;
+    left: 48%;
+
+    width: clamp(38px, 4.6vw, 54px);
+  }
+
+  .doodle--squiggle {
+    bottom: 33%;
+    left: 4%;
+
+    width: clamp(46px, 5.6vw, 74px);
+  }
+
+  .doodle--sun {
+    bottom: 24%;
+    right: 3%;
+
+    width: clamp(28px, 3.4vw, 40px);
+  }
+
+  /* Only 1-2 doodles get extremely subtle idle motion, and only once the
+     entrance animation has already finished (the same timeline that fades
+     them in also owns their opacity, so a pure transform keyframe layers
+     cleanly on top). */
+  @media (prefers-reduced-motion: no-preference) {
+    .doodle--plane.doodle--idle {
+      animation: doodle-float 5s ease-in-out infinite;
+    }
+
+    .doodle--sparkle-a.doodle--idle {
+      animation: doodle-pulse 3.2s ease-in-out infinite;
+    }
+  }
+
+  @keyframes doodle-float {
+    0%, 100% { margin-top: 0; }
+    50% { margin-top: -6px; }
+  }
+
+  @keyframes doodle-pulse {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+  }
+
+
+  /* ---- handwritten annotations ---- */
+
+  .purpose-note {
+    position: absolute;
+
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-weight: 600;
+
+    font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+
+    white-space: nowrap;
+  }
+
+  .purpose-note--1 {
+    top: 6%;
+    left: 6%;
+
+    color: #0b1b3d;
+
+    transform: rotate(-6deg);
+  }
+
+  .purpose-note--2 {
+    bottom: 40%;
+    right: 8%;
+
+    color: #ef4444;
+
+    transform: rotate(4deg);
+  }
+
+
+  /* ---- overlapping student photographs ---- */
+
+  .purpose-photos {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: min(760px, 88%);
+    margin: 0 auto;
+  }
+
+  .purpose-photo {
+    position: relative;
+
+    margin: 0;
+
+    aspect-ratio: 4 / 5;
+
+    border-radius: 22px;
+    overflow: hidden;
+
+    background: #eef0f4;
+
+    box-shadow: 0 18px 50px rgba(11, 27, 61, 0.1);
+  }
+
+  .purpose-photo img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+  }
+
+  .purpose-photo--left {
+    width: 29%;
+
+    margin-right: -9%;
+
+    transform: rotate(-6deg);
+
+    z-index: 1;
+  }
+
+  .purpose-photo--right {
+    width: 29%;
+
+    margin-left: -9%;
+
+    transform: rotate(6deg);
+
+    z-index: 1;
+  }
+
+  .purpose-photo--center {
+    width: 40%;
+
+    border-radius: 26px;
+
+    z-index: 2;
+  }
+
+
+  /* ---- clouds ----
+
+     A flat gradient base plus several overlapping rounded "lobes" of
+     varying size/height create an organic (not repetitive) silhouette.
+     The whole layer sits in normal flow directly under the photos, with
+     a negative margin-top pulling it up so it overlaps the bottom edge
+     of the photographs, exactly as requested — no absolute positioning
+     needed, so there's no risk of it drifting outside the section. */
+
+  .purpose-clouds {
+    position: relative;
+    z-index: 4;
+
+    width: 100%;
+    height: clamp(130px, 15vw, 190px);
+
+    margin-top: clamp(-56px, -7vw, -38px);
+
+    pointer-events: none;
+  }
+
+  .cloud-base,
+  .cloud-lobe {
+    position: absolute;
+
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f3f7ff 40%,
+      #f4f0ff 70%,
+      #ffffff 100%
+    );
+  }
+
+  .cloud-base {
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 52%;
+
+    border-radius: 40% 40% 0 0 / 100% 100% 0 0;
+
+    box-shadow: 0 -10px 35px rgba(11, 27, 61, 0.05);
+  }
+
+  .cloud-lobe {
+    border-radius: 50%;
+  }
+
+  .cloud-lobe--1 { left: 1%;  width: 19%; height: 68%;  bottom: 8%; }
+  .cloud-lobe--2 { left: 13%; width: 25%; height: 100%; bottom: 0%; }
+  .cloud-lobe--3 { left: 29%; width: 17%; height: 58%;  bottom: 12%; }
+  .cloud-lobe--4 { left: 40%; width: 24%; height: 96%;  bottom: 2%; }
+  .cloud-lobe--5 { left: 57%; width: 19%; height: 64%;  bottom: 10%; }
+  .cloud-lobe--6 { left: 68%; width: 25%; height: 100%; bottom: 0%; }
+  .cloud-lobe--7 { left: 84%; width: 18%; height: 66%;  bottom: 7%; }
+
+
+  /* ─────────────────────────────
+     STATS
+  ───────────────────────────── */
+
+  .purpose-stats {
+    position: relative;
+    z-index: 3;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    margin-top: clamp(10px, 3.5vh, 40px);
+
+    padding-top: clamp(10px, 5vh, 55px);
+
+    /* border-top: 1px solid rgba(11, 27, 61, 0.15); */
+  }
+
+  .purpose-stat {
+    position: relative;
+
+    padding: 0 clamp(15px, 3vw, 45px);
+  }
+
+  .purpose-stat:first-child {
+    padding-left: 0;
+  }
+
+  .purpose-stat:not(:last-child)::after {
+    content: '';
+
+    position: absolute;
+
+    top: 4px;
+    right: 0;
+
+    width: 1px;
+    height: 75px;
+
+    background: rgba(11, 27, 61, 0.12);
+  }
+
+
+  /* NUMBER */
+
+  .purpose-stat__number {
+    color: #0b1b3d;
+
+    font-size: clamp(2.8rem, 4.7vw, 5.5rem);
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -0.055em;
+  }
+
+
+  /* LABEL */
+
+  .purpose-stat__label {
+    margin-top: 12px;
+
+    color: #ef4444;
+
+    font-size: 0.7rem;
+    font-weight: 800;
+
+    letter-spacing: 0.2em;
+  }
+
+
+  /* ─────────────────────────────
+     TABLET
+  ───────────────────────────── */
+
+  @media (max-width: 900px) {
+
+    .purpose-section {
+      min-height: auto;
+    }
+
+    .purpose-copy {
+      grid-template-columns: 1fr;
+
+      max-width: 700px;
+
+      gap: 22px;
+    }
+
+    .purpose-stats {
+      grid-template-columns: repeat(2, 1fr);
+
+      gap: 45px 0;
+    }
+
+    .purpose-stat:nth-child(2)::after {
+      display: none;
+    }
+
+    .purpose-stat:nth-child(3) {
+      padding-left: 0;
+    }
+
+    .purpose-watermark {
+      display: none;
+    }
+
+    .purpose-photos {
+      width: 90%;
+    }
+
+    .doodle--book,
+    .doodle--arrow {
+      display: none;
+    }
+  }
+
+  /* ---------------------------------------------------------------
+   Playful school doodles — opening scene only
+   --------------------------------------------------------------- */
+   .curiosity-doodle--book {
+    bottom: 16%;
+    left: 9%;
+    font-size: clamp(32px, 3vw, 50px);
+    transform: rotate(-8deg);
+  }
+  
+  .curiosity-doodle--pencil {
+    bottom: 12%;
+    right: 12%;
+    font-size: clamp(35px, 3.5vw, 55px);
+    transform: rotate(18deg);
+  }
+  
+  .curiosity-doodle--star {
+    top: 14%;
+    left: 42%;
+    color: #f5b83d;
+    font-size: clamp(30px, 3vw, 48px);
+    transform: rotate(12deg);
+  }
+  
+  .curiosity-doodle--math {
+    bottom: 25%;
+    left: 25%;
+    color: #7cc2f2;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 600;
+    transform: rotate(-8deg);
+  }
+  
+  .curiosity-doodle--abc {
+    top: 20%;
+    right: 28%;
+    color: #ef4444;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 700;
+    transform: rotate(8deg);
+  }
+  
+  .curiosity-doodle--idea {
+    bottom: 18%;
+    left: 48%;
+    color: #0b1b3d;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(22px, 2.2vw, 34px);
+    font-weight: 600;
+    transform: rotate(-5deg);
+  }
+.curiosity-doodles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+}
+
+.curiosity-doodle {
+  position: absolute;
+}
+
+.curiosity-doodle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* LIGHTBULB — upper left */
+
+.curiosity-doodle--bulb {
+  top: 15%;
+  left: 10%;
+
+  width: clamp(38px, 4vw, 65px);
+
+  color: #f5b83d;
+
+  transform: rotate(-8deg);
+}
+
+
+/* PAPER PLANE — upper right */
+
+.curiosity-doodle--plane {
+  top: 18%;
+  right: 10%;
+
+  width: clamp(45px, 5vw, 75px);
+
+  color: #7cc2f2;
+
+  transform: rotate(10deg);
+}
+
+
+/* RED SPARKLE */
+
+.curiosity-doodle--sparkle-one {
+  top: 29%;
+  left: 20%;
+
+  width: clamp(22px, 2.5vw, 36px);
+
+  color: #ef4444;
+
+  transform: rotate(8deg);
+}
+
+
+/* BLUE SPARKLE */
+
+.curiosity-doodle--sparkle-two {
+  bottom: 24%;
+  right: 18%;
+
+  width: clamp(18px, 2vw, 30px);
+
+  color: #7cc2f2;
+
+  transform: rotate(-12deg);
+}
+
+
+/* LOOPING ARROW */
+
+.curiosity-doodle--arrow {
+  bottom: 16%;
+  left: 11%;
+
+  width: clamp(55px, 6vw, 90px);
+
+  color: #0b1b3d;
+
+  transform: rotate(-10deg);
+}
+
+
+/* SQUIGGLE */
+
+.curiosity-doodle--squiggle {
+  bottom: 13%;
+  right: 9%;
+
+  width: clamp(70px, 7vw, 110px);
+
+  color: #f5b83d;
+
+  transform: rotate(-5deg);
+}
+
+
+  /* ─────────────────────────────
+     MOBILE
+  ───────────────────────────── */
+  
+  .curiosity-doodle--arrow,
+.curiosity-doodle--squiggle,
+.curiosity-doodle--sparkle-two,
+.curiosity-note--two {
+  display: none;
+}
+
+.curiosity-doodle--bulb {
+  top: 15%;
+  left: 7%;
+}
+
+.curiosity-doodle--plane {
+  top: 18%;
+  right: 7%;
+}
+
+.curiosity-note--one {
+  top: 27%;
+  right: 8%;
+}
+
+  @media (max-width: 600px) {
+
+    .purpose-container {
+      padding:
+        80px
+        22px
+        60px;
+    }
+
+    .purpose-heading {
+      font-size: clamp(2.7rem, 13vw, 4rem);
+
+      line-height: 1;
+    }
+
+    .purpose-heading br {
+      display: none;
+    }
+
+    .purpose-accent {
+      margin-top: 25px;
+
+      width: 55px;
+      height: 4px;
+    }
+
+    .purpose-copy {
+      margin-top: 38px;
+    }
+
+    .purpose-copy p {
+      font-size: 0.98rem;
+
+      line-height: 1.7;
+    }
+
+    .purpose-visual {
+      margin-top: 40px;
+    }
+
+    .purpose-photos {
+      width: 92%;
+    }
+
+    .purpose-photo--left {
+      width: 33%;
+      margin-right: -13%;
+    }
+
+    .purpose-photo--right {
+      width: 33%;
+      margin-left: -13%;
+    }
+
+    .purpose-photo--center {
+      width: 46%;
+    }
+
+    .purpose-clouds {
+      height: clamp(90px, 24vw, 130px);
+
+      margin-top: clamp(-42px, -11vw, -28px);
+    }
+
+    .doodle--book,
+    .doodle--arrow,
+    .doodle--stars,
+    .doodle--squiggle,
+    .doodle--sparkle-b {
+      display: none;
+    }
+
+    .purpose-note--2 {
+      display: none;
+    }
+
+    .purpose-stats {
+      margin-top: 55px;
+
+      padding-top: 35px;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 40px 20px;
+    }
+
+    .purpose-stat {
+      padding: 0;
+    }
+
+    .purpose-stat::after {
+      display: none;
+    }
+
+    .purpose-stat__number {
+      font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .purpose-stat__label {
+      margin-top: 8px;
+
+      font-size: 0.62rem;
+
+      letter-spacing: 0.14em;
+    }
+  }

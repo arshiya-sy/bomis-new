@@ -1,0 +1,562 @@
+/* ─────────────────────────────────────────────────────────────
+   NEP SECTION — plain warm-white background; the carousel cards
+   carry all of the colour. Matches the site's existing tokens:
+   background #fafaf8, navy #0b1b3d, red #ef4444, Inter typeface.
+───────────────────────────────────────────────────────────── */
+
+.nep-section {
+  position: relative;
+  width: 100%;
+  background: #fafaf8;
+  color: #0b1b3d;
+
+  /* Reduced overall vertical space */
+  padding: clamp(50px, 7vh, 80px) 0 clamp(45px, 6vh, 70px);
+
+  overflow: hidden;
+}
+
+.nep-container {
+  position: relative;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(22px, 6vw, 90px);
+}
+
+/* ── Heading + intro copy sit directly on the plain background ── */
+
+.nep-eyebrow {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #ef4444;
+  margin-bottom: 14px;
+}
+
+.nep-heading {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+
+  /* Slightly smaller heading */
+  font-size: clamp(1.8rem, 3.7vw, 2.8rem);
+
+  color: #0b1b3d;
+  max-width: 18ch;
+
+  /* Slightly less gap */
+  margin-bottom: 14px;
+}
+
+.nep-intro {
+  font-family: 'Inter', system-ui, sans-serif;
+
+  /* Thin instead of bold */
+  font-weight: 400;
+
+  /* Smaller paragraph */
+  font-size: clamp(0.84rem, 1vw, 0.96rem);
+
+  line-height: 1.55;
+
+  /* Dark text instead of red */
+  color: #263247;
+
+  max-width: 980px;
+
+  /* Less space before carousel */
+  margin-bottom: clamp(25px, 4vh, 40px);
+}
+
+/* ── Carousel shell ── */
+
+.nep-carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  /* Slightly shorter carousel */
+  height: clamp(290px, 38vw, 410px);
+}
+
+.nep-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Cards ──
+   Every card shares one base box; GSAP drives xPercent/yPercent/
+   x/y/scale/rotation/opacity/zIndex on top of this to place it at
+   center / left / right / far-left / far-right / hidden. */
+
+.nep-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(250px, 30vw, 420px);
+  min-height: clamp(200px, 22vw, 268px);
+  border-radius: 22px;
+  padding: clamp(22px, 2.4vw, 32px) clamp(24px, 2.6vw, 34px);
+  box-shadow: 0 18px 40px rgba(11, 27, 61, 0.16);
+  cursor: pointer;
+  will-change: transform, opacity;
+  display: flex;
+  flex-direction: column;
+}
+
+.nep-card__badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nep-card__badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nep-card__title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  padding-right: 40px;
+}
+
+.nep-card__tag {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+
+.nep-card__rule {
+  height: 1px;
+  width: 100%;
+  margin-bottom: 14px;
+  background: currentColor;
+  opacity: 0.16;
+}
+
+.nep-card__body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+/* Card colour themes — existing BOMIS palette. */
+
+.nep-card--navy {
+  background: #0b1b3d;
+  color: #ffffff;
+}
+.nep-card--navy .nep-card__badge {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.nep-card--red {
+  background: #ef4444;
+  color: #ffffff;
+}
+.nep-card--red .nep-card__badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.nep-card--cream {
+  background: #efe9dc;
+  color: #0b1b3d;
+}
+.nep-card--cream .nep-card__badge {
+  background: rgba(11, 27, 61, 0.08);
+  color: #0b1b3d;
+}
+
+.nep-card--blush {
+  background: #fadcdc;
+  color: #0b1b3d;
+}
+.nep-card--blush .nep-card__badge {
+  background: rgba(11, 27, 61, 0.08);
+  color: #0b1b3d;
+}
+
+.nep-card--mint {
+  background: #dcebdf;
+  color: #0b1b3d;
+}
+.nep-card--mint .nep-card__badge {
+  background: rgba(11, 27, 61, 0.08);
+  color: #0b1b3d;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   NEP HAND-DRAWN DOODLES
+───────────────────────────────────────────────────────────── */
+
+.nep-doodle {
+  position: absolute;
+  z-index: 2;
+
+  pointer-events: none;
+
+  opacity: 0.95;
+}
+
+.nep-doodle svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* Yellow star — left side */
+
+.nep-doodle--star {
+  width: 55px;
+  height: 55px;
+
+  top: 23%;
+  left: 3%;
+
+  color: #f5b536;
+
+  transform: rotate(-10deg);
+}
+
+
+/* Red little lines beside heading */
+
+.nep-doodle--heading-burst {
+  width: 45px;
+  height: 45px;
+
+  top: 8%;
+  left: 2%;
+
+  color: #ef4444;
+
+  transform: rotate(-40deg);
+}
+
+
+/* Red looping line — upper right */
+
+.nep-doodle--loop {
+  width: 105px;
+  height: 65px;
+
+  top: 9%;
+  right: 4%;
+
+  color: #ef4444;
+
+  transform: rotate(5deg);
+}
+
+
+/* Small navy burst around carousel */
+
+.nep-doodle--left-burst {
+  width: 42px;
+  height: 42px;
+
+  top: 55%;
+  left: 5%;
+
+  color: #0b1b3d;
+
+  transform: rotate(-55deg);
+}
+
+
+/* Navy squiggle underneath cards */
+
+.nep-doodle--squiggle {
+  width: 105px;
+  height: 55px;
+
+  bottom: 8%;
+  left: 18%;
+
+  color: #0b1b3d;
+
+  transform: rotate(7deg);
+}
+
+
+/* Small red star near lower right */
+
+.nep-doodle--spark {
+  width: 42px;
+  height: 42px;
+
+  bottom: 10%;
+  right: 14%;
+
+  color: #ef4444;
+
+  transform: rotate(15deg);
+}
+
+
+/* Yellow/red curved arrow */
+
+.nep-doodle--arrow {
+  width: 95px;
+  height: 65px;
+
+  top: 28%;
+  right: 5%;
+
+  color: #f5b536;
+
+  transform: rotate(10deg);
+}
+
+
+/* Gentle playful movement */
+
+@keyframes nepDoodleFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--doodle-rotation, 0deg));
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(var(--doodle-rotation, 0deg));
+  }
+}
+
+.nep-doodle--star {
+  --doodle-rotation: -10deg;
+  animation: nepDoodleFloat 5s ease-in-out infinite;
+}
+
+.nep-doodle--loop {
+  --doodle-rotation: 5deg;
+  animation: nepDoodleFloat 6s ease-in-out infinite;
+}
+
+.nep-doodle--spark {
+  --doodle-rotation: 15deg;
+  animation: nepDoodleFloat 4.5s ease-in-out infinite;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  .nep-doodle--star {
+    left: 1%;
+  }
+
+  .nep-doodle--loop {
+    right: 1%;
+  }
+
+  .nep-doodle--arrow {
+    display: none;
+  }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 639px) {
+
+  /* Keep mobile cleaner */
+
+  .nep-doodle--star {
+    width: 34px;
+    height: 34px;
+
+    top: 17%;
+    left: 3%;
+  }
+
+  .nep-doodle--heading-burst {
+    width: 30px;
+    height: 30px;
+
+    top: 3%;
+    left: 2%;
+  }
+
+  .nep-doodle--loop {
+    width: 60px;
+    height: 40px;
+
+    top: 4%;
+    right: 2%;
+  }
+
+  .nep-doodle--spark {
+    width: 30px;
+    height: 30px;
+
+    right: 5%;
+    bottom: 5%;
+  }
+
+  .nep-doodle--left-burst,
+  .nep-doodle--squiggle,
+  .nep-doodle--arrow {
+    display: none;
+  }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nep-doodle {
+    animation: none !important;
+  }
+
+}
+
+/* ── Arrows ── */
+
+.nep-arrow {
+  position: relative;
+  z-index: 80;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(11, 27, 61, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.nep-arrow:hover {
+  transform: translateY(-2px);
+}
+
+.nep-arrow:active {
+  transform: translateY(0);
+}
+
+.nep-arrow svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nep-arrow--prev {
+  background: #0b1b3d;
+  margin-right: clamp(6px, 2vw, 26px);
+}
+
+.nep-arrow--next {
+  background: #ef4444;
+  margin-left: clamp(6px, 2vw, 26px);
+}
+
+/* ── Progress dots ── */
+
+.nep-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  /* Reduce bottom portion of section */
+  margin-top: clamp(18px, 2.5vh, 28px);
+}
+
+.nep-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(11, 27, 61, 0.18);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nep-dot.is-active {
+  background: #ef4444;
+  transform: scale(1.35);
+}
+
+.nep-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 1023px) {
+  .nep-carousel {
+    height: clamp(300px, 54vw, 380px);
+  }
+  .nep-card {
+    width: clamp(230px, 56vw, 380px);
+    min-height: clamp(190px, 40vw, 250px);
+  }
+}
+
+@media (max-width: 639px) {
+  .nep-carousel {
+    height: clamp(280px, 78vw, 340px);
+  }
+  .nep-card {
+    width: min(84vw, 340px);
+    min-height: 232px;
+    padding: 22px 24px;
+    border-radius: 18px;
+  }
+  .nep-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .nep-arrow--prev {
+    margin-right: 2px;
+  }
+  .nep-arrow--next {
+    margin-left: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nep-card,
+  .nep-arrow {
+    transition: none;
+  }
+}

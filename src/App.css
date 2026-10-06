@@ -1,0 +1,21 @@
+.app-root {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #ffffff;
+}
+
+/* Reserves exactly one viewport in normal document flow for the hero
+   (VideoIntro + HeroUI). VideoIntro stays position: fixed for the entire
+   intro animation (unchanged), then switches to position: absolute the
+   moment it's revealed (see VideoIntro.css); HeroUI is absolute from the
+   moment it mounts. Because this wrapper is a normal block box, that
+   absolute-positioned content now occupies real space at the top of the
+   page instead of staying pinned to the viewport, so the page can scroll
+   the hero away into PurposeSection below it. */
+.hero-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}

@@ -1,0 +1,299 @@
+/* SECTION 4 — "Curiosity"
+   Isolated, additive styles. Nothing here touches selectors used by any
+   other component. Colours reuse the warm off-white / navy / red already
+   established by PurposeSection and DayAtBomis (--dab-navy, --dab-red). */
+
+.curiosity-section {
+  --cur-bg: #fafaf8;
+  --cur-navy: #0b1b3d;
+  --cur-red: #ef4444;
+  --cur-text-soft: #4a5261;
+
+  position: relative;
+  width: 100%;
+  /* Scroll distance = section height - one viewport (200vh here). The
+     timeline spends ~10% holding, ~30% zooming, then the final scene is
+     held for the last ~40%, after which the sticky stage releases. */
+  height: 300vh;
+  background: var(--cur-bg);
+}
+
+.curiosity-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate; /* own stacking context: z-index below stays local */
+  background: var(--cur-bg);
+}
+
+/* ----------------------------------------------------------------
+   Opening / zooming typography layer — sits above the final scene
+   ---------------------------------------------------------------- */
+
+.curiosity-type {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.2vw, 1.75rem);
+  padding: 0 clamp(1.25rem, 6vw, 4rem);
+  text-align: center;
+  /* Never intercept clicks meant for the final scene beneath it. */
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.curiosity-type-line {
+  margin: 0;
+  color: var(--cur-navy);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  /* 6.2vw keeps the 21-character bottom line inside the viewport at rest. */
+  font-size: clamp(2.4rem, 6.2vw, 6.5rem);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.curiosity-type-line--bottom {
+  color: var(--cur-red);
+}
+
+.curiosity-type-sub {
+  margin: 0;
+  color: var(--cur-text-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: clamp(0.7rem, 1.4vw, 0.95rem);
+  will-change: opacity, transform;
+}
+
+/* ----------------------------------------------------------------
+   Final split-screen scene — revealed from underneath the typography
+   ---------------------------------------------------------------- */
+
+.curiosity-final {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: var(--cur-bg);
+}
+
+.curiosity-final-image {
+  position: relative;
+  flex: 0 0 55%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.curiosity-final-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curiosity-final-content {
+  flex: 0 0 45%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1.75rem, 5vw, 5rem);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.curiosity-eyebrow {
+  display: inline-block;
+  margin-bottom: clamp(0.75rem, 1.6vw, 1.25rem);
+  color: var(--cur-red);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.72rem;
+}
+
+.curiosity-heading {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 3.6vw, 3.6rem);
+  color: var(--cur-navy);
+}
+
+.curiosity-heading span {
+  display: block;
+}
+
+.curiosity-heading-accent {
+  color: var(--cur-red);
+}
+
+.curiosity-copy {
+  max-width: 46ch;
+  margin: 0 0 1rem;
+  color: var(--cur-text-soft);
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.curiosity-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.75rem;
+  width: fit-content;
+  color: var(--cur-navy);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.2em;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.curiosity-cta:hover {
+  color: var(--cur-red);
+  gap: 0.65em;
+}
+
+.curiosity-cta-arrow {
+  transition: transform 0.25s ease;
+}
+
+.curiosity-cta:hover .curiosity-cta-arrow {
+  transform: translateX(2px);
+}
+
+/* ----------------------------------------------------------------
+   Tablet
+   ---------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .curiosity-section {
+    height: 280vh;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Mobile — deliberate stacked layout, shorter scroll distance
+   ---------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .curiosity-section {
+    height: 260vh;
+  }
+
+  .curiosity-type-line {
+    white-space: normal;
+    font-size: clamp(2.1rem, 11vw, 3.2rem);
+  }
+
+  /* Stacked layout that fits inside one screen — no internal scrolling. */
+  .curiosity-final {
+    flex-direction: column;
+  }
+
+  .curiosity-final-image {
+    flex: 0 0 32%;
+  }
+
+  .curiosity-final-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1rem 1.25rem 1.25rem;
+    justify-content: center;
+  }
+
+  .curiosity-eyebrow {
+    margin-bottom: 0.4rem;
+    font-size: 0.66rem;
+  }
+
+  .curiosity-heading {
+    margin-bottom: 0.7rem;
+    font-size: clamp(1.5rem, min(7.5vw, 4.6vh), 2.2rem);
+  }
+
+  .curiosity-copy {
+    max-width: none;
+    margin-bottom: 0.55rem;
+    font-size: clamp(0.76rem, 1.9vh, 0.88rem);
+    line-height: 1.5;
+  }
+
+  .curiosity-cta {
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Reduced motion — static, fully accessible fallback
+   ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .curiosity-section {
+    height: auto;
+  }
+
+  .curiosity-stage {
+    position: relative;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .curiosity-type {
+    position: relative;
+    inset: auto;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .curiosity-type-line,
+  .curiosity-type-sub {
+    transform: none !important;
+  }
+
+  .curiosity-final {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .curiosity-final-image,
+  .curiosity-final-content {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  @media (max-width: 639px) {
+    .curiosity-final {
+      flex-direction: column;
+    }
+
+    .curiosity-final-image {
+      flex: 0 0 45vh;
+    }
+  }
+}

@@ -1,0 +1,412 @@
+.admissions-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 24px;
+  
+    background: rgba(3, 13, 30, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  
+    animation: admissions-overlay-in 0.25s ease;
+  }
+  
+  .admissions-modal {
+    width: min(1000px, 92vw);
+    height: min(720px, 88vh);
+    max-height: 88vh;
+  
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+  
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 24px;
+  
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
+  
+    animation: admissions-modal-in 0.35s
+      cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  
+  
+  /* LEFT PANEL */
+  
+  .admissions-info {
+    padding: clamp(32px, 4vw, 55px);
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  
+    color: #ffffff;
+  
+    background:
+      linear-gradient(
+        145deg,
+        #E03E1A 0%,
+        #C22F10 100%
+      );
+  }
+  
+  .admissions-eyebrow {
+    display: block;
+  
+    margin-bottom: 20px;
+  
+    font-size: 0.7rem;
+    font-weight: 700;
+  
+    letter-spacing: 0.22em;
+  
+    opacity: 0.75;
+  }
+  
+  .admissions-info h2 {
+    margin: 0;
+  
+    font-size: clamp(2.2rem, 3.2vw, 3.5rem);
+    line-height: 1;
+  
+    letter-spacing: -0.04em;
+  }
+  
+  .admissions-description {
+    max-width: 390px;
+  
+    margin-top: 24px;
+  
+    font-size: 0.95rem;
+    line-height: 1.7;
+  
+    color: rgba(255, 255, 255, 0.72);
+  }
+  
+  
+  /* CONTACT DETAILS */
+  
+  .admissions-contact {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  
+  .admissions-contact div {
+    padding-top: 14px;
+  
+    border-top:
+      1px solid rgba(255, 255, 255, 0.14);
+  }
+  
+  .admissions-contact span {
+    display: block;
+  
+    margin-bottom: 6px;
+  
+    font-size: 0.62rem;
+    font-weight: 700;
+  
+    letter-spacing: 0.18em;
+  
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  .admissions-contact p,
+  .admissions-contact a {
+    margin: 0;
+  
+    color: #ffffff;
+  
+    font-size: 0.82rem;
+    line-height: 1.55;
+  
+    text-decoration: none;
+  }
+  
+  
+  /* RIGHT SIDE */
+  
+  .admissions-form-section {
+    position: relative;
+  
+    padding:
+      clamp(32px, 4vw, 55px);
+  
+    overflow-y: auto;
+  }
+  
+  .admissions-close {
+    position: absolute;
+  
+    top: 20px;
+    right: 22px;
+  
+    width: 42px;
+    height: 42px;
+  
+    display: grid;
+    place-items: center;
+  
+    border: 0;
+    border-radius: 50%;
+  
+    background: #f1f4f8;
+  
+    color: #0b2a5b;
+  
+    font-size: 1.7rem;
+    font-weight: 300;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.25s ease,
+      background 0.25s ease;
+  }
+  
+  .admissions-close:hover {
+    transform: rotate(90deg);
+  
+    background: #e4e9f0;
+  }
+  
+  
+  /* HEADING */
+  
+  .admissions-form-heading {
+    margin-bottom: 30px;
+  }
+  
+  .admissions-form-heading span {
+    display: block;
+  
+    margin-bottom: 8px;
+  
+    color: #4779ba;
+  
+    font-size: 0.67rem;
+    font-weight: 800;
+  
+    letter-spacing: 0.2em;
+  }
+  
+  .admissions-form-heading h3 {
+    margin: 0;
+  
+    color: #0b2a5b;
+  
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+  
+    letter-spacing: -0.035em;
+  }
+  
+  
+  /* FORM */
+  
+  .admissions-form-section form {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 20px;
+  }
+  
+  .admissions-row {
+    display: grid;
+  
+    grid-template-columns: 1fr 1fr;
+  
+    gap: 16px;
+  }
+  
+  .admissions-field {
+    display: flex;
+    flex-direction: column;
+  
+    gap: 8px;
+  }
+  
+  .admissions-field label {
+    color: #25354d;
+  
+    font-size: 0.7rem;
+    font-weight: 700;
+  
+    letter-spacing: 0.08em;
+  
+    text-transform: uppercase;
+  }
+  
+  .admissions-field input,
+  .admissions-field select,
+  .admissions-field textarea {
+    width: 100%;
+  
+    box-sizing: border-box;
+  
+    padding: 14px 15px;
+  
+    border: 1px solid #dce2ea;
+    border-radius: 10px;
+  
+    background: #f9fafc;
+  
+    color: #172033;
+  
+    font: inherit;
+    font-size: 0.9rem;
+  
+    outline: none;
+  
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .admissions-field textarea {
+    resize: vertical;
+  }
+  
+  .admissions-field input:focus,
+  .admissions-field select:focus,
+  .admissions-field textarea:focus {
+    background: #ffffff;
+  
+    border-color: #0b2a5b;
+  
+    box-shadow:
+      0 0 0 3px rgba(11, 42, 91, 0.09);
+  }
+  
+  
+  /* SUBMIT */
+  
+  .admissions-submit {
+    width: 100%;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    margin-top: 4px;
+  
+    padding: 16px 20px;
+  
+    border: 0;
+    border-radius: 10px;
+  
+    background: #E03E1A;
+  
+    color: #ffffff;
+  
+    font-size: 0.75rem;
+    font-weight: 800;
+  
+    letter-spacing: 0.15em;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.25s ease,
+      transform 0.25s ease;
+  }
+  
+  .admissions-submit:hover {
+    background: #C22F10;
+  
+    transform: translateY(-2px);
+  }
+  
+  .admissions-submit span:last-child {
+    font-size: 1.25rem;
+  }
+  
+  
+  /* NOTE */
+  
+  .admissions-note {
+    margin:
+      18px 0 0;
+  
+    color: #8792a3;
+  
+    text-align: center;
+  
+    font-size: 0.72rem;
+  }
+  
+  
+  /* ANIMATION */
+  
+  @keyframes admissions-overlay-in {
+    from {
+      opacity: 0;
+    }
+  
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes admissions-modal-in {
+    from {
+      opacity: 0;
+  
+      transform:
+        translateY(20px)
+        scale(0.98);
+    }
+  
+    to {
+      opacity: 1;
+  
+      transform:
+        translateY(0)
+        scale(1);
+    }
+  }
+  
+  
+  /* MOBILE */
+  
+  @media (max-width: 760px) {
+    .admissions-overlay {
+      padding: 12px;
+    }
+  
+    .admissions-modal {
+      grid-template-columns: 1fr;
+  
+      max-height: 94vh;
+  
+      overflow-y: auto;
+  
+      border-radius: 18px;
+    }
+  
+    .admissions-info {
+      padding: 32px 25px;
+    }
+  
+    .admissions-info h2 {
+      font-size: 2.5rem;
+    }
+  
+    .admissions-contact {
+      display: none;
+    }
+  
+    .admissions-form-section {
+      padding: 32px 25px;
+      overflow: visible;
+    }
+  
+    .admissions-row {
+      grid-template-columns: 1fr;
+    }
+  }

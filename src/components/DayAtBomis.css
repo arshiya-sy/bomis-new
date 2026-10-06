@@ -1,0 +1,332 @@
+/* ─────────────────────────────
+   SECTION 3 — A DAY AT BOMIS
+───────────────────────────── */
+
+.dab-section {
+  --dab-navy: #0b1b3d;
+  --dab-navy-soft: #0b2a5b;
+  --dab-red: #ef4444;
+  --dab-gap: 10px;
+
+  position: relative;
+  width: 100%;
+  height: clamp(640px, 100vh, 940px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+
+  /* `clip` (not `hidden`) so the section never becomes a scroll container. */
+  overflow: clip;
+
+  background: #fafaf8;
+  color: var(--dab-navy);
+}
+
+/* ── Left: editorial panel ── */
+
+.dab-content {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+
+  padding: clamp(48px, 7vh, 96px) clamp(28px, 4.5vw, 84px);
+}
+
+.dab-content-inner {
+  max-width: 520px;
+}
+
+.dab-eyebrow {
+  margin: 0 0 22px;
+
+  color: var(--dab-red);
+
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+
+.dab-heading {
+  margin: 0;
+
+  color: var(--dab-navy);
+
+  font-size: clamp(2.5rem, 4.3vw, 4.7rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.dab-line {
+  display: block;
+}
+
+.dab-line--accent {
+  color: var(--dab-navy-soft);
+}
+
+.dab-accent {
+  width: 76px;
+  height: 5px;
+  margin-top: 30px;
+
+  border-radius: 100px;
+  background: var(--dab-red);
+}
+
+.dab-copy {
+  margin: 30px 0 0;
+
+  color: #4a5261;
+
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.75;
+}
+
+.dab-link {
+  display: inline-block;
+  margin-top: 30px;
+  padding-bottom: 4px;
+
+  color: var(--dab-navy);
+  text-decoration: none;
+
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+
+  border-bottom: 1px solid var(--dab-red);
+
+  transition: color 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.dab-link:hover,
+.dab-link:focus-visible {
+  color: var(--dab-red);
+  letter-spacing: 0.24em;
+}
+
+.dab-link:focus-visible {
+  outline: 2px solid var(--dab-red);
+  outline-offset: 6px;
+}
+
+/* ── Right: moving photo wall ── */
+
+.dab-gallery {
+  min-width: 0;
+  height: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dab-gap);
+
+  /* Small inset from the left panel; bleeds to the edge of the section. */
+  padding-left: 0;
+
+  overflow: hidden;
+}
+
+.dab-column {
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The track holds the original set + an identical duplicate, so it is exactly
+   two set-heights tall. Moving it by 50% == exactly one set-height, which
+   lands the duplicate precisely where the original started: no jump, no gap. */
+.dab-track {
+  display: flex;
+  flex-direction: column;
+
+  will-change: transform;
+  animation-name: dab-scroll-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Each set carries a trailing gap so the seam between sets equals the gap
+   between photographs, and set height is identical for both copies. */
+.dab-set {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dab-gap);
+  padding-bottom: var(--dab-gap);
+}
+
+.dab-photo {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  flex: none;
+
+  overflow: hidden;
+  border-radius: 2px;
+
+  background: rgba(11, 27, 61, 0.06);
+}
+
+.dab-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  user-select: none;
+
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dab-photo:hover img {
+  transform: scale(1.02);
+}
+
+/* Directions + slightly different speeds (desynchronised). */
+.dab-column--one .dab-track {
+  animation-duration: 42s;
+}
+
+.dab-column--two .dab-track {
+  animation-name: dab-scroll-down;
+  animation-duration: 50s;
+}
+
+.dab-column--three .dab-track {
+  animation-duration: 46s;
+  animation-delay: -9s;
+}
+
+/* Hovering the wall pauses the motion. */
+.dab-gallery:hover .dab-track {
+  animation-play-state: paused;
+}
+
+@keyframes dab-scroll-up {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -50%, 0); }
+}
+
+@keyframes dab-scroll-down {
+  from { transform: translate3d(0, -50%, 0); }
+  to   { transform: translate3d(0, 0, 0); }
+}
+
+/* ── Tablet: stack; gallery below with 3 columns ── */
+
+@media (max-width: 1023px) {
+  .dab-section {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dab-content {
+    position: static;
+    height: auto;
+    padding: clamp(56px, 9vw, 88px) clamp(24px, 6vw, 64px) 40px;
+  }
+
+  .dab-content-inner {
+    max-width: 640px;
+  }
+
+  .dab-gallery {
+    height: clamp(520px, 80vw, 700px);
+    padding: 0 clamp(24px, 6vw, 64px) clamp(24px, 6vw, 64px);
+  }
+}
+
+/* ── Phone: two columns, gentler motion ── */
+
+@media (max-width: 639px) {
+  .dab-section {
+    --dab-gap: 8px;
+  }
+
+  .dab-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: 540px;
+    padding: 0 20px 20px;
+  }
+
+  .dab-column--three {
+    display: none;
+  }
+
+  .dab-column--one .dab-track {
+    animation-duration: 56s;
+  }
+
+  .dab-column--two .dab-track {
+    animation-duration: 64s;
+  }
+
+  .dab-photo:hover img {
+    transform: none;
+  }
+}
+
+/* ── Reduced motion: no movement, full static gallery ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .dab-track {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  /* The duplicate set is only for the loop. */
+  .dab-set[aria-hidden='true'] {
+    display: none;
+  }
+
+  .dab-section {
+    height: auto;
+  }
+
+  .dab-gallery,
+  .dab-column {
+    height: auto;
+    overflow: visible;
+  }
+
+  .dab-gallery {
+    align-self: start;
+    padding-block: var(--dab-gap);
+  }
+
+  .dab-column--three {
+    display: block;
+  }
+
+  .dab-photo img {
+    transition: none;
+  }
+
+  .dab-photo:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 639px) {
+  .dab-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 20px 20px;
+  }
+
+  /* Third column stays visible: it spans the full width beneath the first
+     two, laid out as two columns of its own. */
+  .dab-column--three {
+    grid-column: 1 / -1;
+  }
+
+  .dab-column--three .dab-set {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-bottom: 0;
+  }
+}
