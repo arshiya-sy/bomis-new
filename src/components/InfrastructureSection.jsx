@@ -106,7 +106,6 @@ const PAGES = [
     tint: '#EFF6FF',
     doodles: ['ballMotion', 'trophy'],
     images: [
-      'https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?auto=format&fit=crop&q=80&w=1200',
       'https://res.cloudinary.com/dspezarxg/image/upload/v1783489460/Football_2_czvmms.png',
       'https://res.cloudinary.com/dspezarxg/image/upload/v1783489443/Basketball_2_psfzki.png',
     ],
