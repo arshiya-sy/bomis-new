@@ -22,13 +22,14 @@ const ANNOUNCEMENT = 'ADMISSIONS OPEN FOR 2027–2028 SESSION'
 // the widest screen, so this is deliberately generous.
 const MARQUEE_REPEATS = 10
 
-const NAV_ITEMS = [
+// Exported so the About page (/about) can render the exact same nav items.
+export const NAV_ITEMS = [
   { label: 'HOME', href: '/' },
-  // About / Academics / Contact Us pages are not built yet. Hash hrefs keep
-  // these from reloading the page (and replaying the intro). Swap for real
-  // routes when those pages exist.
-  { label: 'ABOUT', href: '#about' },
-  { label: 'ACADEMICS', href: '#academics' },
+  { label: 'ABOUT', href: '/about' },
+  // Academics / Contact Us pages are not built yet. Hash hrefs keep these
+  // from reloading the page (and replaying the intro). Swap for real routes
+  // when those pages exist.
+  // { label: 'ACADEMICS', href: '#academics' },
   { label: 'CONTACT US', href: '#contact' },
 ]
 

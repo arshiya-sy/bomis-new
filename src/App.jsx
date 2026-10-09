@@ -11,7 +11,15 @@ import LegacySection from './components/LegacySection'
 import InfrastructureSection from './components/InfrastructureSection'
 import FinalCTASection from './components/FinalCTASection'
 import InstagramSection from './components/InstagramSection'
+import AboutPage from './components/AboutPage.jsx'
+import CuriosityMachine from './components/CuriosityMachine.jsx'
 import './App.css'
+
+// Minimal path-based routing (no router library in this project). Each page
+// is its own document load, so the homepage intro only ever plays on `/`.
+function getRoute() {
+  return window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/'
+}
 
 function App() {
   const [introDone, setIntroDone] = useState(false)
@@ -25,6 +33,11 @@ function App() {
     console.log('Intro complete')
     setIntroDone(true)
   }, [])
+
+  // /about renders the About page instead of the homepage (and its intro).
+  if (getRoute() === '/about') {
+    return <AboutPage />
+  }
 
   // No storage of any kind: a reload remounts everything, so the intro
   // replays every time and the hero UI is hidden again until it finishes.
@@ -40,6 +53,7 @@ function App() {
       {introDone && <CuriositySection />}
       {introDone && <CBSESection />}
       {introDone && <NEPSection />}
+      {introDone && <CuriosityMachine/>}
       {introDone && <InfrastructureSection />}
       {introDone && <CommunitySection />}
       {introDone && <LegacySection />}
