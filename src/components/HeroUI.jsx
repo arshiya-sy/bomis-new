@@ -29,7 +29,7 @@ export const NAV_ITEMS = [
   // Academics / Contact Us pages are not built yet. Hash hrefs keep these
   // from reloading the page (and replaying the intro). Swap for real routes
   // when those pages exist.
-  // { label: 'ACADEMICS', href: '#academics' },
+  { label: 'ACADEMICS', href: '#academics' },
   { label: 'CONTACT US', href: '#contact' },
 ]
 
