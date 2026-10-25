@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import VideoIntro from './components/VideoIntro.jsx'
 import HeroUI from './components/HeroUI.jsx'
 import PurposeSection from './components/PurposeSection.jsx'
@@ -9,10 +9,13 @@ import CBSESection from './components/CBSESection'
 import CommunitySection from './components/CommunitySection'
 import LegacySection from './components/LegacySection'
 import InfrastructureSection from './components/InfrastructureSection'
+import SportsSection from './components/SportsSection.jsx'
 import FinalCTASection from './components/FinalCTASection'
 import InstagramSection from './components/InstagramSection'
 import AboutPage from './components/AboutPage.jsx'
 import CuriosityMachine from './components/CuriosityMachine.jsx'
+// /sports (THE PLAYVERSE) is code-split: three.js only loads on that page.
+const SportsPage = lazy(() => import('./components/sports/SportsPage.jsx'))
 import './App.css'
 
 // Minimal path-based routing (no router library in this project). Each page
@@ -39,6 +42,15 @@ function App() {
     return <AboutPage />
   }
 
+  // /sports renders THE PLAYVERSE (lazy-loaded).
+  if (getRoute() === '/sports') {
+    return (
+      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fffaf0' }} aria-busy="true" />}>
+        <SportsPage />
+      </Suspense>
+    )
+  }
+
   // No storage of any kind: a reload remounts everything, so the intro
   // replays every time and the hero UI is hidden again until it finishes.
   return (
@@ -55,6 +67,7 @@ function App() {
       {introDone && <NEPSection />}
       {introDone && <CuriosityMachine/>}
       {introDone && <InfrastructureSection />}
+      {introDone && <SportsSection />}
       {introDone && <CommunitySection />}
       {introDone && <LegacySection />}
       {introDone && <InstagramSection />}

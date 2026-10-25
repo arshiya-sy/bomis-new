@@ -26,6 +26,7 @@ const MARQUEE_REPEATS = 10
 export const NAV_ITEMS = [
   { label: 'HOME', href: '/' },
   { label: 'ABOUT', href: '/about' },
+  { label: 'SPORTS', href: '/sports' },
   // Academics / Contact Us pages are not built yet. Hash hrefs keep these
   // from reloading the page (and replaying the intro). Swap for real routes
   // when those pages exist.

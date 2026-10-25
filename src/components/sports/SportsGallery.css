@@ -1,0 +1,410 @@
+/* ── THE PLAYVERSE GALLERY (prefix pvg-) ─────────────────── */
+.pvg {
+  --pvg-h: clamp(210px, 22vw, 330px);
+  --pvg-gap: clamp(10px, 1.1vw, 16px);
+  --pvg-speed-a: 75s;
+  --pvg-speed-b: 68s;
+  position: relative;
+  padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem);
+  background: #fffaf0;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* heading */
+.pvg-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  max-width: 1440px;
+  margin: 0 auto clamp(1.1rem, 2.2vw, 1.8rem);
+  padding: 0 var(--about-pad-x);
+}
+
+.pvg-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(2.3rem, 6.4vw, 5.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--about-navy);
+  isolation: isolate;
+}
+
+.pvg-title span {
+  position: relative;
+  display: inline-block;
+  color: var(--about-red);
+}
+
+.pvg-title span::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  right: 0.02em;
+  bottom: 0.02em;
+  height: 0.16em;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--about-yellow);
+  transform: rotate(-1.5deg);
+}
+
+.pvg-note {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  margin: 0 0 0.2rem;
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.3vw, 2rem);
+  line-height: 1;
+  color: var(--about-navy);
+  transform: rotate(-3deg);
+}
+
+.pvg-note__arrow {
+  width: 48px;
+  height: 32px;
+  color: var(--about-red);
+  transform: translateY(12px);
+}
+
+/* rows */
+.pvg-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pvg-gap);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.pvg-row {
+  position: relative;
+  overflow: hidden;
+}
+
+.pvg-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: pvg-left var(--pvg-speed-a) linear infinite;
+}
+
+.pvg-row--right .pvg-track {
+  animation-name: pvg-right;
+  animation-duration: var(--pvg-speed-b);
+}
+
+/* pause everything while the visitor hovers or tabs through the gallery */
+.pvg-rows:hover .pvg-track,
+.pvg-rows:focus-within .pvg-track {
+  animation-play-state: paused;
+}
+
+@keyframes pvg-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pvg-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.pvg-group {
+  display: flex;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* margin (not gap) keeps both copies exactly the same width → no seam */
+.pvg-tile {
+  flex: 0 0 auto;
+  width: calc(var(--pvg-h) * var(--r));
+  height: var(--pvg-h);
+  margin-right: var(--pvg-gap);
+}
+
+.pvg-tile__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: clamp(16px, 1.6vw, 26px);
+  background: #e9e2d2;
+  cursor: zoom-in;
+  isolation: isolate;
+}
+
+.pvg-tile__btn:focus-visible {
+  outline: 3px solid var(--about-navy);
+  outline-offset: 3px;
+}
+
+.pvg-tile__btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.001);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease;
+  user-select: none;
+}
+
+.pvg-tile__btn:hover img,
+.pvg-tile__btn:focus-visible img {
+  transform: scale(1.07);
+}
+
+.pvg-tile__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 27, 61, 0) 60%, rgba(11, 27, 61, 0.55) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.pvg-tile__btn:hover::after,
+.pvg-tile__btn:focus-visible::after {
+  opacity: 1;
+}
+
+.pvg-tile__tag {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  bottom: 12px;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--about-navy);
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 14px rgba(11, 27, 61, 0.16);
+  transform: translateY(6px);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.pvg-tile__btn:hover .pvg-tile__tag,
+.pvg-tile__btn:focus-visible .pvg-tile__tag {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Lightbox ─────────────────────────────────────────────── */
+.pvg-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: clamp(56px, 7vw, 90px) clamp(12px, 7vw, 110px);
+  background: rgba(8, 18, 42, 0.9);
+  animation: pvg-fade 0.25s ease both;
+}
+
+@keyframes pvg-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.pvg-lb__fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.pvg-lb__fig img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 220px);
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  animation: pvg-zoom 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pvg-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.pvg-lb__cap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.pvg-lb__sport {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--about-yellow);
+  color: var(--about-navy);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pvg-lb__count {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pvg-lb__btn,
+.pvg-lb__close {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pvg-lb__btn:hover,
+.pvg-lb__close:hover,
+.pvg-lb__btn:focus-visible,
+.pvg-lb__close:focus-visible {
+  background: var(--about-yellow);
+  color: var(--about-navy);
+  outline: none;
+}
+
+.pvg-lb__btn {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pvg-lb__btn--prev {
+  left: clamp(8px, 2vw, 32px);
+}
+
+.pvg-lb__btn--next {
+  right: clamp(8px, 2vw, 32px);
+}
+
+.pvg-lb__close {
+  top: clamp(10px, 2vw, 26px);
+  right: clamp(10px, 2vw, 26px);
+  font-size: 1.7rem;
+}
+
+/* ── Phones ───────────────────────────────────────────────── */
+@media (max-width: 699px) {
+  .pvg {
+    --pvg-h: 190px;
+    --pvg-gap: 8px;
+    --pvg-speed-a: 48s;
+    --pvg-speed-b: 42s;
+    padding: 2.6rem 0 2.8rem;
+  }
+
+  .pvg-head {
+    padding: 0 18px;
+  }
+
+  .pvg-note__arrow {
+    width: 36px;
+    height: 24px;
+  }
+
+  .pvg-tile__tag {
+    opacity: 1;
+    transform: none;
+    left: 8px;
+    bottom: 8px;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.58rem;
+  }
+
+  .pvg-lb__fig img {
+    max-height: calc(100vh - 200px);
+    border-radius: 14px;
+  }
+
+  .pvg-lb__btn {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+  }
+}
+
+/* ── Reduced motion: no drifting; swipe / scroll the rows by hand ── */
+@media (prefers-reduced-motion: reduce) {
+  .pvg-track,
+  .pvg-row--right .pvg-track {
+    animation: none;
+  }
+
+  .pvg-group--copy {
+    display: none;
+  }
+
+  .pvg-row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    padding-left: var(--about-pad-x);
+  }
+
+  .pvg-tile {
+    scroll-snap-align: start;
+  }
+
+  .pvg-tile__btn img,
+  .pvg-tile__tag,
+  .pvg-lb,
+  .pvg-lb__fig img {
+    transition: none;
+    animation: none;
+  }
+}
