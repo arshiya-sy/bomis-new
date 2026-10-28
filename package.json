@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "setup:enquiry": "node scripts/setup-enquiry-sheet.js"
   },
   "dependencies": {
     "gsap": "^3.12.5",

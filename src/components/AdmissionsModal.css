@@ -410,3 +410,63 @@
       grid-template-columns: 1fr;
     }
   }
+
+
+/* ── Enquiry states (sending / error / thank you) ───────────── */
+
+.admissions-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.admissions-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fdecea;
+  color: #b42318;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.admissions-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.admissions-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.admissions-success__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #e7f6ec;
+  color: #1f8a4c;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.admissions-success h4 {
+  margin: 0;
+  color: #0b2a5b;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.admissions-success p {
+  margin: 0;
+  color: #4a5568;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}

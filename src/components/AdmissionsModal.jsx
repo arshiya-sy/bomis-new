@@ -1,14 +1,44 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './AdmissionsModal.css'
 
-export default function AdmissionsModal({ isOpen, onClose }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    grade: 'K1',
-    message: '',
+// Enquiries are saved to Google Sheets by the server function api/enquiry.js.
+const ENQUIRY_ENDPOINT = '/api/enquiry'
+
+const EMPTY_FORM = {
+  name: '',
+  email: '',
+  phone: '',
+  grade: 'K1',
+  message: '',
+}
+
+function newSubmissionId() {
+  if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID()
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16)
   })
+}
+
+export default function AdmissionsModal({ isOpen, onClose }) {
+  const [formData, setFormData] = useState(EMPTY_FORM)
+  // idle → sending → sent | error
+  const [status, setStatus] = useState('idle')
+  const [errorText, setErrorText] = useState('')
+  const [reference, setReference] = useState('')
+  const honeypotRef = useRef(null)
+  // Reused while the same details are retried, so a retry never adds a second row.
+  const submissionRef = useRef({ id: null, key: '' })
+
+  // Each time the pop-up opens after a successful enquiry, start with a fresh form.
+  useEffect(() => {
+    if (isOpen && status === 'sent') {
+      setFormData(EMPTY_FORM)
+      setStatus('idle')
+      setReference('')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen])
 
   useEffect(() => {
     if (!isOpen) return
@@ -42,29 +72,52 @@ export default function AdmissionsModal({ isOpen, onClose }) {
     }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    if (status === 'sending') return
 
-    // Same basic behaviour as the previous website:
-    // prepare an email for the admissions team.
-    const subject = `Admission Enquiry - ${formData.name}`
+    const key = JSON.stringify(formData)
+    if (!submissionRef.current.id || submissionRef.current.key !== key) {
+      submissionRef.current = { id: newSubmissionId(), key }
+    }
 
-    const body = `
-Parent's Name: ${formData.name}
-Grade Applying For: ${formData.grade}
-Contact Number: ${formData.phone}
-Email Address: ${formData.email}
+    setStatus('sending')
+    setErrorText('')
 
-Message:
-${formData.message}
-    `.trim()
+    let result
+    try {
+      const response = await fetch(ENQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          submissionId: submissionRef.current.id,
+          website: honeypotRef.current ? honeypotRef.current.value : '',
+          page_url: window.location.href,
+          referrer: document.referrer || '',
+        }),
+      })
+      const data = await response.json().catch(() => null)
+      result = response.ok && data && data.ok === true ? data : { ok: false, code: (data && data.code) || 'http_error', errors: data && data.errors }
+    } catch {
+      result = { ok: false, code: 'network' }
+    }
 
-    const mailtoUrl =
-      `mailto:admissions.krpuram@birlaopenminds.com` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`
+    if (result.ok) {
+      setReference(result.reference || '')
+      setStatus('sent')
+      submissionRef.current = { id: null, key: '' }
+      return
+    }
 
-    window.location.href = mailtoUrl
+    setStatus('error')
+    if (result.code === 'validation' && result.errors) {
+      setErrorText(Object.values(result.errors)[0])
+    } else if (result.code === 'rate_limited') {
+      setErrorText('Too many attempts. Please wait a few minutes, or call us on +91 81054 66633.')
+    } else {
+      setErrorText("Sorry, we couldn't send your enquiry. Please try again, or call us on +91 81054 66633.")
+    }
   }
 
   return (
@@ -148,7 +201,34 @@ ${formData.message}
             <h3>Admissions Enquiry</h3>
           </div>
 
+          {status === 'sent' ? (
+            <div className="admissions-success" role="status" aria-live="polite">
+              <span className="admissions-success__icon" aria-hidden="true">✓</span>
+              <h4>Thank you! Your enquiry has been sent.</h4>
+              <p>
+                Our admissions team will get in touch with you shortly.
+                {reference && (
+                  <>
+                    <br />
+                    Your reference: <strong>{reference}</strong>
+                  </>
+                )}
+              </p>
+              <button type="button" className="admissions-submit" onClick={onClose}>
+                <span>CLOSE</span>
+                <span>→</span>
+              </button>
+            </div>
+          ) : (
           <form onSubmit={handleSubmit}>
+            {/* Spam trap: hidden from people, filled in only by bots. */}
+            <div className="admissions-hp" aria-hidden="true">
+              <label>
+                Website
+                <input ref={honeypotRef} name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
             <div className="admissions-field">
               <label htmlFor="parentName">
                 Parent's Name
@@ -244,18 +324,29 @@ ${formData.message}
               />
             </div>
 
+            {status === 'error' && (
+              <p className="admissions-error" role="alert">
+                {errorText}
+              </p>
+            )}
+
             <button
               type="submit"
               className="admissions-submit"
+              disabled={status === 'sending'}
+              aria-busy={status === 'sending'}
             >
-              <span>SUBMIT ENQUIRY</span>
+              <span>{status === 'sending' ? 'SENDING…' : 'SUBMIT ENQUIRY'}</span>
               <span>→</span>
             </button>
           </form>
+          )}
 
-          <p className="admissions-note">
-            Our admissions team will get in touch with you shortly.
-          </p>
+          {status !== 'sent' && (
+            <p className="admissions-note">
+              Our admissions team will get in touch with you shortly.
+            </p>
+          )}
         </div>
       </div>
     </div>
