@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import './AdmissionsModal.css'
 
 // Enquiries are saved to Google Sheets by the server function api/enquiry.js.
@@ -120,7 +121,9 @@ export default function AdmissionsModal({ isOpen, onClose }) {
     }
   }
 
-  return (
+  // Rendered straight into <body> (a portal), so no page section can sit on top
+  // of the pop-up or switch off clicks inside it (e.g. the homepage hero).
+  return createPortal(
     <div
       className="admissions-overlay"
       onClick={onClose}
@@ -350,5 +353,5 @@ export default function AdmissionsModal({ isOpen, onClose }) {
         </div>
       </div>
     </div>
-  )
+  , document.body)
 }

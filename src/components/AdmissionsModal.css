@@ -2,7 +2,12 @@
     position: fixed;
     inset: 0;
     z-index: 1000;
-  
+
+    /* The homepage hero (HeroUI) turns clicks off for everything except links
+       and buttons. Turn them back on for the whole pop-up so the text boxes,
+       dropdown and message field can be clicked and typed in. */
+    pointer-events: auto;
+
     display: flex;
     align-items: center;
     justify-content: center;
