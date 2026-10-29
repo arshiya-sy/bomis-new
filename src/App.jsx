@@ -53,7 +53,7 @@ function App() {
 
   // No storage of any kind: a reload remounts everything, so the intro
   // replays every time and the hero UI is hidden again until it finishes.
-  return (
+  return ( /
     <div className="app-root">
       <div className="hero-shell">
         <VideoIntro onComplete={handleIntroComplete} />
