@@ -185,13 +185,13 @@ function Swoosh({ className }) {
   )
 }
 
-// Photo widths match the rows in SportsSection.css: phone, tablet, desktop.
-const WIDE = '(max-width: 719px) 90vw, (max-width: 1023px) 60vw, 46vw'
-const TALL = '(max-width: 719px) 45vw, (max-width: 1023px) 32vw, 25vw'
+// Photo widths match the rows in SportsSection.css: phone, large phone, tablet, desktop.
+const WIDE = '(max-width: 639px) 68vw, (max-width: 719px) 90vw, (max-width: 1023px) 60vw, 46vw'
+const TALL = '(max-width: 639px) 68vw, (max-width: 719px) 45vw, (max-width: 1023px) 32vw, 25vw'
 const SIZES = {
   football: WIDE,
   skating: WIDE,
-  badminton: '(max-width: 719px) 45vw, (max-width: 1023px) 60vw, 25vw',
+  badminton: '(max-width: 639px) 68vw, (max-width: 719px) 45vw, (max-width: 1023px) 60vw, 25vw',
 }
 
 function SportPhoto({ sport }) {

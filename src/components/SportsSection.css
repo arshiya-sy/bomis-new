@@ -679,6 +679,97 @@
 }
 
 /* ═════════════════════════════════════════════════════════════
+   PHONES: a shorter section. Tighter introduction and pool, and the other
+   six sports in one row that swipes sideways instead of a long stack.
+   ═════════════════════════════════════════════════════════════ */
+
+@media (max-width: 639px) {
+  .sports {
+    padding-top: 64px;
+  }
+  .sports-intro {
+    gap: 22px;
+    padding-bottom: 32px;
+  }
+  .sports-eyebrow {
+    font-size: clamp(10px, 2.95vw, 13px);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .sports-tagline {
+    margin-bottom: 10px;
+  }
+  .sports-lede {
+    line-height: 1.6;
+  }
+  .sports-intro__note {
+    display: none;
+  }
+  .sports-doodle--sparkle {
+    top: 44px;
+    right: 17%;
+    bottom: auto;
+    left: auto;
+    width: 26px;
+  }
+  .sports-ticker {
+    margin-bottom: 34px;
+  }
+
+  .sports-pool__photo {
+    aspect-ratio: 4 / 3;
+  }
+  /* The three pool facts on one line. */
+  .sports-specs {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .sports-specs li {
+    padding: 10px 0;
+    border-top: 0;
+    font-size: clamp(0.75rem, 3.5vw, 0.9375rem);
+    white-space: nowrap;
+  }
+
+  .sports-rows {
+    flex-wrap: nowrap;
+    gap: 14px;
+    padding-top: 32px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .sports-rows::-webkit-scrollbar {
+    display: none;
+  }
+  /* 68% wide, so the next sport always shows at the side. */
+  .sports-item {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+  }
+  .sports-item .sports-photo,
+  .sports-item--football .sports-photo,
+  .sports-item--skating .sports-photo {
+    aspect-ratio: 1;
+  }
+  .sports-item--skating { --focus: 30% 50%; }
+
+  .sports-cta {
+    margin-top: 30px;
+    padding-bottom: 44px;
+  }
+  .sports-cta__row {
+    gap: 18px;
+    padding-top: 24px;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════
    REDUCED MOTION: no idle loops (GSAP entrances are skipped in JS)
    ═════════════════════════════════════════════════════════════ */
 

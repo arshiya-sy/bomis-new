@@ -181,6 +181,13 @@ function CuriositySection() {
           gsap.set(imageWrapRef.current, { opacity: 0, scale: 1.05 })
           gsap.set(contentWrapRef.current, { opacity: 0, y: 30 })
 
+          // When each step starts and how long it lasts, as scroll fractions.
+          // Phones have a much shorter section, so the steps fill it and the
+          // finished scene moves on almost at once instead of being held.
+          const at = isMobile
+            ? { zoom: [0.04, 0.66], sub: [0.12, 0.25], fade: [0.48, 0.22], image: [0.56, 0.26], copy: [0.62, 0.26] }
+            : { zoom: [0.1, 0.45], sub: [0.2, 0.2], fade: [0.4, 0.15], image: [0.45, 0.15], copy: [0.48, 0.12] }
+
           const tl = gsap.timeline({
             defaults: { ease: 'none' },
             scrollTrigger: {
@@ -194,23 +201,23 @@ function CuriositySection() {
             },
           })
 
-          // Timeline duration is 1, so positions below are scroll fractions.
+          // Timeline duration is 1. The fractions below are for tablet/desktop.
           // 0 - 0.10: hold (no tween).
           // 0.10 - 0.55: the zoom starts at 10% and keeps pushing forward
           // while the small line and then the giant lettering fade out, so
           // glyphs never vanish before they fade. (It is already ~7x scale on desktop,
           // far beyond the viewport edges, by 40%.)
-          tl.to(zoom, { p: 1, duration: 0.45, ease: 'none', onUpdate: applyZoom }, 0.1)
+          tl.to(zoom, { p: 1, duration: at.zoom[1], ease: 'none', onUpdate: applyZoom }, at.zoom[0])
           // 0.20 - 0.40: the small middle line fades while the zoom runs.
-          tl.to(subRef.current, { opacity: 0, duration: 0.2 }, 0.2)
+          tl.to(subRef.current, { opacity: 0, duration: at.sub[1] }, at.sub[0])
           // 0.40 - 0.55: the giant lettering fades away.
-          tl.to(typeWrapRef.current, { opacity: 0, duration: 0.15 }, 0.4)
+          tl.to(typeWrapRef.current, { opacity: 0, duration: at.fade[1] }, at.fade[0])
           // 0.45 - 0.60: final scene resolves in.
-          tl.to(imageWrapRef.current, { opacity: 1, scale: 1, duration: 0.15 }, 0.45)
-          tl.to(contentWrapRef.current, { opacity: 1, y: 0, duration: 0.12 }, 0.48)
+          tl.to(imageWrapRef.current, { opacity: 1, scale: 1, duration: at.image[1] }, at.image[0])
+          tl.to(contentWrapRef.current, { opacity: 1, y: 0, duration: at.copy[1] }, at.copy[0])
           // 0.60 - 1.00: hold the finished scene (empty tween pads the
           // timeline to exactly 1 so the hold is real scroll distance).
-          tl.to({}, { duration: 0.4 }, 0.6)
+          tl.to({}, { duration: 1 - tl.duration() }, tl.duration())
 
           return () => {
             tl.scrollTrigger && tl.scrollTrigger.kill()

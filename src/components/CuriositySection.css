@@ -201,7 +201,7 @@
 
 @media (max-width: 639px) {
   .curiosity-section {
-    height: 260vh;
+    height: 170vh; /* 70vh of scrolling: just the zoom and the reveal */
   }
 
   .curiosity-type-line {
