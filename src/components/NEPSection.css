@@ -1,562 +1,399 @@
 /* ─────────────────────────────────────────────────────────────
-   NEP SECTION — plain warm-white background; the carousel cards
-   carry all of the colour. Matches the site's existing tokens:
-   background #fafaf8, navy #0b1b3d, red #ef4444, Inter typeface.
-───────────────────────────────────────────────────────────── */
+   BOMIS & NEP 2020
+   An editorial index. Wide screens: the photograph runs off the left edge
+   and the introduction and six numbered principles sit on the right.
+   Narrow screens: the same markup becomes an accordion.
+   ───────────────────────────────────────────────────────────── */
 
 .nep-section {
+  --nep-pad: clamp(22px, 6vw, 90px);
+  /* Same left and right page edge as the neighbouring sections. */
+  --nep-edge: calc(max(0px, (100cqw - 1320px) / 2) + var(--nep-pad));
+  --nep-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  container-type: inline-size;
   position: relative;
-  width: 100%;
-  background: #fafaf8;
-  color: #0b1b3d;
-
-  /* Reduced overall vertical space */
-  padding: clamp(50px, 7vh, 80px) 0 clamp(45px, 6vh, 70px);
-
-  overflow: hidden;
+  padding: clamp(48px, 5vw, 76px) 0 clamp(56px, 5.6vw, 84px);
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
 
-.nep-container {
-  position: relative;
-  width: min(1320px, 100%);
-  margin: 0 auto;
-  padding: 0 clamp(22px, 6vw, 90px);
-}
-
-/* ── Heading + intro copy sit directly on the plain background ── */
+/* ── Introduction ─────────────────────────────────────────── */
 
 .nep-eyebrow {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 800;
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.16em;
-  color: #ef4444;
-  margin-bottom: 14px;
+  line-height: 1.5;
 }
 
 .nep-heading {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  margin: 14px 0 0;
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.17;
+  text-wrap: balance;
+}
 
-  /* Slightly smaller heading */
-  font-size: clamp(1.8rem, 3.7vw, 2.8rem);
-
-  color: #0b1b3d;
-  max-width: 18ch;
-
-  /* Slightly less gap */
-  margin-bottom: 14px;
+.nep-heading span {
+  display: block;
+  color: var(--color-dark-warm);
+  font-weight: 400;
 }
 
 .nep-intro {
-  font-family: 'Inter', system-ui, sans-serif;
+  margin: 18px 0 0;
+  color: var(--color-text-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
 
-  /* Thin instead of bold */
+/* ── Index of principles ──────────────────────────────────── */
+
+.nep-item__heading {
+  margin: 0;
+  font-size: 1.125rem;
   font-weight: 400;
-
-  /* Smaller paragraph */
-  font-size: clamp(0.84rem, 1vw, 0.96rem);
-
-  line-height: 1.55;
-
-  /* Dark text instead of red */
-  color: #263247;
-
-  max-width: 980px;
-
-  /* Less space before carousel */
-  margin-bottom: clamp(25px, 4vh, 40px);
+  line-height: 1.35;
 }
 
-/* ── Carousel shell ── */
-
-.nep-carousel {
+.nep-item__heading button {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
-
+  align-items: baseline;
   width: 100%;
-
-  /* Slightly shorter carousel */
-  height: clamp(290px, 38vw, 410px);
-}
-
-.nep-track {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-/* ── Cards ──
-   Every card shares one base box; GSAP drives xPercent/yPercent/
-   x/y/scale/rotation/opacity/zIndex on top of this to place it at
-   center / left / right / far-left / far-right / hidden. */
-
-.nep-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(250px, 30vw, 420px);
-  min-height: clamp(200px, 22vw, 268px);
-  border-radius: 22px;
-  padding: clamp(22px, 2.4vw, 32px) clamp(24px, 2.6vw, 34px);
-  box-shadow: 0 18px 40px rgba(11, 27, 61, 0.16);
+  padding: 13px 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  will-change: transform, opacity;
-  display: flex;
-  flex-direction: column;
+  transition: color 0.3s ease;
 }
 
-.nep-card__badge {
+/* The indicator: a crimson line drawn along the divider. */
+.nep-item__heading button::before {
+  content: '';
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nep-card__badge svg {
-  width: 18px;
-  height: 18px;
-}
-
-.nep-card__title {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 900;
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  margin-bottom: 6px;
-  padding-right: 40px;
-}
-
-.nep-card__tag {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 800;
-  font-size: 11.5px;
-  letter-spacing: 0.09em;
-  margin-bottom: 14px;
-  opacity: 0.85;
-}
-
-.nep-card__rule {
-  height: 1px;
+  top: -1px;
+  left: 0;
   width: 100%;
-  margin-bottom: 14px;
-  background: currentColor;
-  opacity: 0.16;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--nep-ease);
 }
 
-.nep-card__body {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 500;
-  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
-  line-height: 1.55;
-  opacity: 0.92;
+.nep-item__number {
+  flex: 0 0 3.25rem;
+  color: var(--color-text-mute);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s ease;
 }
 
-/* Card colour themes — existing BOMIS palette. */
-
-.nep-card--navy {
-  background: #0b1b3d;
-  color: #ffffff;
-}
-.nep-card--navy .nep-card__badge {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+.nep-item__title {
+  flex: 1;
 }
 
-.nep-card--red {
-  background: #ef4444;
-  color: #ffffff;
-}
-.nep-card--red .nep-card__badge {
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+.is-open .nep-item__heading button::before {
+  transform: none;
 }
 
-.nep-card--cream {
-  background: #efe9dc;
-  color: #0b1b3d;
-}
-.nep-card--cream .nep-card__badge {
-  background: rgba(11, 27, 61, 0.08);
-  color: #0b1b3d;
+.is-open .nep-item__heading button,
+.is-open .nep-item__number {
+  color: var(--color-accent);
 }
 
-.nep-card--blush {
-  background: #fadcdc;
-  color: #0b1b3d;
-}
-.nep-card--blush .nep-card__badge {
-  background: rgba(11, 27, 61, 0.08);
-  color: #0b1b3d;
+.is-open .nep-item__title {
+  font-weight: 700;
 }
 
-.nep-card--mint {
-  background: #dcebdf;
-  color: #0b1b3d;
-}
-.nep-card--mint .nep-card__badge {
-  background: rgba(11, 27, 61, 0.08);
-  color: #0b1b3d;
+.nep-item__heading button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-/* ─────────────────────────────────────────────────────────────
-   NEP HAND-DRAWN DOODLES
-───────────────────────────────────────────────────────────── */
-
-.nep-doodle {
-  position: absolute;
-  z-index: 2;
-
-  pointer-events: none;
-
-  opacity: 0.95;
+@media (hover: hover) {
+  .nep-item__heading button:hover {
+    color: var(--color-accent);
+  }
 }
 
-.nep-doodle svg {
+/* ── Photograph and description ───────────────────────────── */
+
+.nep-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-line);
+}
+
+.nep-photo img {
   display: block;
-
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-
-/* Yellow star — left side */
-
-.nep-doodle--star {
-  width: 55px;
-  height: 55px;
-
-  top: 23%;
-  left: 3%;
-
-  color: #f5b536;
-
-  transform: rotate(-10deg);
+.nep-panel__tag {
+  margin: 0;
+  color: var(--color-dark-warm);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-
-/* Red little lines beside heading */
-
-.nep-doodle--heading-burst {
-  width: 45px;
-  height: 45px;
-
-  top: 8%;
-  left: 2%;
-
-  color: #ef4444;
-
-  transform: rotate(-40deg);
+.nep-panel__tag::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-bottom: 12px;
+  background: var(--gold);
 }
 
-
-/* Red looping line — upper right */
-
-.nep-doodle--loop {
-  width: 105px;
-  height: 65px;
-
-  top: 9%;
-  right: 4%;
-
-  color: #ef4444;
-
-  transform: rotate(5deg);
+.nep-panel__body {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
+/* ── Wide: photograph left, index right ───────────────────── */
 
-/* Small navy burst around carousel */
-
-.nep-doodle--left-burst {
-  width: 42px;
-  height: 42px;
-
-  top: 55%;
-  left: 5%;
-
-  color: #0b1b3d;
-
-  transform: rotate(-55deg);
-}
-
-
-/* Navy squiggle underneath cards */
-
-.nep-doodle--squiggle {
-  width: 105px;
-  height: 55px;
-
-  bottom: 8%;
-  left: 18%;
-
-  color: #0b1b3d;
-
-  transform: rotate(7deg);
-}
-
-
-/* Small red star near lower right */
-
-.nep-doodle--spark {
-  width: 42px;
-  height: 42px;
-
-  bottom: 10%;
-  right: 14%;
-
-  color: #ef4444;
-
-  transform: rotate(15deg);
-}
-
-
-/* Yellow/red curved arrow */
-
-.nep-doodle--arrow {
-  width: 95px;
-  height: 65px;
-
-  top: 28%;
-  right: 5%;
-
-  color: #f5b536;
-
-  transform: rotate(10deg);
-}
-
-
-/* Gentle playful movement */
-
-@keyframes nepDoodleFloat {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--doodle-rotation, 0deg));
+@media (min-width: 960px) {
+  .nep-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto repeat(6, auto);
+    column-gap: clamp(40px, 5vw, 76px);
+    padding-right: var(--nep-edge);
   }
 
-  50% {
-    transform: translateY(-6px) rotate(var(--doodle-rotation, 0deg));
-  }
-}
-
-.nep-doodle--star {
-  --doodle-rotation: -10deg;
-  animation: nepDoodleFloat 5s ease-in-out infinite;
-}
-
-.nep-doodle--loop {
-  --doodle-rotation: 5deg;
-  animation: nepDoodleFloat 6s ease-in-out infinite;
-}
-
-.nep-doodle--spark {
-  --doodle-rotation: 15deg;
-  animation: nepDoodleFloat 4.5s ease-in-out infinite;
-}
-
-
-/* TABLET */
-
-@media (max-width: 1023px) {
-
-  .nep-doodle--star {
-    left: 1%;
+  .nep-item {
+    display: contents;
   }
 
-  .nep-doodle--loop {
-    right: 1%;
+  .nep-lead,
+  .nep-item__heading {
+    grid-column: 2;
   }
 
-  .nep-doodle--arrow {
+  .nep-lead {
+    grid-row: 1;
+    padding-bottom: clamp(22px, 2.2vw, 32px);
+  }
+
+  .nep-item:last-child .nep-item__heading button {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .nep-item__sign {
     display: none;
   }
 
-}
-
-
-/* MOBILE */
-
-@media (max-width: 639px) {
-
-  /* Keep mobile cleaner */
-
-  .nep-doodle--star {
-    width: 34px;
-    height: 34px;
-
-    top: 17%;
-    left: 3%;
+  /* Every panel shares one place, so nothing moves when they swap. */
+  .nep-panel {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    visibility: hidden;
+    transition: visibility 0s linear 0.7s;
   }
 
-  .nep-doodle--heading-burst {
-    width: 30px;
-    height: 30px;
-
-    top: 3%;
-    left: 2%;
+  .nep-panel__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
 
-  .nep-doodle--loop {
-    width: 60px;
-    height: 40px;
-
-    top: 4%;
-    right: 2%;
+  .nep-photo {
+    flex: 1 1 0;
+    min-height: 340px;
+    opacity: 0;
+    transition: opacity 0.7s ease;
   }
 
-  .nep-doodle--spark {
-    width: 30px;
-    height: 30px;
-
-    right: 5%;
-    bottom: 5%;
+  .nep-photo img {
+    position: absolute;
+    inset: 0;
+    transform: scale(1.025);
+    transition: transform 1.4s var(--nep-ease);
   }
 
-  .nep-doodle--left-burst,
-  .nep-doodle--squiggle,
-  .nep-doodle--arrow {
-    display: none;
+  .nep-panel__text {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: 28px;
+    min-height: 8.4rem;
+    padding: 24px 0 0 var(--nep-edge);
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
 
-}
-
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .nep-doodle {
-    animation: none !important;
+  /* Level with the label, which sits below its gold rule. */
+  .nep-panel__body {
+    margin-top: 13px;
   }
 
-}
-
-/* ── Arrows ── */
-
-.nep-arrow {
-  position: relative;
-  z-index: 80;
-  flex: 0 0 auto;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(11, 27, 61, 0.2);
-  transition: transform 0.2s ease;
-}
-
-.nep-arrow:hover {
-  transform: translateY(-2px);
-}
-
-.nep-arrow:active {
-  transform: translateY(0);
-}
-
-.nep-arrow svg {
-  width: 22px;
-  height: 22px;
-}
-
-.nep-arrow--prev {
-  background: #0b1b3d;
-  margin-right: clamp(6px, 2vw, 26px);
-}
-
-.nep-arrow--next {
-  background: #ef4444;
-  margin-left: clamp(6px, 2vw, 26px);
-}
-
-/* ── Progress dots ── */
-
-.nep-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 9px;
-
-  /* Reduce bottom portion of section */
-  margin-top: clamp(18px, 2.5vh, 28px);
-}
-
-.nep-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: rgba(11, 27, 61, 0.18);
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.nep-dot.is-active {
-  background: #ef4444;
-  transform: scale(1.35);
-}
-
-.nep-visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-/* ── Responsive ── */
-
-@media (max-width: 1023px) {
-  .nep-carousel {
-    height: clamp(300px, 54vw, 380px);
+  .is-open .nep-panel {
+    z-index: 1;
+    visibility: visible;
+    transition-delay: 0s;
   }
-  .nep-card {
-    width: clamp(230px, 56vw, 380px);
-    min-height: clamp(190px, 40vw, 250px);
+
+  .is-open .nep-photo {
+    opacity: 1;
+  }
+
+  .is-open .nep-photo img {
+    transform: none;
+  }
+
+  .is-open .nep-panel__text {
+    opacity: 1;
+    transition: opacity 0.45s ease 0.25s;
   }
 }
 
-@media (max-width: 639px) {
-  .nep-carousel {
-    height: clamp(280px, 78vw, 340px);
+/* ── Narrow: accordion ────────────────────────────────────── */
+
+@media (max-width: 959px) {
+  .nep-layout {
+    padding: 0 var(--nep-pad);
   }
-  .nep-card {
-    width: min(84vw, 340px);
-    min-height: 232px;
-    padding: 22px 24px;
-    border-radius: 18px;
+
+  .nep-lead {
+    max-width: 660px;
+    padding-bottom: 30px;
   }
-  .nep-arrow {
-    width: 44px;
-    height: 44px;
+
+  .nep-item:last-child {
+    border-bottom: 1px solid var(--color-line);
   }
-  .nep-arrow--prev {
-    margin-right: 2px;
+
+  .nep-item__heading button {
+    padding: 16px 0;
   }
-  .nep-arrow--next {
-    margin-left: 2px;
+
+  .nep-item__number {
+    flex-basis: 2.5rem;
+  }
+
+  /* Plus, turning into a minus when open. */
+  .nep-item__sign {
+    position: relative;
+    flex: none;
+    align-self: center;
+    width: 13px;
+    height: 13px;
+    margin-left: 16px;
+  }
+
+  .nep-item__sign::before,
+  .nep-item__sign::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 13px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.35s var(--nep-ease);
+  }
+
+  .nep-item__sign::after {
+    transform: rotate(90deg);
+  }
+
+  .is-open .nep-item__sign::after {
+    transform: none;
+  }
+
+  .nep-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.42s var(--nep-ease),
+      opacity 0.3s ease,
+      visibility 0s linear 0.42s;
+  }
+
+  .is-open .nep-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  .nep-panel__inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .nep-photo {
+    aspect-ratio: 3 / 2;
+    margin-top: 4px;
+  }
+
+  .nep-panel__text {
+    padding: 18px 0 26px;
+  }
+
+  .nep-panel__body {
+    margin-top: 6px;
+  }
+}
+
+/* Tablet: photograph and text sit side by side inside the accordion. */
+@media (min-width: 640px) and (max-width: 959px) {
+  .nep-panel__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .nep-photo {
+    margin-bottom: 28px;
+  }
+
+  .nep-panel__text {
+    padding-top: 4px;
+  }
+}
+
+/* ── First reveal, and reduced motion ─────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .nep-layout {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.9s var(--nep-ease);
+  }
+
+  .is-seen .nep-layout {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nep-card,
-  .nep-arrow {
-    transition: none;
+  .nep-section *,
+  .nep-section *::before,
+  .nep-section *::after {
+    transition: none !important;
   }
 }

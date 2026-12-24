@@ -77,14 +77,14 @@ function bannerTexture(text) {
   c.width = 1024
   c.height = 200
   const g = c.getContext('2d')
-  g.fillStyle = '#f5c343'
+  g.fillStyle = PALETTE.gold
   g.fillRect(0, 0, 1024, 200)
-  g.fillStyle = '#0b1b3d'
-  g.font = '900 96px Inter, "Arial Black", Arial, sans-serif'
+  g.fillStyle = PALETTE.ink
+  g.font = '900 96px "BOMIS Display", "Arial Black", Arial, sans-serif'
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   g.fillText(text, 512, 108)
-  g.fillStyle = '#ef4444'
+  g.fillStyle = PALETTE.crimson
   g.fillRect(0, 182, 1024, 18)
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
@@ -230,7 +230,7 @@ export function buildWorld(q) {
   add(plaza, kit.geo('plazaTop', () => new THREE.CircleGeometry(6.0, 72)), pMat, { y: 0.215, rx: -Math.PI / 2, cast: false })
   // planter + flag tower
   add(plaza, kit.cyl(1.55, 1.7, 0.55, 40), kit.mat('#ffffff', { roughness: 0.6 }), { y: 0.48 })
-  add(plaza, kit.cyl(1.62, 1.62, 0.1, 40), kit.mat(PALETTE.red, { roughness: 0.5 }), { y: 0.78 })
+  add(plaza, kit.cyl(1.62, 1.62, 0.1, 40), kit.mat(PALETTE.crimson, { roughness: 0.5 }), { y: 0.78 })
   add(plaza, kit.cyl(1.4, 1.4, 0.1, 40), kit.mat('#7b4f32'), { y: 0.76, cast: false })
   const shrubCols = ['#5cb85c', '#77c46a', '#4fae5a']
   for (let i = 0; i < 10; i++) {
@@ -240,7 +240,7 @@ export function buildWorld(q) {
   }
   const poleH = 7.2
   add(plaza, kit.cyl(0.08, 0.11, poleH, 12), kit.mat('#ffffff', { metalness: 0.5, roughness: 0.3 }), { y: 0.8 + poleH / 2 })
-  add(plaza, kit.sphere(0.18, 14), kit.mat(PALETTE.yellow, { metalness: 0.6, roughness: 0.3 }), { y: 0.8 + poleH + 0.12 })
+  add(plaza, kit.sphere(0.18, 14), kit.mat(PALETTE.gold, { metalness: 0.6, roughness: 0.3 }), { y: 0.8 + poleH + 0.12 })
   const flagGeo = new THREE.PlaneGeometry(2.6, 1.6, 20, 8)
   flagGeo.translate(1.3, 0, 0)
   kit.track(flagGeo)
@@ -268,7 +268,7 @@ export function buildWorld(q) {
   })
 
   // lamps + bunting radiating from the flag pole
-  const lampMat = kit.mat(PALETTE.navy2, { metalness: 0.4, roughness: 0.4 })
+  const lampMat = kit.mat(PALETTE.burgundy, { metalness: 0.4, roughness: 0.4 })
   const glow = kit.mat('#fff6d6', { emissive: '#ffe9a8', emissiveIntensity: 0.8, roughness: 0.3 })
   const lampTops = []
   for (let i = 0; i < 8; i++) {
@@ -293,7 +293,7 @@ export function buildWorld(q) {
   const top = new THREE.Vector3(0, 0.8 + poleH - 1.2, 0)
   const lineMat = new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.85 })
   kit.track(lineMat)
-  const penCols = ['#f5c343', '#ef4444', '#1f5fbf', '#ffffff', '#3aa877']
+  const penCols = [PALETTE.gold, PALETTE.crimson, PALETTE.orange, '#ffffff', '#3aa877']
   const penData = []
   let pi = 0
   lampTops.forEach((lt, si) => {
@@ -337,7 +337,7 @@ export function buildWorld(q) {
     b.rotation.y = ry
     add(b, kit.rbox(1.3, 0.08, 0.36, 0.03), kit.mat(PALETTE.wood), { y: 0.36 })
     add(b, kit.rbox(1.3, 0.3, 0.07, 0.03), kit.mat(PALETTE.wood), { y: 0.56, z: -0.17, rx: -0.12 })
-    for (const sx of [-0.52, 0.52]) add(b, kit.rbox(0.07, 0.36, 0.34, 0.02), kit.mat(PALETTE.navy2), { x: sx, y: 0.18 })
+    for (const sx of [-0.52, 0.52]) add(b, kit.rbox(0.07, 0.36, 0.34, 0.02), kit.mat(PALETTE.burgundy), { x: sx, y: 0.18 })
     root.add(b)
   }
   for (const a of [60, 120, -60, -120, 22, 158, -22, -158]) {
@@ -382,13 +382,13 @@ export function buildWorld(q) {
   const arch = new THREE.Group()
   arch.position.set(0, 0, 21.4)
   root.add(arch)
-  const navy = kit.mat(PALETTE.navy2, { roughness: 0.5 })
+  const navy = kit.mat(PALETTE.burgundy, { roughness: 0.5 })
   for (const s of [-1, 1]) {
     add(arch, kit.rbox(0.7, 3.1, 0.7, 0.14), navy, { x: s * 3.1, y: 1.55 })
-    add(arch, kit.rbox(0.9, 0.2, 0.9, 0.08), kit.mat(PALETTE.yellow), { x: s * 3.1, y: 3.15 })
-    add(arch, kit.sphere(0.28, 16), kit.mat(PALETTE.red, { roughness: 0.4 }), { x: s * 3.1, y: 3.5 })
+    add(arch, kit.rbox(0.9, 0.2, 0.9, 0.08), kit.mat(PALETTE.gold), { x: s * 3.1, y: 3.15 })
+    add(arch, kit.sphere(0.28, 16), kit.mat(PALETTE.crimson, { roughness: 0.4 }), { x: s * 3.1, y: 3.5 })
   }
-  add(arch, kit.rbox(6.9, 1.05, 0.32, 0.12), kit.mat(PALETTE.yellow, { roughness: 0.6 }), { y: 2.55 })
+  add(arch, kit.rbox(6.9, 1.05, 0.32, 0.12), kit.mat(PALETTE.gold, { roughness: 0.6 }), { y: 2.55 })
   const banner = bannerTexture('THE PLAYVERSE')
   kit.track(banner)
   const bMat = new THREE.MeshStandardMaterial({ map: banner, roughness: 0.6 })
@@ -403,7 +403,7 @@ export function buildWorld(q) {
   }
   const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.14, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 2 })
   kit.track(starGeo)
-  const star = add(arch, starGeo, kit.mat(PALETTE.red, { roughness: 0.4 }), { y: 3.55, z: -0.07 })
+  const star = add(arch, starGeo, kit.mat(PALETTE.crimson, { roughness: 0.4 }), { y: 3.55, z: -0.07 })
   updaters.push((t) => (star.rotation.y = Math.sin(t * 0.8) * 0.5))
 
   // ── back lookout: telescope + benches ────────────────────
@@ -415,7 +415,7 @@ export function buildWorld(q) {
   const scope = new THREE.Group()
   scope.position.set(0, 0, -0.5)
   add(scope, kit.cyl(0.05, 0.08, 1.1, 10), navy, { y: 0.7 })
-  add(scope, kit.cyl(0.1, 0.13, 0.7, 14), kit.mat(PALETTE.yellow, { metalness: 0.4, roughness: 0.35 }), { y: 1.3, rx: 1.1 })
+  add(scope, kit.cyl(0.1, 0.13, 0.7, 14), kit.mat(PALETTE.gold, { metalness: 0.4, roughness: 0.35 }), { y: 1.3, rx: 1.1 })
   look.add(scope)
 
   // ── landscaping (instanced trees, bushes, flowers) ───────
@@ -553,14 +553,14 @@ export function buildWorld(q) {
 
   // ── people strolling along the paths ─────────────────────
   const walkers = [
-    { c: 6, speed: 0.022, off: 0.1, shirt: '#ef4444' },
-    { c: 6, speed: 0.018, off: 0.6, shirt: '#7cc2f2' },
-    { c: 2, speed: 0.02, off: 0.3, shirt: '#f5c343' },
+    { c: 6, speed: 0.022, off: 0.1, shirt: PALETTE.crimson },
+    { c: 6, speed: 0.018, off: 0.6, shirt: PALETTE.orange },
+    { c: 2, speed: 0.02, off: 0.3, shirt: PALETTE.gold },
     { c: 5, speed: 0.024, off: 0.75, shirt: '#ffffff' },
-    { c: 7, speed: 0.03, off: 0.2, shirt: '#1f5fbf' },
+    { c: 7, speed: 0.03, off: 0.2, shirt: PALETTE.orange },
     { c: 0, speed: 0.035, off: 0.5, shirt: '#f39ab7' },
   ].map((wk, i) => {
-    const p = person(kit, wk.shirt, { i, shorts: i % 2 ? '#0b1b3d' : '#1f5fbf' })
+    const p = person(kit, wk.shirt, { i, shorts: i % 2 ? PALETTE.ink : PALETTE.orange })
     p.userData.baseY = 0.05
     root.add(p)
     return { ...wk, p }
@@ -615,7 +615,7 @@ export function buildWorld(q) {
     c.width = 512
     c.height = 64
     const g = c.getContext('2d')
-    const cols = ['#ef4444', '#ffffff', '#f5c343', '#ffffff']
+    const cols = [PALETTE.crimson, '#ffffff', PALETTE.gold, '#ffffff']
     for (let i = 0; i < 16; i++) {
       g.fillStyle = cols[i % 4]
       g.fillRect(i * 32, 0, 32, 64)
@@ -640,7 +640,7 @@ export function buildWorld(q) {
   env.castShadow = true
   balloon.add(env)
   add(balloon, kit.rbox(0.8, 0.55, 0.8, 0.12), kit.mat('#b07a48'), { y: -3.6 })
-  add(balloon, kit.rbox(0.86, 0.1, 0.86, 0.04), kit.mat(PALETTE.navy2), { y: -3.34 })
+  add(balloon, kit.rbox(0.86, 0.1, 0.86, 0.04), kit.mat(PALETTE.burgundy), { y: -3.34 })
   for (const [x, z] of [[-0.35, -0.35], [0.35, -0.35], [-0.35, 0.35], [0.35, 0.35]]) rod(balloon, kit, [x, -3.3, z], [x * 2.2, -2.2, z * 2.2], 0.02, kit.mat('#6b4a2e'))
   balloon.position.set(22, 2.2, -30)
   balloon.scale.setScalar(1.1)

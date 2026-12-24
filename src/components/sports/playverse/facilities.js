@@ -39,7 +39,7 @@ function smooth(v) {
 export function person(kit, shirt, o = {}) {
   const g = new THREE.Group()
   const skin = kit.mat(o.skin || PALETTE.skin[(o.i || 0) % PALETTE.skin.length], { roughness: 0.7 })
-  const shorts = kit.mat(o.shorts || '#1f2a44')
+  const shorts = kit.mat(o.shorts || PALETTE.ink)
   const top = kit.mat(shirt, { roughness: 0.7 })
   const legG = kit.geo('pp:leg', () => new THREE.CapsuleGeometry(0.07, 0.26, 3, 8).translate(0, -0.16, 0))
   const armG = kit.geo('pp:arm', () => new THREE.CapsuleGeometry(0.048, 0.22, 3, 8).translate(0, -0.13, 0))
@@ -129,7 +129,7 @@ function plane(parent, kit, w, h, material, { x = 0, y = 0, z = 0, rx = 0, ry = 
   return m
 }
 
-function bench(parent, kit, x, z, ry = 0, color = PALETTE.navy2) {
+function bench(parent, kit, x, z, ry = 0, color = PALETTE.burgundy) {
   const b = new THREE.Group()
   b.position.set(x, 0, z)
   b.rotation.y = ry
@@ -211,7 +211,7 @@ function buildSwimming(kit, q) {
       m4.makeTranslation(x, top + 0.15, z)
       beads.setMatrixAt(n, m4)
       const end = i < 6 || i > beadsPer - 7
-      beads.setColorAt(n, col.set(end ? (i % 2 ? '#ef4444' : '#ffffff') : i % 2 ? '#f5c343' : '#1f5fbf'))
+      beads.setColorAt(n, col.set(end ? (i % 2 ? PALETTE.crimson : '#ffffff') : i % 2 ? PALETTE.gold : PALETTE.orange))
       n++
     }
   }
@@ -221,7 +221,7 @@ function buildSwimming(kit, q) {
   // starting blocks
   for (let l = 0; l < 6; l++) {
     const z = pz - PD / 2 + (PD / 6) * (l + 0.5)
-    const blk = add(g, kit.rbox(0.42, 0.3, 0.42, 0.07), kit.mat(l % 2 ? '#0b2a5b' : '#1f5fbf', { roughness: 0.5 }), { x: px - PW / 2 - 0.55, y: top + 0.15, z })
+    const blk = add(g, kit.rbox(0.42, 0.3, 0.42, 0.07), kit.mat(l % 2 ? PALETTE.burgundy : PALETTE.orange, { roughness: 0.5 }), { x: px - PW / 2 - 0.55, y: top + 0.15, z })
     blk.rotation.z = 0.12
   }
   // ladder rails
@@ -249,10 +249,10 @@ function buildSwimming(kit, q) {
   kit.track(corrMatL)
   add(g, kit.rbox(0.36, WALL_H, D - 0.2, 0.08), corrMatL, { x: -W / 2 + 0.2, y: top + WALL_H / 2, z: 0.1 })
   // navy skirting & yellow trim on walls
-  add(g, kit.rbox(W, 0.5, 0.42, 0.06), kit.mat(PALETTE.navy2), { y: top + 0.25, z: -D / 2 + 0.2 })
-  add(g, kit.rbox(0.42, 0.5, D - 0.2, 0.06), kit.mat(PALETTE.navy2), { x: -W / 2 + 0.2, y: top + 0.25, z: 0.1 })
-  add(g, kit.rbox(W, 0.14, 0.44, 0.05), kit.mat(PALETTE.yellow), { y: top + WALL_H, z: -D / 2 + 0.2 })
-  add(g, kit.rbox(0.44, 0.14, D - 0.2, 0.05), kit.mat(PALETTE.yellow), { x: -W / 2 + 0.2, y: top + WALL_H, z: 0.1 })
+  add(g, kit.rbox(W, 0.5, 0.42, 0.06), kit.mat(PALETTE.burgundy), { y: top + 0.25, z: -D / 2 + 0.2 })
+  add(g, kit.rbox(0.42, 0.5, D - 0.2, 0.06), kit.mat(PALETTE.burgundy), { x: -W / 2 + 0.2, y: top + 0.25, z: 0.1 })
+  add(g, kit.rbox(W, 0.14, 0.44, 0.05), kit.mat(PALETTE.gold), { y: top + WALL_H, z: -D / 2 + 0.2 })
+  add(g, kit.rbox(0.44, 0.14, D - 0.2, 0.05), kit.mat(PALETTE.gold), { x: -W / 2 + 0.2, y: top + WALL_H, z: 0.1 })
   // mural on the back wall
   const mural = new THREE.MeshStandardMaterial({ map: T.muralTexture(q.aniso), roughness: 0.7 })
   kit.track(mural.map)
@@ -309,12 +309,12 @@ function buildSwimming(kit, q) {
   // lifeguard chair + loungers + people
   const chair = new THREE.Group()
   chair.position.set(px + PW / 2 + 0.95, top, pz - 1.6)
-  const yel = kit.mat(PALETTE.yellow, { roughness: 0.5 })
+  const yel = kit.mat(PALETTE.gold, { roughness: 0.5 })
   for (const [x, z] of [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]]) rod(chair, kit, [x, 0, z], [x * 0.6, 1.3, z * 0.6], 0.035, kit.mat('#ffffff'))
   add(chair, kit.rbox(0.45, 0.08, 0.45, 0.04), yel, { y: 1.32 })
   add(chair, kit.rbox(0.45, 0.4, 0.06, 0.03), yel, { y: 1.55, x: 0.2, ry: Math.PI / 2 })
   g.add(chair)
-  const guard = person(kit, '#ef4444', { i: 1, shorts: '#ef4444' })
+  const guard = person(kit, PALETTE.crimson, { i: 1, shorts: PALETTE.crimson })
   guard.position.set(px + PW / 2 + 0.95, top + 0.95, pz - 1.6)
   guard.rotation.y = -Math.PI / 2
   guard.userData.legL.rotation.x = -1.4
@@ -323,17 +323,17 @@ function buildSwimming(kit, q) {
   for (let i = 0; i < 2; i++) {
     const l = new THREE.Group()
     l.position.set(-3.6 + i * 1.3, top, D / 2 - 0.85)
-    add(l, kit.rbox(0.62, 0.08, 1.2, 0.04), kit.mat(i ? '#7cc2f2' : '#ffffff'), { y: 0.25 })
-    add(l, kit.rbox(0.62, 0.08, 0.5, 0.04), kit.mat(i ? '#7cc2f2' : '#ffffff'), { y: 0.4, z: -0.6, rx: 0.6 })
+    add(l, kit.rbox(0.62, 0.08, 1.2, 0.04), kit.mat(i ? PALETTE.orange : '#ffffff'), { y: 0.25 })
+    add(l, kit.rbox(0.62, 0.08, 0.5, 0.04), kit.mat(i ? PALETTE.orange : '#ffffff'), { y: 0.4, z: -0.6, rx: 0.6 })
     for (const sx of [-0.25, 0.25]) for (const sz of [-0.5, 0.5]) add(l, kit.cyl(0.025, 0.025, 0.22, 6), kit.mat('#c9ced3'), { x: sx, y: 0.11, z: sz })
     g.add(l)
   }
-  const towelColors = ['#f5c343', '#ef4444']
+  const towelColors = [PALETTE.gold, PALETTE.crimson]
   towelColors.forEach((c, i) => add(g, kit.rbox(0.5, 0.03, 0.9, 0.02), kit.mat(c), { x: -3.6 + i * 1.3, y: top + 0.31, z: D / 2 - 0.75 }))
 
   // swimmers (head + cap + arms) moving along lanes
   const swimmers = []
-  const capCols = ['#ef4444', '#f5c343', '#ffffff']
+  const capCols = [PALETTE.crimson, PALETTE.gold, '#ffffff']
   ;[1, 3, 4].forEach((lane, i) => {
     const s = new THREE.Group()
     const z = pz - PD / 2 + (PD / 6) * (lane + 0.5)
@@ -349,7 +349,7 @@ function buildSwimming(kit, q) {
     g.add(s)
   })
 
-  const kids = [person(kit, '#1f5fbf', { i: 2, shorts: '#0b1b3d' }), person(kit, '#f5c343', { i: 3, shorts: '#1f5fbf' })]
+  const kids = [person(kit, PALETTE.orange, { i: 2, shorts: PALETTE.ink }), person(kit, PALETTE.gold, { i: 3, shorts: PALETTE.orange })]
   kids[0].position.set(px - PW / 2 - 0.6, top, pz + PD / 2 + 0.75)
   kids[0].rotation.y = 0.6
   kids[1].position.set(px - PW / 2 + 0.6, top, pz + PD / 2 + 0.85)
@@ -438,7 +438,7 @@ function buildFootball(kit, q) {
       const x = sx * (PW / 2 - 0.25)
       const z = sz * (PD / 2 - 0.25)
       rod(g, kit, [x, top, z], [x, top + 0.75, z], 0.02, kit.mat('#ffffff'))
-      const f = new THREE.Mesh(flagG, kit.mat(sz < 0 ? PALETTE.yellow : PALETTE.red, { side: THREE.DoubleSide }))
+      const f = new THREE.Mesh(flagG, kit.mat(sz < 0 ? PALETTE.gold : PALETTE.crimson, { side: THREE.DoubleSide }))
       f.position.set(x, top + 0.75, z)
       g.add(f)
       flags.push(f)
@@ -447,12 +447,12 @@ function buildFootball(kit, q) {
   for (const sx of [-1, 1]) {
     const x = sx * (W / 2 - 0.35)
     const z = -D / 2 + 0.35
-    add(g, kit.cyl(0.08, 0.13, 5.4, 10), kit.mat(PALETTE.navy2, { metalness: 0.4, roughness: 0.4 }), { x, y: top + 2.7, z })
+    add(g, kit.cyl(0.08, 0.13, 5.4, 10), kit.mat(PALETTE.burgundy, { metalness: 0.4, roughness: 0.4 }), { x, y: top + 2.7, z })
     const head = new THREE.Group()
     head.position.set(x, top + 5.45, z)
     head.rotation.y = sx > 0 ? -0.6 : 0.6
     head.rotation.x = 0.35
-    add(head, kit.rbox(1.25, 0.62, 0.18, 0.06), kit.mat(PALETTE.navy2), {})
+    add(head, kit.rbox(1.25, 0.62, 0.18, 0.06), kit.mat(PALETTE.burgundy), {})
     for (let i = 0; i < 3; i++)
       for (let j = 0; j < 2; j++) add(head, kit.rbox(0.32, 0.22, 0.04, 0.03), kit.mat('#fffbe8', { emissive: '#fff6cc', emissiveIntensity: 0.9 }), { x: -0.4 + i * 0.4, y: -0.14 + j * 0.28, z: 0.1, cast: false })
     g.add(head)
@@ -460,19 +460,19 @@ function buildFootball(kit, q) {
   // small stand behind the pitch
   const stand = new THREE.Group()
   stand.position.set(0, 0, -D / 2 - 1.2)
-  const seatCols = ['#ef4444', '#f5c343', '#1f5fbf']
+  const seatCols = [PALETTE.crimson, PALETTE.gold, PALETTE.orange]
   for (let r = 0; r < 3; r++) {
     add(stand, kit.rbox(8.5 - r * 0.0, 0.32 + r * 0.32, 0.6, 0.1), kit.mat('#e9e4da'), { y: (0.32 + r * 0.32) / 2, z: -r * 0.6 + 0.6 })
     for (let i = 0; i < 12; i++) add(stand, kit.rbox(0.42, 0.18, 0.34, 0.06), kit.mat(seatCols[(i + r) % 3], { roughness: 0.5 }), { x: -3.85 + i * 0.7, y: 0.32 + r * 0.32 + 0.09, z: -r * 0.6 + 0.6 })
   }
-  add(stand, kit.rbox(8.9, 0.12, 2.3, 0.05), kit.mat(PALETTE.navy2), { y: 1.9 + 0.5, z: 0 })
-  for (const sx of [-4.3, 4.3]) add(stand, kit.cyl(0.06, 0.06, 2.4, 8), kit.mat(PALETTE.navy2), { x: sx, y: 1.2, z: -0.9 })
+  add(stand, kit.rbox(8.9, 0.12, 2.3, 0.05), kit.mat(PALETTE.burgundy), { y: 1.9 + 0.5, z: 0 })
+  for (const sx of [-4.3, 4.3]) add(stand, kit.cyl(0.06, 0.06, 2.4, 8), kit.mat(PALETTE.burgundy), { x: sx, y: 1.2, z: -0.9 })
   g.add(stand)
   // players + rolling ball
-  const shirts = ['#ef4444', '#ef4444', '#1f5fbf', '#1f5fbf', '#f5c343']
+  const shirts = [PALETTE.crimson, PALETTE.crimson, PALETTE.gold, PALETTE.gold, PALETTE.ink]
   const pos = [[-3.2, -1.2], [2.6, 1.8], [-1.0, 2.0], [3.6, -2.2], [-6.4, 0]]
   const players = shirts.map((c, i) => {
-    const p = person(kit, c, { i, shorts: i === 4 ? '#0b1b3d' : '#ffffff', hair: i % 2 ? '#3a2316' : '#1a120c' })
+    const p = person(kit, c, { i, shorts: i === 4 ? PALETTE.ink : '#ffffff', hair: i % 2 ? '#3a2316' : '#1a120c' })
     p.position.set(pos[i][0], top, pos[i][1])
     p.userData.baseY = top
     p.userData.home = pos[i]
@@ -556,7 +556,7 @@ function buildCricket(kit, q) {
     add(g, kit.rbox(0.3, 0.03, 0.03, 0.01), kit.mat('#d84b3c'), { x, y: top + 0.64, z: -5.9 })
   }
   // batter, bowler, kit bag
-  const batter = person(kit, '#ffffff', { i: 2, shorts: '#ffffff', cap: '#0b2a5b' })
+  const batter = person(kit, '#ffffff', { i: 2, shorts: '#ffffff', cap: PALETTE.burgundy })
   batter.position.set(lanes[0] + 0.25, top, -5.3)
   batter.rotation.y = Math.PI * 0.95
   const bat = new THREE.Group()
@@ -572,14 +572,14 @@ function buildCricket(kit, q) {
   bowler.userData.baseY = top
   bowler.rotation.y = Math.PI
   g.add(bowler)
-  const batter2 = person(kit, '#ffffff', { i: 3, shorts: '#ffffff', cap: '#ef4444' })
+  const batter2 = person(kit, '#ffffff', { i: 3, shorts: '#ffffff', cap: PALETTE.crimson })
   batter2.position.set(lanes[1] - 0.25, top, -5.3)
   batter2.rotation.y = Math.PI
   g.add(batter2)
   const bag = new THREE.Group()
   bag.position.set(W / 2 + 0.7, 0, -4)
-  add(bag, kit.rbox(0.9, 0.35, 0.4, 0.15), kit.mat(PALETTE.navy2), { y: 0.18 })
-  add(bag, kit.rbox(0.92, 0.06, 0.1, 0.03), kit.mat(PALETTE.yellow), { y: 0.3 })
+  add(bag, kit.rbox(0.9, 0.35, 0.4, 0.15), kit.mat(PALETTE.burgundy), { y: 0.18 })
+  add(bag, kit.rbox(0.92, 0.06, 0.1, 0.03), kit.mat(PALETTE.gold), { y: 0.3 })
   g.add(bag)
   bench(g, kit, W / 2 + 0.8, -1.6, -Math.PI / 2)
   const ball = add(g, kit.sphere(0.07, 12), kit.mat('#c4262b', { roughness: 0.4 }), { x: lanes[0], y: top + 1, z: 5 })
@@ -636,7 +636,7 @@ function buildPickleball(kit, q) {
   surface(g, kit, PW, PD, T.pickleballTexture(q.aniso), top + 0.01)
   const courtX = [-2.84, 2.84]
   const cw = 4.69
-  const post = kit.mat(PALETTE.navy2, { metalness: 0.3, roughness: 0.4 })
+  const post = kit.mat(PALETTE.burgundy, { metalness: 0.3, roughness: 0.4 })
   for (const cx of courtX) {
     for (const s of [-1, 1]) add(g, kit.cyl(0.04, 0.04, 0.55, 8), post, { x: cx + s * (cw / 2 + 0.15), y: top + 0.27 })
     plane(g, kit, cw + 0.3, 0.42, netMaterial(kit, '#1b1b1b', 18, 1.6, 0.85, 12), { x: cx, y: top + 0.31, ry: 0 })
@@ -658,7 +658,7 @@ function buildPickleball(kit, q) {
     return pd
   }
   const mk = (shirt, i, x, z, ry, pc) => {
-    const p = person(kit, shirt, { i, shorts: '#0b1b3d' })
+    const p = person(kit, shirt, { i, shorts: PALETTE.ink })
     p.position.set(x, top, z)
     p.rotation.y = ry
     p.userData.baseY = top
@@ -666,10 +666,10 @@ function buildPickleball(kit, q) {
     g.add(p)
     return p
   }
-  const pA1 = mk('#f5c343', 0, courtX[0], -3.0, 0, '#ef4444')
-  const pA2 = mk('#ef4444', 1, courtX[0] + 0.3, 3.0, Math.PI, '#1f5fbf')
-  const pB1 = mk('#7cc2f2', 2, courtX[1] - 0.6, -2.4, 0, '#f5c343')
-  const pB2 = mk('#ffffff', 3, courtX[1] + 0.8, 2.6, Math.PI, '#ef4444')
+  const pA1 = mk(PALETTE.gold, 0, courtX[0], -3.0, 0, PALETTE.crimson)
+  const pA2 = mk(PALETTE.crimson, 1, courtX[0] + 0.3, 3.0, Math.PI, PALETTE.orange)
+  const pB1 = mk(PALETTE.orange, 2, courtX[1] - 0.6, -2.4, 0, PALETTE.gold)
+  const pB2 = mk('#ffffff', 3, courtX[1] + 0.8, 2.6, Math.PI, PALETTE.crimson)
   const ball = add(g, kit.sphere(0.07, 12), kit.mat('#d9f24a', { roughness: 0.5, emissive: '#5a6a00', emissiveIntensity: 0.3 }), { y: top + 0.6 })
   const ball2 = add(g, kit.sphere(0.07, 12), kit.mat('#d9f24a', { roughness: 0.5, emissive: '#5a6a00', emissiveIntensity: 0.3 }), { y: top + 0.6 })
   bench(g, kit, 0, D / 2 + 0.55, Math.PI)
@@ -732,8 +732,8 @@ function buildBadminton(kit, q) {
   // windows on the back wall
   for (let i = 0; i < 5; i++) add(g, kit.rbox(1.5, 0.7, 0.06, 0.05), kit.mat('#cdeffd', { roughness: 0.1, metalness: 0.2, emissive: '#bfe6ff', emissiveIntensity: 0.25 }), { x: -4.8 + i * 2.4, y: top + H - 0.75, z: -D / 2 + 0.36, cast: false })
   // yellow + red trims
-  add(g, kit.rbox(W, 0.12, 0.38, 0.04), kit.mat(PALETTE.yellow), { y: top + H, z: -D / 2 + 0.17 })
-  add(g, kit.rbox(0.38, 0.12, D - 0.34, 0.04), kit.mat(PALETTE.yellow), { x: -W / 2 + 0.17, y: top + H, z: 0.17 })
+  add(g, kit.rbox(W, 0.12, 0.38, 0.04), kit.mat(PALETTE.gold), { y: top + H, z: -D / 2 + 0.17 })
+  add(g, kit.rbox(0.38, 0.12, D - 0.34, 0.04), kit.mat(PALETTE.gold), { x: -W / 2 + 0.17, y: top + H, z: 0.17 })
   // columns + roof trusses (cutaway roof: frame + back slope panels)
   const steel = kit.mat('#ffffff', { roughness: 0.4, metalness: 0.2 })
   const tx = [-W / 2 + 0.2, -W / 6, W / 6, W / 2 - 0.2]
@@ -772,7 +772,7 @@ function buildBadminton(kit, q) {
     return r
   }
   const mk = (shirt, i, x, z, ry, rc) => {
-    const p = person(kit, shirt, { i, shorts: '#0b1b3d' })
+    const p = person(kit, shirt, { i, shorts: PALETTE.ink })
     p.position.set(x, top, z)
     p.rotation.y = ry
     p.userData.baseY = top
@@ -781,10 +781,10 @@ function buildBadminton(kit, q) {
     return p
   }
   const players = [
-    mk('#f5c343', 0, courtX[0], -2.6, 0, '#ef4444'),
-    mk('#1f5fbf', 1, courtX[0] + 0.2, 2.6, Math.PI, '#f5c343'),
-    mk('#ef4444', 2, courtX[1] - 0.3, -2.3, 0, '#1f5fbf'),
-    mk('#ffffff', 3, courtX[1] + 0.4, 2.4, Math.PI, '#ef4444'),
+    mk(PALETTE.gold, 0, courtX[0], -2.6, 0, PALETTE.crimson),
+    mk(PALETTE.orange, 1, courtX[0] + 0.2, 2.6, Math.PI, PALETTE.gold),
+    mk(PALETTE.crimson, 2, courtX[1] - 0.3, -2.3, 0, PALETTE.orange),
+    mk('#ffffff', 3, courtX[1] + 0.4, 2.4, Math.PI, PALETTE.crimson),
   ]
   const shuttleG = kit.geo('shuttle', () => {
     const cone = new THREE.ConeGeometry(0.07, 0.14, 10, 1, true)
@@ -794,7 +794,7 @@ function buildBadminton(kit, q) {
   const mkShuttle = () => {
     const s = new THREE.Group()
     add(s, shuttleG, kit.mat('#ffffff', { side: THREE.DoubleSide }), { cast: false })
-    add(s, kit.sphere(0.035, 8), kit.mat('#f5c343'), { cast: false })
+    add(s, kit.sphere(0.035, 8), kit.mat(PALETTE.gold), { cast: false })
     g.add(s)
     return s
   }
@@ -843,7 +843,7 @@ function buildCourt(kit, q) {
   const CW = 10.4
   const CD = 6.5
   surface(g, kit, CW, CD, T.basketballTexture(q.aniso), top + 0.03)
-  const yel = kit.mat(PALETTE.yellow, { roughness: 0.45, metalness: 0.15 })
+  const yel = kit.mat(PALETTE.gold, { roughness: 0.45, metalness: 0.15 })
   const white = kit.mat('#ffffff', { roughness: 0.3 })
   const rings = []
   const HS = 1.35 // hoops slightly over-scaled so they read at island zoom
@@ -852,11 +852,11 @@ function buildCourt(kit, q) {
     hg.position.set(s * (CW / 2 + 0.55), top, 0)
     hg.scale.setScalar(HS)
     g.add(hg)
-    add(hg, kit.rbox(0.5, 0.15, 0.6, 0.06), kit.mat('#0b2a5b'), { y: 0.08 })
+    add(hg, kit.rbox(0.5, 0.15, 0.6, 0.06), kit.mat(PALETTE.burgundy), { y: 0.08 })
     add(hg, kit.cyl(0.07, 0.08, 2.35, 10), yel, { y: 1.2 })
     rod(hg, kit, [0, 2.2, 0], [-s * 0.55, 2.2, 0], 0.05, yel)
     add(hg, kit.rbox(0.07, 0.86, 1.4, 0.03), white, { x: -s * 0.6, y: 2.25 })
-    const sqM = kit.mat('#ef4444')
+    const sqM = kit.mat(PALETTE.crimson)
     for (const [yy, zz, hh, dd] of [[2.05, 0, 0.03, 0.5], [2.37, 0, 0.03, 0.5], [2.21, -0.235, 0.35, 0.03], [2.21, 0.235, 0.35, 0.03]])
       add(hg, kit.rbox(0.02, hh, dd, 0.005), sqM, { x: -s * 0.64, y: yy, z: zz, cast: false })
     const ring = new THREE.Mesh(kit.geo('bring', () => new THREE.TorusGeometry(0.24, 0.025, 8, 24)), kit.mat('#ff6a1f', { roughness: 0.4, metalness: 0.3 }))
@@ -875,17 +875,17 @@ function buildCourt(kit, q) {
     add(g, kit.cyl(0.13, 0.13, 0.025, 12), kit.mat('#ff7a1a'), { x: c.position.x, y: top + 0.012, z: c.position.z, cast: false })
   }
   // basketball players
-  const p1 = person(kit, '#ef4444', { i: 1, shorts: '#ef4444' })
+  const p1 = person(kit, PALETTE.crimson, { i: 1, shorts: PALETTE.crimson })
   p1.position.set(-2.2, top + 0.03, 0.6)
   p1.userData.baseY = top + 0.03
   g.add(p1)
-  const p2 = person(kit, '#1f5fbf', { i: 3, shorts: '#1f5fbf' })
+  const p2 = person(kit, PALETTE.orange, { i: 3, shorts: PALETTE.orange })
   p2.position.set(-3.3, top + 0.03, -0.5)
   p2.userData.baseY = top + 0.03
   p2.userData.armL.rotation.x = -2.5
   p2.userData.armR.rotation.x = -2.5
   g.add(p2)
-  const p3 = person(kit, '#f5c343', { i: 0, shorts: '#0b1b3d' })
+  const p3 = person(kit, PALETTE.gold, { i: 0, shorts: PALETTE.ink })
   p3.position.set(2.4, top + 0.03, -1.2)
   p3.userData.baseY = top + 0.03
   g.add(p3)
@@ -903,12 +903,12 @@ function buildCourt(kit, q) {
     const s = Math.sin(a)
     return [loopA * Math.sign(c) * Math.pow(Math.abs(c), 0.35), loopB * Math.sign(s) * Math.pow(Math.abs(s), 0.35)]
   }
-  const skaters = ['#7cc2f2', '#ef4444', '#f5c343'].map((c, i) => {
-    const s = person(kit, c, { i: i + 1, shorts: '#0b1b3d', cap: i === 1 ? '#ffffff' : undefined })
+  const skaters = [PALETTE.orange, PALETTE.crimson, PALETTE.gold].map((c, i) => {
+    const s = person(kit, c, { i: i + 1, shorts: PALETTE.ink, cap: i === 1 ? '#ffffff' : undefined })
     // skate boots with wheels
     for (const leg of [s.userData.legL, s.userData.legR]) {
       add(leg, kit.rbox(0.13, 0.08, 0.24, 0.03), kit.mat('#ffffff'), { y: -0.36, z: 0.03 })
-      for (const wz of [-0.07, 0.11]) add(leg, kit.cyl(0.03, 0.03, 0.1, 8), kit.mat('#ef4444'), { y: -0.41, z: wz, rz: Math.PI / 2 })
+      for (const wz of [-0.07, 0.11]) add(leg, kit.cyl(0.03, 0.03, 0.1, 8), kit.mat(PALETTE.crimson), { y: -0.41, z: wz, rz: Math.PI / 2 })
     }
     s.userData.armL.rotation.z = -0.9
     s.userData.armR.rotation.z = 0.9

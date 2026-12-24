@@ -14,7 +14,7 @@
   
     padding: 24px;
   
-    background: rgba(3, 13, 30, 0.7);
+    background: rgb(var(--rgb-ink) / 0.72);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   
@@ -30,7 +30,7 @@
     grid-template-columns: 0.85fr 1.15fr;
   
     overflow: hidden;
-    background: #ffffff;
+    background: var(--white);
     border-radius: 24px;
   
     box-shadow: 0 40px 100px rgba(0, 0, 0, 0.35);
@@ -49,13 +49,13 @@
     flex-direction: column;
     justify-content: space-between;
   
-    color: #ffffff;
+    color: var(--white);
   
     background:
       linear-gradient(
-        145deg,
-        #E03E1A 0%,
-        #C22F10 100%
+        150deg,
+        var(--crimson-deep) 0%,
+        var(--crimson-ink) 62%
       );
   }
   
@@ -68,8 +68,7 @@
     font-weight: 700;
   
     letter-spacing: 0.22em;
-  
-    opacity: 0.75;
+    color: var(--gold);
   }
   
   .admissions-info h2 {
@@ -89,7 +88,7 @@
     font-size: 0.95rem;
     line-height: 1.7;
   
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.84);
   }
   
   
@@ -118,14 +117,14 @@
   
     letter-spacing: 0.18em;
   
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--gold-tint);
   }
   
   .admissions-contact p,
   .admissions-contact a {
     margin: 0;
   
-    color: #ffffff;
+    color: var(--white);
   
     font-size: 0.82rem;
     line-height: 1.55;
@@ -160,9 +159,9 @@
     border: 0;
     border-radius: 50%;
   
-    background: #f1f4f8;
+    background: var(--neutral-wash);
   
-    color: #0b2a5b;
+    color: var(--color-text);
   
     font-size: 1.7rem;
     font-weight: 300;
@@ -177,7 +176,7 @@
   .admissions-close:hover {
     transform: rotate(90deg);
   
-    background: #e4e9f0;
+    background: var(--neutral-tint);
   }
   
   
@@ -192,10 +191,10 @@
   
     margin-bottom: 8px;
   
-    color: #4779ba;
+    color: var(--color-accent);
   
     font-size: 0.67rem;
-    font-weight: 800;
+    font-weight: 700;
   
     letter-spacing: 0.2em;
   }
@@ -203,7 +202,7 @@
   .admissions-form-heading h3 {
     margin: 0;
   
-    color: #0b2a5b;
+    color: var(--color-text);
   
     font-size: clamp(1.8rem, 3vw, 2.5rem);
   
@@ -236,7 +235,7 @@
   }
   
   .admissions-field label {
-    color: #25354d;
+    color: var(--color-text-soft);
   
     font-size: 0.7rem;
     font-weight: 700;
@@ -255,12 +254,12 @@
   
     padding: 14px 15px;
   
-    border: 1px solid #dce2ea;
+    border: 1px solid rgb(var(--rgb-ink) / 0.28);
     border-radius: 10px;
   
-    background: #f9fafc;
+    background: var(--neutral-wash);
   
-    color: #172033;
+    color: var(--color-text);
   
     font: inherit;
     font-size: 0.9rem;
@@ -280,12 +279,12 @@
   .admissions-field input:focus,
   .admissions-field select:focus,
   .admissions-field textarea:focus {
-    background: #ffffff;
+    background: var(--white);
   
-    border-color: #0b2a5b;
+    border-color: var(--crimson);
   
     box-shadow:
-      0 0 0 3px rgba(11, 42, 91, 0.09);
+      0 0 0 3px rgb(var(--rgb-crimson) / 0.16);
   }
   
   
@@ -305,12 +304,12 @@
     border: 0;
     border-radius: 10px;
   
-    background: #E03E1A;
+    background: var(--color-action);
   
-    color: #ffffff;
+    color: var(--white);
   
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
   
     letter-spacing: 0.15em;
   
@@ -322,7 +321,7 @@
   }
   
   .admissions-submit:hover {
-    background: #C22F10;
+    background: var(--color-action-hover);
   
     transform: translateY(-2px);
   }
@@ -338,7 +337,7 @@
     margin:
       18px 0 0;
   
-    color: #8792a3;
+    color: var(--color-text-mute);
   
     text-align: center;
   
@@ -429,8 +428,8 @@
   margin: 0;
   padding: 12px 14px;
   border-radius: 10px;
-  background: #fdecea;
-  color: #b42318;
+  background: var(--crimson-wash);
+  color: var(--crimson-deep);
   font-size: 0.85rem;
   line-height: 1.45;
 }
@@ -456,22 +455,22 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #e7f6ec;
-  color: #1f8a4c;
+  background: var(--teal-wash);
+  color: var(--teal-deep);
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .admissions-success h4 {
   margin: 0;
-  color: #0b2a5b;
+  color: var(--color-text);
   font-size: 1.35rem;
   letter-spacing: -0.02em;
 }
 
 .admissions-success p {
   margin: 0;
-  color: #4a5568;
+  color: var(--color-text-soft);
   font-size: 0.95rem;
   line-height: 1.6;
 }

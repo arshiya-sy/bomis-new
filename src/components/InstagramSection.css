@@ -5,7 +5,7 @@
   position: relative;
   width: 100%;
   overflow: hidden; /* scoped to this section only — never applied globally */
-  background: #0B1B3D;
+  background: var(--color-dark-warm);
   padding-top: clamp(60px, 7vw, 90px);
   padding-bottom: clamp(60px, 7vw, 90px);
   isolation: isolate;
@@ -26,7 +26,7 @@
 .instagram-fixed-icon__svg {
   width: clamp(190px, 18vw, 300px);
   height: auto;
-  color: #EF4444;
+  color: var(--orange);
   opacity: 0.92;
   display: block;
 }
@@ -108,8 +108,8 @@
   padding: 20px;
   background: linear-gradient(
     to top,
-    rgba(11, 27, 61, 0.88),
-    rgba(11, 27, 61, 0.15)
+    rgb(var(--rgb-burgundy) / 0.88),
+    rgb(var(--rgb-burgundy) / 0.15)
   );
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -123,7 +123,7 @@
 .instagram-card__icon {
   width: 26px;
   height: 26px;
-  color: #EF4444;
+  color: var(--gold);
   transform: translateY(8px);
   transition: transform 0.3s ease;
 }
@@ -131,7 +131,7 @@
 .instagram-card__text {
   display: flex;
   flex-direction: column;
-  color: #FFFFFF;
+  color: var(--white);
   transform: translateY(8px);
   transition: transform 0.3s ease;
 }
@@ -144,23 +144,23 @@
 }
 
 .instagram-card__text-small {
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.85);
 }
 
 .instagram-card__text-large {
-  font-family: 'Inter', sans-serif;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: 0.03em;
-  color: #FFFFFF;
+  color: var(--white);
 }
 
 .instagram-card:focus-visible {
-  outline: 2px solid #FAFAF8;
+  outline: 2px solid var(--color-page);
   outline-offset: 3px;
 }
 
@@ -179,8 +179,8 @@
     height: 22px;
     padding: 5px;
     box-sizing: content-box;
-    color: #FFFFFF;
-    background: rgba(11, 27, 61, 0.55);
+    color: var(--white);
+    background: rgb(var(--rgb-burgundy) / 0.55);
     border-radius: 50%;
   }
 }

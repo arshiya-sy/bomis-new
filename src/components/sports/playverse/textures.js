@@ -3,6 +3,7 @@
 // No image files to download; crisp line work at any zoom.
 // ─────────────────────────────────────────────────────────────
 import * as THREE from 'three'
+import { PALETTE } from './kit.js'
 
 const LINE = '#ffffff'
 
@@ -228,7 +229,7 @@ export function plazaTexture(aniso) {
     g.lineTo(cx + Math.cos(ang) * 500, cx + Math.sin(ang) * 500)
     g.stroke()
   }
-  g.fillStyle = '#f5c343'
+  g.fillStyle = PALETTE.gold
   g.beginPath()
   for (let i = 0; i < 10; i++) {
     const r = i % 2 ? 60 : 140
@@ -278,25 +279,25 @@ export function muralTexture(aniso) {
   const H = 256
   const [c, g] = makeCanvas(W, H)
   const grd = g.createLinearGradient(0, 0, W, 0)
-  grd.addColorStop(0, '#0b2a5b')
-  grd.addColorStop(0.5, '#f5c343')
-  grd.addColorStop(1, '#0b2a5b')
+  grd.addColorStop(0, PALETTE.burgundy)
+  grd.addColorStop(0.5, PALETTE.gold)
+  grd.addColorStop(1, PALETTE.burgundy)
   g.fillStyle = grd
   g.fillRect(0, 0, W, H)
-  g.fillStyle = '#0b1b3d'
+  g.fillStyle = PALETTE.ink
   for (let i = 0; i < 4; i++) g.fillRect(14 + i * 18, 0, 8, H)
   for (let i = 0; i < 4; i++) g.fillRect(W - 82 + i * 18, 0, 8, H)
   g.fillStyle = '#7cc2f2'
   g.beginPath()
   g.ellipse(W / 2, H * 0.72, 150, 34, 0, 0, Math.PI * 2)
   g.fill()
-  g.fillStyle = '#0b1b3d'
+  g.fillStyle = PALETTE.ink
   g.beginPath()
   g.ellipse(W / 2, H * 0.48, 34, 30, 0, 0, Math.PI * 2)
   g.fill()
   g.lineWidth = 22
   g.lineCap = 'round'
-  g.strokeStyle = '#0b1b3d'
+  g.strokeStyle = PALETTE.ink
   g.beginPath()
   g.moveTo(W / 2 - 150, H * 0.3)
   g.quadraticCurveTo(W / 2 - 60, H * 0.62, W / 2, H * 0.6)
@@ -331,14 +332,14 @@ export function flagTexture(aniso) {
   const W = 256
   const H = 160
   const [c, g] = makeCanvas(W, H)
-  g.fillStyle = '#f5c343'
+  g.fillStyle = PALETTE.gold
   g.fillRect(0, 0, W, H)
-  g.fillStyle = '#0b1b3d'
-  g.font = '900 54px Inter, Arial, sans-serif'
+  g.fillStyle = PALETTE.ink
+  g.font = '900 54px "BOMIS Display", "Arial Black", Arial, sans-serif'
   g.textAlign = 'center'
   g.textBaseline = 'middle'
   g.fillText('BOMIS', W / 2, H / 2 + 2)
-  g.fillStyle = '#ef4444'
+  g.fillStyle = PALETTE.crimson
   g.fillRect(0, H - 16, W, 16)
   return toTexture(c, aniso)
 }
@@ -349,9 +350,9 @@ export function corrugatedTexture(aniso) {
   const H = 128
   const [c, g] = makeCanvas(W, H)
   for (let x = 0; x < W; x += 16) {
-    g.fillStyle = '#d93a32'
+    g.fillStyle = PALETTE.crimson
     g.fillRect(x, 0, 10, H)
-    g.fillStyle = '#b92c26'
+    g.fillStyle = PALETTE.crimsonDeep
     g.fillRect(x + 10, 0, 6, H)
   }
   const t = toTexture(c, aniso)

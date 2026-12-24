@@ -1,0 +1,339 @@
+/* ─────────────────────────────────────────────────────────────
+   THE LEARNING JOURNEY
+   Five full-width colour panels, one per academic stage.
+   1024px and up: equal columns; clicking one widens it in place.
+   Below 1024px: stacked bands with every description visible.
+   ───────────────────────────────────────────────────────────── */
+
+.journey-section {
+  --journey-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  position: relative;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.journey-header {
+  padding: 72px 24px 56px;
+  text-align: center;
+}
+
+.journey-eyebrow {
+  display: block;
+  color: var(--color-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+}
+
+.journey-heading {
+  margin: 14px 0 0;
+  color: var(--color-dark-warm);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* ── Panels ───────────────────────────────────────────────── */
+
+.journey-panels {
+  display: flex;
+  width: 100%;
+  height: clamp(620px, 50vw, 800px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--panel-text);
+  transition: flex-grow 0.6s var(--journey-ease);
+}
+
+.journey-panel--1 { --panel: var(--neutral-wash); --panel-text: var(--crimson-ink); }
+.journey-panel--2 { --panel: var(--crimson-tint); --panel-text: var(--crimson-ink); }
+.journey-panel--3 { --panel: var(--crimson); --panel-text: var(--white); }
+.journey-panel--4 { --panel: var(--crimson-deep); --panel-text: var(--white); }
+.journey-panel--5 { --panel: var(--crimson-ink); --panel-text: var(--white); }
+
+.journey-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding-top: clamp(56px, 5.4vw, 84px);
+  transition: width 0.6s var(--journey-ease);
+}
+
+.journey-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 150px;
+  height: 110px;
+}
+
+.journey-numeral {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-34%);
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.13;
+}
+
+.journey-word {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 27px;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.journey-word::before,
+.journey-word::after {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.journey-photo {
+  display: block;
+  flex: none;
+  width: clamp(124px, 12.2vw, 208px);
+  aspect-ratio: 1 / 2;
+  margin-top: 26px;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: transform 0.5s ease;
+}
+
+.journey-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.journey-name {
+  margin: 38px 0 0;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.75vw, 28px);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: transform 0.5s ease;
+}
+
+.journey-grades {
+  margin: 9px 0 0;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: transform 0.5s ease;
+}
+
+.journey-detail {
+  color: inherit;
+}
+
+.journey-detail__grades {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.journey-detail p {
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.journey-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.journey-toggle:focus-visible {
+  outline: 3px solid var(--panel-text);
+  outline-offset: -8px;
+}
+
+/* ── Desktop: hover lift and expansion ────────────────────── */
+
+@media (min-width: 1024px) {
+  .journey-detail {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 52%;
+    height: 100%;
+    padding-right: 7%;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+
+  .journey-panel.is-open {
+    flex-grow: 2.4;
+  }
+
+  .journey-panel.is-open .journey-main {
+    width: 46%;
+  }
+
+  .journey-panel.is-open .journey-detail {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.4s 0.35s, visibility 0s 0.35s;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .journey-panel:hover .journey-photo,
+  .journey-panel:hover .journey-name,
+  .journey-panel:hover .journey-grades {
+    transform: translateY(-25px);
+  }
+
+  .journey-panel:hover .journey-photo img {
+    transform: scale(1.04);
+  }
+}
+
+/* ── Tablet and phone: stacked bands ──────────────────────── */
+
+@media (max-width: 1023px) {
+  .journey-header {
+    padding: 56px 24px 40px;
+  }
+
+  .journey-panels {
+    display: block;
+    height: auto;
+  }
+
+  .journey-panel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1.4fr;
+    column-gap: clamp(24px, 7vw, 72px);
+    padding: 44px clamp(24px, 9vw, 96px);
+  }
+
+  .journey-main {
+    display: contents;
+  }
+
+  .journey-photo {
+    grid-area: 1 / 1 / 5 / 2;
+    width: clamp(126px, 25vw, 200px);
+    margin: 0;
+  }
+
+  .journey-number {
+    grid-area: 1 / 2;
+    align-self: end;
+    justify-self: start;
+    width: auto;
+    height: 84px;
+  }
+
+  .journey-numeral {
+    left: 34px;
+    transform: none;
+    font-size: 92px;
+  }
+
+  .journey-word {
+    font-size: 23px;
+  }
+
+  .journey-word::before {
+    display: none;
+  }
+
+  .journey-name {
+    grid-area: 2 / 2;
+    margin-top: 6px;
+    font-size: clamp(23px, 4vw, 34px);
+  }
+
+  .journey-grades {
+    grid-area: 3 / 2;
+  }
+
+  .journey-detail {
+    grid-area: 4 / 2;
+    max-width: 420px;
+    padding-top: 12px;
+  }
+
+  .journey-detail__grades,
+  .journey-toggle {
+    display: none;
+  }
+
+  .journey-detail p {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
+/* Smallest phones: keep the longest stage names inside the panel. */
+@media (max-width: 379px) {
+  .journey-panel {
+    column-gap: 20px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .journey-photo {
+    width: 112px;
+  }
+
+  .journey-name {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-section *,
+  .journey-panel {
+    transition: none !important;
+  }
+}

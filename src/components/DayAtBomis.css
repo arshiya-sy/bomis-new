@@ -3,9 +3,9 @@
 ───────────────────────────── */
 
 .dab-section {
-  --dab-navy: #0b1b3d;
-  --dab-navy-soft: #0b2a5b;
-  --dab-red: #ef4444;
+  --dab-ink: var(--color-text);
+  --dab-deep: var(--crimson-ink);
+  --dab-accent: var(--color-accent);
   --dab-gap: 10px;
 
   position: relative;
@@ -18,8 +18,8 @@
   /* `clip` (not `hidden`) so the section never becomes a scroll container. */
   overflow: clip;
 
-  background: #fafaf8;
-  color: var(--dab-navy);
+  background: var(--color-page);
+  color: var(--dab-ink);
 }
 
 /* ── Left: editorial panel ── */
@@ -43,22 +43,22 @@
 .dab-eyebrow {
   margin: 0 0 22px;
 
-  color: var(--dab-red);
+  color: var(--dab-accent);
 
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.24em;
 }
 
 .dab-heading {
   margin: 0;
 
-  color: var(--dab-navy);
+  color: var(--dab-ink);
 
   font-size: clamp(2.5rem, 4.3vw, 4.7rem);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 
 .dab-line {
@@ -66,7 +66,7 @@
 }
 
 .dab-line--accent {
-  color: var(--dab-navy-soft);
+  color: var(--dab-deep);
 }
 
 .dab-accent {
@@ -75,13 +75,13 @@
   margin-top: 30px;
 
   border-radius: 100px;
-  background: var(--dab-red);
+  background: var(--dab-accent);
 }
 
 .dab-copy {
   margin: 30px 0 0;
 
-  color: #4a5261;
+  color: var(--color-text-soft);
 
   font-size: clamp(1rem, 1.15vw, 1.1rem);
   line-height: 1.75;
@@ -92,26 +92,26 @@
   margin-top: 30px;
   padding-bottom: 4px;
 
-  color: var(--dab-navy);
+  color: var(--dab-ink);
   text-decoration: none;
 
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.2em;
 
-  border-bottom: 1px solid var(--dab-red);
+  border-bottom: 1px solid var(--dab-accent);
 
   transition: color 0.25s ease, letter-spacing 0.25s ease;
 }
 
 .dab-link:hover,
 .dab-link:focus-visible {
-  color: var(--dab-red);
+  color: var(--dab-accent);
   letter-spacing: 0.24em;
 }
 
 .dab-link:focus-visible {
-  outline: 2px solid var(--dab-red);
+  outline: 2px solid var(--dab-accent);
   outline-offset: 6px;
 }
 
@@ -168,7 +168,7 @@
   overflow: hidden;
   border-radius: 2px;
 
-  background: rgba(11, 27, 61, 0.06);
+  background: rgb(var(--rgb-ink) / 0.06);
 }
 
 .dab-photo img {

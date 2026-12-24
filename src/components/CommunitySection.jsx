@@ -1,125 +1,125 @@
 import { useRef, useState } from 'react'
 import './CommunitySection.css'
 
+// `video` is the original file. `backup` is the school's own recording of the
+// same parent on Cloudinary, which the browser uses if the original cannot be
+// reached. The thumbnails are stills from those recordings.
+const ORIGINALS = 'https://9rewliac2b6cpcaq.public.blob.vercel-storage.com'
+const RECORDINGS = 'https://res.cloudinary.com/dspezarxg/video/upload/q_auto,w_720'
+
 const testimonials = [
-    {
-      name: 'Mrs. Vijayashree',
-      relation: 'Parent of Charvi 9A',
-      video: 'https://9rewliac2b6cpcaq.public.blob.vercel-storage.com/testimonial-1.mp4',
-    },
-    {
-      name: 'Mrs. Sanchita',
-      relation: 'Parent of Tanishi 8A (Sports Captain)',
-      video: 'https://9rewliac2b6cpcaq.public.blob.vercel-storage.com/testimonial-2.mp4',
-    },
-    {
-      name: 'Mrs. Smitasru',
-      relation: 'Parent of Kian Raj 5A',
-      video: 'https://9rewliac2b6cpcaq.public.blob.vercel-storage.com/testimonial-3.mp4',
-    },
-  ]
+  {
+    name: 'Mrs. Vijayashree',
+    relation: 'Parent of Charvi 9A',
+    video: `${ORIGINALS}/testimonial-1.mp4`,
+    backup: `${RECORDINGS}/v1786178509/IMG_4743_jax7et.mp4`,
+    still: 'vijayashree',
+  },
+  {
+    name: 'Mrs. Sanchita',
+    relation: 'Parent of Tanishi 8A (Sports Captain)',
+    video: `${ORIGINALS}/testimonial-2.mp4`,
+    backup: `${RECORDINGS}/v1786178478/IMG_4744_mexbsp.mp4`,
+    still: 'sanchita',
+  },
+  {
+    name: 'Mrs. Smitasru',
+    relation: 'Parent of Kian Raj 5A',
+    video: `${ORIGINALS}/testimonial-3.mp4`,
+    backup: `${RECORDINGS}/v1786178483/IMG_4742_joyter.mp4`,
+    still: 'smitasru',
+  },
+]
 
-function VideoCard({ testimonial }) {
+function Testimonial({ name, relation, video, backup, still }) {
   const videoRef = useRef(null)
-  const [playing, setPlaying] = useState(false)
+  const [state, setState] = useState('idle') // idle, playing or unavailable
+  const picture = `/images/testimonials/${still}`
 
-  const toggleVideo = () => {
-    const video = videoRef.current
+  const start = () => {
+    const el = videoRef.current
+    if (state === 'unavailable') el.load()
+    setState('playing')
+    el.focus()
+    // A refusal here is reported by onError on the last source.
+    el.play().catch(() => {})
+  }
 
-    if (!video) return
-
-    if (video.paused) {
-      video.play()
-      setPlaying(true)
-    } else {
-      video.pause()
-      setPlaying(false)
-    }
+  // Only one parent speaks at a time.
+  const pauseOthers = (e) => {
+    e.currentTarget
+      .closest('.community-list')
+      .querySelectorAll('video')
+      .forEach((el) => el !== e.currentTarget && el.pause())
   }
 
   return (
-    <article className="community-item">
-
-      <div
-        className="community-video-wrap"
-        onClick={toggleVideo}
-      >
+    <li className="community-item">
+      <div className="community-frame">
         <video
-  ref={videoRef}
-  className="community-video"
-  preload="metadata"
-  playsInline
-  onLoadedMetadata={(e) => {
-    e.currentTarget.currentTime = 0.1
-  }}
-  onPlay={() => setPlaying(true)}
-  onPause={() => setPlaying(false)}
-  onEnded={() => setPlaying(false)}
->
-  <source src={testimonial.video} type="video/mp4" />
-</video>
+          ref={videoRef}
+          className="community-video"
+          preload="none"
+          playsInline
+          controls={state === 'playing'}
+          tabIndex={state === 'playing' ? 0 : -1}
+          aria-label={`${name}, ${relation}`}
+          onPlay={pauseOthers}
+          onEnded={() => setState('idle')}
+        >
+          <source src={video} type="video/mp4" />
+          <source src={backup} type="video/mp4" onError={() => setState('unavailable')} />
+        </video>
 
-        {!playing && (
+        {state !== 'playing' && (
           <button
-            className="community-play"
+            className="community-poster"
             type="button"
-            aria-label={`Play testimonial from ${testimonial.name}`}
+            onClick={start}
+            aria-label={`Play testimonial from ${name}`}
           >
-            <span>▶</span>
+            <img
+              src={`${picture}-720.webp`}
+              srcSet={`${picture}-480.webp 480w, ${picture}-720.webp 720w`}
+              sizes="(max-width: 600px) 78vw, 30vw"
+              width="720"
+              height="720"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="community-play" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path d="M6 3.5v13l11-6.5z" />
+              </svg>
+            </span>
           </button>
         )}
       </div>
 
-      {/* NAME BELOW VIDEO */}
-      <div className="community-person">
-        <h3>{testimonial.name}</h3>
-        <p>{testimonial.relation}</p>
-      </div>
-
-    </article>
+      <h3 className="community-name">{name}</h3>
+      <p className="community-relation">{relation}</p>
+      <p className="community-status" role="status">
+        {state === 'unavailable' && 'This video is unavailable right now. Please try again later.'}
+      </p>
+    </li>
   )
 }
 
 function CommunitySection() {
   return (
-    <section className="community-section">
-
-      {/* decorative doodles */}
-      <div className="community-doodle community-doodle--star">
-        ✦
-      </div>
-
-      <div className="community-doodle community-doodle--quote">
-        “
-      </div>
-
+    <section className="community-section" aria-labelledby="community-heading">
       <div className="community-container">
+        <p className="community-eyebrow">PARENT VOICES</p>
+        <h2 className="community-heading" id="community-heading">
+          Hear from Our Community.
+        </h2>
 
-        <div className="community-heading">
-          {/* <span className="community-eyebrow">
-            STORIES FROM BOMIS
-          </span> */}
-
-          <h2>
-            Hear from Our <span> Community.</span>
-          </h2>
-
-          {/* <p>
-            Real experiences from the families who make our
-            school community special.
-          </p> */}
-        </div>
-
-
-        <div className="community-grid">
+        <ul className="community-list" role="list">
           {testimonials.map((testimonial) => (
-            <VideoCard
-              key={testimonial.name}
-              testimonial={testimonial}
-            />
+            <Testimonial key={testimonial.name} {...testimonial} />
           ))}
-        </div>
-
+        </ul>
       </div>
     </section>
   )

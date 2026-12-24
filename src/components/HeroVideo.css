@@ -1,0 +1,15 @@
+/* Dark base keeps the white hero text readable while the video loads. */
+.hero-video {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-dark-warm);
+}
+
+.hero-video__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}

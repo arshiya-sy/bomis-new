@@ -1,17 +1,16 @@
 /* ─────────────────────────────────────────────────────────────────────────
    THE CURIOSITY MACHINE
-   Standalone, fully namespaced (`cm-`). Brand tokens match the site:
-   navy #0b1b3d · red #ef4444 · yellow #f5c343 · sky #7cc2f2 · #fafaf8
-   Inter for type, Caveat for handwritten bits.
+   Standalone, fully namespaced (`cm-`). Colours and type come from
+   src/styles/theme.css.
    ───────────────────────────────────────────────────────────────────────── */
 
 .cm {
-  --cm-navy: #0b1b3d;
-  --cm-red: #ef4444;
-  --cm-yellow: #f5c343;
-  --cm-sky: #7cc2f2;
-  --cm-bg: #fafaf8;
-  --cm-soft: #4a5261;
+  --cm-ink: var(--color-text);
+  --cm-accent: var(--color-accent);
+  --cm-gold: var(--gold);
+  --cm-orange: var(--orange);
+  --cm-bg: var(--color-page);
+  --cm-soft: var(--color-text-soft);
   --cm-pad: clamp(1.25rem, 5vw, 4.5rem);
 
   position: relative;
@@ -20,11 +19,11 @@
   background-color: var(--cm-bg);
   /* faint graph paper, fading out toward the edges */
   background-image:
-    linear-gradient(rgba(11, 27, 61, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 27, 61, 0.055) 1px, transparent 1px);
+    linear-gradient(rgb(var(--rgb-ink) / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--rgb-ink) / 0.055) 1px, transparent 1px);
   background-size: 32px 32px;
-  color: var(--cm-navy);
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--cm-ink);
+  font-family: var(--font-body);
   overflow-x: clip;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
@@ -37,7 +36,7 @@
 }
 
 .cm :focus-visible {
-  outline: 3px solid var(--cm-navy);
+  outline: 3px solid var(--cm-ink);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -68,18 +67,18 @@
 
 .cm__eyebrow {
   margin: 0 0 0.7rem;
-  color: var(--cm-red);
+  color: var(--cm-accent);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.24em;
 }
 
 .cm__title {
   margin: 0;
   font-size: clamp(1.9rem, 3.7vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.052em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -92,11 +91,12 @@
 
 .cm__aside {
   margin: 0.45rem 0 0;
-  font-family: 'Caveat', 'Segoe Script', cursive;
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: clamp(0.89rem, 1.18vw, 1.07rem);
   font-weight: 700;
   line-height: 1.15;
-  color: var(--cm-red);
+  color: var(--cm-accent);
   rotate: -1deg;
 }
 
@@ -130,29 +130,30 @@
 }
 
 .cm-machine .cm-feed {
-  font-family: 'Caveat', 'Segoe Script', cursive;
-  font-size: 34px;
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: 25.16px;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .cm-machine .cm-display {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-display);
   font-size: 48px;
   font-weight: 900;
 }
 
 .cm-machine .cm-plate-1 {
-  font-family: 'Inter', sans-serif;
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: 20px;
   font-weight: 900;
   letter-spacing: 0.3em;
 }
 
 .cm-machine .cm-plate-2 {
-  font-family: 'Inter', sans-serif;
-  font-size: 12.5px;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.22em;
 }
 
@@ -165,10 +166,11 @@
 .cm-note {
   position: absolute;
   margin: 0;
-  font-family: 'Caveat', 'Segoe Script', cursive;
-  font-size: 1.25rem;
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: 0.93rem;
   font-weight: 700;
-  color: rgba(11, 27, 61, 0.45);
+  color: rgb(var(--rgb-ink) / 0.62);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -194,7 +196,7 @@
   bottom: 0;
   translate: -50% 0;
   rotate: -1.5deg;
-  font-size: 1.15rem;
+  font-size: 0.86rem;
 }
 
 .cm-doodle {
@@ -206,7 +208,7 @@
   right: 24%;
   top: 4%;
   width: 34px;
-  color: var(--cm-yellow);
+  color: var(--cm-gold);
   rotate: 12deg;
 }
 
@@ -229,7 +231,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--cm-navy);
+  color: var(--cm-ink);
   font: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -276,7 +278,7 @@
   height: calc(var(--size) * 1.32);
   translate: -50% -50%;
   fill: none;
-  stroke: var(--cm-red);
+  stroke: var(--cm-accent);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-dasharray: 5 7;
@@ -291,12 +293,12 @@
   z-index: 1;
   padding-bottom: 0.2rem;
   font-size: 0.7rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.13em;
   line-height: 1.25;
   text-align: center;
   text-transform: uppercase;
-  background: linear-gradient(var(--cm-red), var(--cm-red)) no-repeat 50% 100% / 0 2px;
+  background: linear-gradient(var(--cm-accent), var(--cm-accent)) no-repeat 50% 100% / 0 2px;
   transition: background-size 0.3s ease, color 0.25s ease;
 }
 
@@ -316,7 +318,7 @@
 .cm-obj:focus-visible .cm-obj__label,
 .cm-obj.is-selected .cm-obj__label {
   background-size: 100% 2px;
-  color: var(--cm-navy);
+  color: var(--cm-ink);
 }
 
 .cm-obj.is-selected .cm-obj__art {
@@ -343,7 +345,7 @@
 }
 
 .cm-obj:focus-visible {
-  outline: 3px solid var(--cm-navy);
+  outline: 3px solid var(--cm-ink);
   outline-offset: 2px;
   border-radius: 14px;
 }
@@ -386,11 +388,12 @@
 .cm-hint,
 .cm-status {
   margin: 0.9rem 0 0;
-  font-family: 'Caveat', 'Segoe Script', cursive;
-  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: clamp(1.07rem, 1.48vw, 1.33rem);
   font-weight: 700;
   line-height: 1.1;
-  color: var(--cm-red);
+  color: var(--cm-accent);
 }
 
 .cm-hint span {
@@ -398,7 +401,7 @@
   padding-bottom: 0.1em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background: linear-gradient(transparent 70%, rgba(245, 195, 67, 0.65) 70%, rgba(245, 195, 67, 0.65) 92%, transparent 92%);
+  background: linear-gradient(transparent 70%, rgb(var(--rgb-gold) / 0.65) 70%, rgb(var(--rgb-gold) / 0.65) 92%, transparent 92%);
 }
 
 .cm-reveal {
@@ -441,9 +444,9 @@
 }
 
 .cm-qlabel {
-  color: var(--cm-red);
+  color: var(--cm-accent);
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.22em;
 }
 
@@ -451,9 +454,9 @@
   margin: 0 auto;
   max-width: 28ch;
   font-size: clamp(1.5rem, 3vw, 2.4rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.06;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -467,7 +470,7 @@
   border-radius: 999px;
   font-family: inherit;
   font-size: 0.86rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
   cursor: pointer;
@@ -482,13 +485,15 @@
 
 .cm-btn--primary {
   margin-top: clamp(0.9rem, 1.8vw, 1.3rem);
-  border: 1.5px solid var(--cm-red);
-  background: var(--cm-red);
-  color: #fff;
+  border: 1.5px solid var(--color-action);
+  background: var(--color-action);
+  color: var(--white);
 }
 
 .cm-btn--primary:hover {
   transform: translateY(-3px);
+  background: var(--color-action-hover);
+  border-color: var(--color-action-hover);
 }
 
 .cm-btn--primary:hover svg {
@@ -496,21 +501,21 @@
 }
 
 .cm-btn--ghost {
-  border: 1.5px solid var(--cm-navy);
+  border: 1.5px solid var(--cm-ink);
   background: transparent;
-  color: var(--cm-navy);
+  color: var(--cm-ink);
 }
 
 .cm-btn--ghost:hover {
-  background: var(--cm-navy);
-  color: #fff;
+  background: var(--cm-ink);
+  color: var(--white);
 }
 
 .cm-answer {
   margin: 0;
   max-width: 40rem;
   padding: 0.2rem 0 0.2rem 1.2rem;
-  border-left: 4px solid var(--cm-yellow);
+  border-left: 4px solid var(--cm-gold);
   text-align: left;
 }
 
@@ -518,7 +523,7 @@
   margin: 0;
   font-size: clamp(0.98rem, 1.2vw, 1.08rem);
   line-height: 1.6;
-  color: var(--cm-navy);
+  color: var(--cm-ink);
 }
 
 /* ── discovery: picture + answer, one compact card ── */
@@ -548,10 +553,10 @@
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 2.5px solid var(--cm-navy);
+  border: 2.5px solid var(--cm-ink);
   border-radius: 28px 28px 28px 8px;
-  background: #e8e8e5;
-  box-shadow: 5px 5px 0 var(--cm-yellow);
+  background: var(--color-line);
+  box-shadow: 5px 5px 0 var(--cm-gold);
 }
 
 .cm-disc__img {
@@ -576,12 +581,12 @@
   gap: 0.4rem;
   max-width: calc(100% - 1.2rem);
   padding: 0.22rem 0.7rem 0.22rem 0.3rem;
-  border: 2px solid var(--cm-navy);
+  border: 2px solid var(--cm-ink);
   border-radius: 999px;
-  background: #fff;
-  color: var(--cm-navy);
+  background: var(--white);
+  color: var(--cm-ink);
   font-size: 0.64rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.13em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -621,10 +626,11 @@
 
 .cm-curiouser {
   margin: 0;
-  font-family: 'Caveat', 'Segoe Script', cursive;
-  font-size: clamp(1.6rem, 2.2vw, 1.95rem);
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: clamp(1.18rem, 1.63vw, 1.44rem);
   font-weight: 700;
-  color: var(--cm-red);
+  color: var(--cm-accent);
   rotate: -2deg;
 }
 
@@ -632,7 +638,7 @@
   margin: clamp(1rem, 2vw, 1.5rem) auto 0;
   max-width: 34rem;
   padding-top: 0.8rem;
-  border-top: 1.5px dashed rgba(11, 27, 61, 0.25);
+  border-top: 1.5px dashed rgb(var(--rgb-ink) / 0.25);
 }
 
 .cm-bomis {
@@ -642,7 +648,7 @@
 .cm-bomis__1 {
   margin: 0 0 0.1rem;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
@@ -652,13 +658,13 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
-  color: var(--cm-navy);
+  color: var(--cm-ink);
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: underline;
-  text-decoration-color: var(--cm-red);
+  text-decoration-color: var(--cm-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
 }
@@ -666,7 +672,7 @@
 .cm-link svg {
   width: 1.1em;
   height: auto;
-  color: var(--cm-red);
+  color: var(--cm-accent);
   transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
@@ -746,7 +752,7 @@
 
   .cm-disc__frame {
     aspect-ratio: 16 / 9;
-    box-shadow: 4px 4px 0 var(--cm-yellow);
+    box-shadow: 4px 4px 0 var(--cm-gold);
   }
 
   .cm-disc__caption {

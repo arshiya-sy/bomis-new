@@ -1,13 +1,13 @@
 /* SECTION 4 — "Curiosity"
    Isolated, additive styles. Nothing here touches selectors used by any
    other component. Colours reuse the warm off-white / navy / red already
-   established by PurposeSection and DayAtBomis (--dab-navy, --dab-red). */
+   established by PurposeSection and DayAtBomis (--dab-ink, --dab-accent). */
 
 .curiosity-section {
-  --cur-bg: #fafaf8;
-  --cur-navy: #0b1b3d;
-  --cur-red: #ef4444;
-  --cur-text-soft: #4a5261;
+  --cur-bg: var(--color-page);
+  --cur-ink: var(--color-text);
+  --cur-accent: var(--color-accent);
+  --cur-text-soft: var(--color-text-soft);
 
   position: relative;
   width: 100%;
@@ -52,25 +52,26 @@
 
 .curiosity-type-line {
   margin: 0;
-  color: var(--cur-navy);
-  font-weight: 800;
+  color: var(--cur-ink);
+  font-weight: 900;
   text-transform: uppercase;
-  line-height: 0.98;
+  line-height: 1.02;
   letter-spacing: -0.03em;
   /* 6.2vw keeps the 21-character bottom line inside the viewport at rest. */
-  font-size: clamp(2.4rem, 6.2vw, 6.5rem);
+  font-size: clamp(1.9rem, 5.2vw, 5.6rem);
   white-space: nowrap;
   will-change: transform;
+  font-family: var(--font-display);
 }
 
 .curiosity-type-line--bottom {
-  color: var(--cur-red);
+  color: var(--cur-accent);
 }
 
 .curiosity-type-sub {
   margin: 0;
   color: var(--cur-text-soft);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.24em;
   font-size: clamp(0.7rem, 1.4vw, 0.95rem);
@@ -120,8 +121,8 @@
 .curiosity-eyebrow {
   display: inline-block;
   margin-bottom: clamp(0.75rem, 1.6vw, 1.25rem);
-  color: var(--cur-red);
-  font-weight: 800;
+  color: var(--cur-accent);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.24em;
   font-size: 0.72rem;
@@ -129,12 +130,13 @@
 
 .curiosity-heading {
   margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
-  font-weight: 800;
+  font-weight: 900;
   text-transform: uppercase;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  font-size: clamp(2rem, 3.6vw, 3.6rem);
-  color: var(--cur-navy);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 3vw, 3.1rem);
+  color: var(--cur-ink);
+  font-family: var(--font-display);
 }
 
 .curiosity-heading span {
@@ -142,7 +144,7 @@
 }
 
 .curiosity-heading-accent {
-  color: var(--cur-red);
+  color: var(--cur-accent);
 }
 
 .curiosity-copy {
@@ -159,8 +161,8 @@
   gap: 0.4em;
   margin-top: 0.75rem;
   width: fit-content;
-  color: var(--cur-navy);
-  font-weight: 800;
+  color: var(--cur-ink);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.78rem;
@@ -171,7 +173,7 @@
 }
 
 .curiosity-cta:hover {
-  color: var(--cur-red);
+  color: var(--cur-accent);
   gap: 0.65em;
 }
 
@@ -204,7 +206,7 @@
 
   .curiosity-type-line {
     white-space: normal;
-    font-size: clamp(2.1rem, 11vw, 3.2rem);
+    font-size: clamp(1.8rem, 9.4vw, 2.8rem);
   }
 
   /* Stacked layout that fits inside one screen — no internal scrolling. */
@@ -230,7 +232,7 @@
 
   .curiosity-heading {
     margin-bottom: 0.7rem;
-    font-size: clamp(1.5rem, min(7.5vw, 4.6vh), 2.2rem);
+    font-size: clamp(1.35rem, min(6.6vw, 4.1vh), 1.95rem);
   }
 
   .curiosity-copy {

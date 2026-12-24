@@ -45,8 +45,6 @@ const SPORTS = [
     number: '02',
     name: 'Football',
     copy: 'Where teamwork, confidence, and a love for the game come together.',
-    note: 'goal!',
-    treatment: 'sticker',
     image: photo('football', 600, 960, 960, 1200, 'The artificial-turf football field at BOMIS KR Puram'),
   },
   {
@@ -54,8 +52,6 @@ const SPORTS = [
     number: '03',
     name: 'Basketball',
     copy: 'Big energy, bold moves, and stronger teamwork.',
-    note: 'swish!',
-    treatment: 'court',
     image: photo('basketball', 560, 900, 900, 900, 'A basketball hoop on the BOMIS KR Puram campus'),
   },
   {
@@ -63,8 +59,6 @@ const SPORTS = [
     number: '04',
     name: 'Cricket',
     copy: 'Building focus, patience, and team spirit with every innings.',
-    note: 'howzat!',
-    treatment: 'seam',
     image: photo('cricket', 640, 1200, 1200, 750, 'The cricket practice nets at BOMIS KR Puram'),
   },
   {
@@ -72,8 +66,6 @@ const SPORTS = [
     number: '05',
     name: 'Indoor Badminton',
     copy: 'Agility, precision, and the thrill of every rally.',
-    note: 'smash!',
-    treatment: 'polaroid',
     image: photo('badminton', 520, 900, 900, 1050, 'The indoor badminton courts at BOMIS KR Puram'),
   },
   {
@@ -81,8 +73,6 @@ const SPORTS = [
     number: '06',
     name: 'Pickleball',
     copy: 'Fast-paced rallies, quick thinking, and plenty of fun.',
-    note: 'rally!',
-    treatment: 'ball',
     image: photo('pickleball', 520, 900, 900, 900, 'Pickleball courts at BOMIS KR Puram'),
   },
   {
@@ -90,8 +80,6 @@ const SPORTS = [
     number: '07',
     name: 'Skating',
     copy: 'Finding balance, building confidence, and discovering the joy of movement — one glide at a time.',
-    note: 'glide!',
-    treatment: 'speed',
     image: photo('skating', 640, 1100, 1100, 733, 'Students skating on the BOMIS KR Puram sports court'),
   },
 ]
@@ -120,8 +108,8 @@ const stroke = { stroke: 'currentColor', strokeWidth: 2.4, strokeLinecap: 'round
 function BallDoodle({ className }) {
   return (
     <Svg className={className} viewBox="0 0 48 48">
-      <circle cx="24" cy="24" r="20" {...stroke} fill="#fafaf8" />
-      <path d="M24 14 L32 20 L29 30 L19 30 L16 20 Z" {...stroke} fill="#0b1b3d" />
+      <circle cx="24" cy="24" r="20" {...stroke} fill="var(--color-page)" />
+      <path d="M24 14 L32 20 L29 30 L19 30 L16 20 Z" {...stroke} fill="var(--color-text)" />
       <path d="M24 14 V5 M32 20 L41 16 M29 30 L35 39 M19 30 L13 39 M16 20 L7 16" {...stroke} />
     </Svg>
   )
@@ -135,15 +123,6 @@ function ShuttleDoodle({ className }) {
     </Svg>
   )
 }
-function HoopDoodle({ className }) {
-  return (
-    <Svg className={className} viewBox="0 0 60 56">
-      <path d="M8 6 H52 V24 H8 Z" {...stroke} />
-      <path d="M18 24 H42 L38 50 H22 Z" {...stroke} />
-      <path d="M20 31 L40 38 M40 31 L20 38 M21 43 L39 47 M39 43 L21 47" {...stroke} strokeWidth="1.8" />
-    </Svg>
-  )
-}
 function BatDoodle({ className }) {
   return (
     <Svg className={className} viewBox="0 0 64 64">
@@ -151,35 +130,6 @@ function BatDoodle({ className }) {
       <path d="M17 47 L6 58" {...stroke} strokeWidth="4" />
       <circle cx="51" cy="50" r="7" {...stroke} />
       <path d="M46 46 C49 49 53 53 56 54" {...stroke} strokeWidth="1.6" />
-    </Svg>
-  )
-}
-function PaddleDoodle({ className }) {
-  return (
-    <Svg className={className} viewBox="0 0 60 64">
-      <rect x="10" y="4" width="34" height="38" rx="16" {...stroke} />
-      <path d="M27 42 V60" {...stroke} strokeWidth="5" />
-      <circle cx="49" cy="50" r="7" {...stroke} />
-      <path d="M47 48 h0.1 M51 48 h0.1 M49 52 h0.1" {...stroke} strokeWidth="2.6" />
-    </Svg>
-  )
-}
-function SkateDoodle({ className }) {
-  return (
-    <Svg className={className} viewBox="0 0 64 56">
-      <path d="M12 6 H28 C31 6 32 8 32 11 V23 L48 29 C53 31 56 35 56 40 H10 V9 C10 7 11 6 12 6 Z" {...stroke} />
-      <path d="M10 40 H56 V44 H10 Z" {...stroke} />
-      <circle cx="17" cy="50" r="4" {...stroke} />
-      <circle cx="31" cy="50" r="4" {...stroke} />
-      <circle cx="45" cy="50" r="4" {...stroke} />
-      <path d="M16 14 H26 M16 20 H26" {...stroke} />
-    </Svg>
-  )
-}
-function SpeedLines({ className }) {
-  return (
-    <Svg className={className} viewBox="0 0 120 70">
-      <path d="M8 10 H84 M28 30 H116 M4 50 H90 M40 66 H104" {...stroke} strokeWidth="5" />
     </Svg>
   )
 }
@@ -203,15 +153,6 @@ function StarDoodle({ className }) {
   return (
     <Svg className={className} viewBox="0 0 48 48">
       <path d="M24 4 L29.5 17.5 L44 18.5 L33 28 L36.5 42.5 L24 34.8 L11.5 42.5 L15 28 L4 18.5 L18.5 17.5 Z" {...stroke} strokeWidth="2.2" />
-    </Svg>
-  )
-}
-function RippleDoodle({ className }) {
-  return (
-    <Svg className={className} viewBox="0 0 120 60">
-      <path className="sports-ripple-1" d="M10 30 C10 18 110 18 110 30 C110 42 10 42 10 30 Z" {...stroke} />
-      <path className="sports-ripple-2" d="M30 30 C30 24 90 24 90 30 C90 36 30 36 30 30 Z" {...stroke} />
-      <path className="sports-ripple-3" d="M48 30 C48 28 72 28 72 30 C72 32 48 32 48 30 Z" {...stroke} />
     </Svg>
   )
 }
@@ -244,18 +185,22 @@ function Swoosh({ className }) {
   )
 }
 
-// Fallback art if a photo ever fails to load: a branded
-// panel with the sport's doodle, so the layout never shows a broken image.
-const FALLBACK_ART = { cricket: BatDoodle, badminton: ShuttleDoodle, pickleball: PaddleDoodle, football: BallDoodle, basketball: HoopDoodle, skating: SkateDoodle }
+// Photo widths match the rows in SportsSection.css: phone, tablet, desktop.
+const WIDE = '(max-width: 719px) 90vw, (max-width: 1023px) 60vw, 46vw'
+const TALL = '(max-width: 719px) 45vw, (max-width: 1023px) 32vw, 25vw'
+const SIZES = {
+  football: WIDE,
+  skating: WIDE,
+  badminton: '(max-width: 719px) 45vw, (max-width: 1023px) 60vw, 25vw',
+}
 
-function SportPhoto({ sport, sizes }) {
+function SportPhoto({ sport }) {
   const [failed, setFailed] = useState(false)
   const { image } = sport
   if (failed) {
-    const Art = FALLBACK_ART[sport.id] || SparkleDoodle
     return (
-      <div className="sports-photo-fallback" role="img" aria-label={`${sport.name} illustration`}>
-        <Art className="sports-photo-fallback__art" />
+      <div className="sports-photo__missing" role="img" aria-label={image.alt}>
+        {sport.name}
       </div>
     )
   }
@@ -263,7 +208,7 @@ function SportPhoto({ sport, sizes }) {
     <img
       src={image.src}
       srcSet={image.srcSet}
-      sizes={sizes}
+      sizes={SIZES[sport.id] || TALL}
       width={image.width}
       height={image.height}
       alt={image.alt}
@@ -274,50 +219,23 @@ function SportPhoto({ sport, sizes }) {
   )
 }
 
-const SIZES = {
-  speed: '(max-width: 719px) 88vw, (max-width: 1023px) 80vw, 620px',
-  sticker: '(max-width: 719px) 88vw, (max-width: 1023px) 46vw, 560px',
-  court: '(max-width: 719px) 80vw, (max-width: 1023px) 42vw, 460px',
-  seam: '(max-width: 719px) 92vw, (max-width: 1023px) 60vw, 640px',
-  polaroid: '(max-width: 719px) 72vw, (max-width: 1023px) 40vw, 400px',
-  ball: '(max-width: 719px) 74vw, (max-width: 1023px) 40vw, 400px',
-}
-
-const NOTE_DOODLE = { sticker: BallDoodle, court: HoopDoodle, seam: BatDoodle, polaroid: ShuttleDoodle, ball: PaddleDoodle, speed: SkateDoodle }
-
-function SportCard({ sport }) {
-  const Doodle = NOTE_DOODLE[sport.treatment]
+function SportItem({ sport }) {
   const headingId = `sports-${sport.id}-title`
   return (
-    <article className={`sports-card sports-card--${sport.treatment}`} aria-labelledby={headingId}>
-      <div className="sports-card__visual">
-        <div className="sports-media">
-          <div className="sports-media__inner">
-            <SportPhoto sport={sport} sizes={SIZES[sport.treatment]} />
-          </div>
+    <article className={`sports-item sports-item--${sport.id}`} aria-labelledby={headingId}>
+      <div className="sports-photo">
+        <div className="sports-photo__inner">
+          <SportPhoto sport={sport} />
         </div>
-        {sport.treatment === 'speed' && <SpeedLines className="sports-speed" />}
-        {sport.treatment === 'polaroid' && (
-          <>
-            <span className="sports-tape sports-tape--a" aria-hidden="true" />
-            <span className="sports-tape sports-tape--b" aria-hidden="true" />
-          </>
-        )}
-        <span className="sports-card__note" aria-hidden="true">
-          {sport.note}
-        </span>
-        <span className="sports-card__doodle">
-          <Doodle className="sports-card__doodle-art" />
-        </span>
       </div>
-      <div className="sports-card__body">
-        <span className="sports-card__num" aria-hidden="true">
+      <div className="sports-item__body">
+        <span className="sports-num" aria-hidden="true">
           {sport.number}
         </span>
-        <h3 id={headingId} className="sports-card__name">
+        <h3 id={headingId} className="sports-item__name">
           {sport.name}
         </h3>
-        <p className="sports-card__copy">{sport.copy}</p>
+        <p className="sports-item__copy">{sport.copy}</p>
       </div>
     </article>
   )
@@ -346,7 +264,6 @@ export default function SportsSection() {
       mm.add(
         {
           motion: '(prefers-reduced-motion: no-preference)',
-          isDesktop: '(min-width: 1024px)',
         },
         ({ conditions }) => {
           if (!conditions.motion) return undefined
@@ -376,54 +293,7 @@ export default function SportsSection() {
             },
           )
 
-          // B — the pool: photo wipes up like rising water, the giant
-          // outline "SWIM" slides across, stickers pop on.
-          const pool = q('.sports-pool')[0]
-          const poolTl = gsap.timeline({ scrollTrigger: reveal(pool, 'top 75%') })
-          poolTl
-            .fromTo(q('.sports-pool__media'), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', clearProps: 'clipPath' })
-            .from(q('.sports-pool__media img'), { scale: 1.2, duration: 1.8, ease: 'power3.out' }, 0)
-            .from(q('.sports-pool__body > *'), { y: 28, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.09 }, 0.35)
-            .from(q('.sports-sticker'), { scale: 0.2, opacity: 0, duration: 0.55, ease: 'back.out(2.4)', stagger: 0.12 }, 0.9)
-          gsap.fromTo(
-            q('.sports-pool__word'),
-            { xPercent: 6 },
-            { xPercent: -10, ease: 'none', scrollTrigger: { trigger: pool, scroller, start: 'top bottom', end: 'bottom top', scrub: 0.8 } },
-          )
-
-          // Cards: image reveal (clip wipe + settle), then the text.
-          q('.sports-card').forEach((card, i) => {
-            const media = card.querySelector('.sports-media')
-            const img = card.querySelector('.sports-media__inner')
-            const tl = gsap.timeline({ scrollTrigger: reveal(card, 'top 85%') })
-            const from = ['inset(0% 100% 0% 0%)', 'inset(0% 0% 100% 0%)', 'inset(0% 0% 0% 100%)'][i % 3]
-            tl.fromTo(media, { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut', clearProps: 'clipPath' })
-              .from(img, { scale: 1.22, duration: 1.5, ease: 'power3.out' }, 0)
-              .from(card.querySelectorAll('.sports-card__body > *'), { y: 24, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08 }, 0.45)
-              .from(card.querySelectorAll('.sports-card__note, .sports-card__doodle'), { scale: 0, rotate: -30, opacity: 0, duration: 0.5, ease: 'back.out(2.4)', stagger: 0.08 }, 0.8)
-
-            // Gentle parallax on larger screens only.
-            if (conditions.isDesktop) {
-              gsap.fromTo(
-                card.querySelector('.sports-card__visual'),
-                { y: 30 * ((i % 2) + 1) },
-                { y: -30 * ((i % 2) + 1), ease: 'none', scrollTrigger: { trigger: card, scroller, start: 'top bottom', end: 'bottom top', scrub: 1 } },
-              )
-            }
-          })
-
-          // The dashed pass from the football to the hoop draws with the scroll.
-          const pass = q('.sports-pass')[0]
-          if (pass && conditions.isDesktop) {
-            gsap.fromTo(
-              pass,
-              { clipPath: 'inset(0% 100% 0% 0%)' },
-              { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: q('.sports-grid')[0], scroller, start: 'top 70%', end: 'top 10%', scrub: 0.8 } },
-            )
-          }
-
-          // C — CTA.
-          gsap.from(q('.sports-cta > :not(.sports-cta__star)'), { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.1, scrollTrigger: reveal(q('.sports-cta')[0], 'top 85%') })
+          // The showcase below the ticker is deliberately still: no entrances.
 
           return undefined
         },
@@ -525,17 +395,17 @@ export default function SportsSection() {
         </div>
       </div>
 
-      <div className="sports-wrap">
+      <div className="sports-show">
         {/* ── B1. The pool (featured) ─────────────────────── */}
         <article className="sports-pool" aria-labelledby="sports-swimming-title">
-          <div className="sports-pool__visual">
-            <div className="sports-pool__media">
+          <div className="sports-photo sports-pool__photo">
+            <div className="sports-photo__inner">
               <picture>
                 <source media="(max-width: 719px)" srcSet="/images/sports/swimming-tall-720.webp" width="720" height="900" />
                 <img
                   src="/images/sports/swimming-wide-1600.webp"
                   srcSet="/images/sports/swimming-wide-960.webp 960w, /images/sports/swimming-wide-1600.webp 1600w"
-                  sizes="(max-width: 719px) 92vw, (max-width: 1023px) 92vw, 820px"
+                  sizes="(max-width: 1023px) 75vw, 65vw"
                   width="1600"
                   height="1067"
                   alt="The indoor, semi-Olympic-size swimming pool at BOMIS KR Puram"
@@ -544,83 +414,58 @@ export default function SportsSection() {
                 />
               </picture>
             </div>
-            <RippleDoodle className="sports-pool__ripple" />
-            <span className="sports-pool__word" aria-hidden="true">
-              SWIM.
-            </span>
           </div>
 
-          <div className="sports-pool__body">
-            <span className="sports-pool__kicker">
-              <span className="sports-card__num">01</span> The pool
+          <div className="sports-item__body sports-pool__body">
+            <span className="sports-num" aria-hidden="true">
+              01
             </span>
-            <h3 id="sports-swimming-title" className="sports-pool__name">
+            <h3 id="sports-swimming-title" className="sports-item__name">
               Swimming
             </h3>
-            <p className="sports-pool__copy">
+            <p className="sports-item__copy">
               A temperature-controlled, semi-Olympic-size indoor swimming pool designed for year-round
               swimming.
             </p>
-            <ul className="sports-stickers" aria-label="Pool highlights">
-              <li className="sports-sticker">
-                <span className="sports-sticker__label sports-sticker--yellow">Indoor</span>
-              </li>
-              <li className="sports-sticker">
-                <span className="sports-sticker__label sports-sticker--sky">Temperature-controlled</span>
-              </li>
-              <li className="sports-sticker">
-                <span className="sports-sticker__label sports-sticker--white">Semi-Olympic size</span>
-              </li>
+            <ul className="sports-specs" aria-label="Pool highlights">
+              <li>Indoor</li>
+              <li>Temperature-controlled</li>
+              <li>Semi-Olympic size</li>
             </ul>
-            <p className="sports-pool__note" aria-hidden="true">
-              swim all year round!
-            </p>
           </div>
         </article>
 
-        {/* ── B2. The other five, as an editorial spread ─────── */}
-        <div className="sports-grid">
-          <svg className="sports-pass" viewBox="0 0 600 220" fill="none" aria-hidden="true" focusable="false">
-            <path
-              d="M20 200 C120 40 360 -20 580 70"
-              pathLength="1"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray="10 12"
-            />
-            <path d="M560 52 L582 70 L556 80" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+        {/* ── B2. The other six ───────────────────────────── */}
+        <div className="sports-rows">
           {SPORTS.map((sport) => (
-            <SportCard key={sport.id} sport={sport} />
+            <SportItem key={sport.id} sport={sport} />
           ))}
+        </div>
 
-          {/* ── C. Call to action ─────────────────────────── */}
-          <div className="sports-cta">
-            <StarDoodle className="sports-cta__star" />
-            <p className="sports-cta__kicker">seven sports, one campus</p>
-            <p className="sports-cta__title">
-              A Whole World of Play <span>Awaits.</span>
-            </p>
-            <div className="sports-cta__action">
+        {/* ── C. Closing strip ────────────────────────────── */}
+        <div className="sports-cta">
+          <div className="sports-cta__row">
+            <div>
+              <p className="sports-cta__kicker">Seven sports, one campus</p>
+              <p className="sports-cta__title">A Whole World of Play Awaits.</p>
+            </div>
+            <div>
               {SPORTS_PAGE_URL ? (
                 <a className="sports-cta__btn" href={SPORTS_PAGE_URL}>
                   {ctaInner}
                 </a>
               ) : (
-                <button type="button" className="sports-cta__btn" onClick={() => setEnquiryOpen(true)} aria-haspopup="dialog">
-                  {ctaInner}
-                </button>
+                <>
+                  <button type="button" className="sports-cta__btn" onClick={() => setEnquiryOpen(true)} aria-haspopup="dialog">
+                    {ctaInner}
+                  </button>
+                  <p className="sports-cta__hint">Book a campus visit to see them in person.</p>
+                </>
               )}
             </div>
-            {!SPORTS_PAGE_URL && <p className="sports-cta__hint">Book a campus visit to see them in person.</p>}
           </div>
         </div>
       </div>
-
-      <svg className="sports-edge sports-edge--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path d="M0 60 H1440 V38 C1320 8 1200 8 1080 30 C960 52 840 52 720 30 C600 8 480 8 360 30 C240 52 120 52 0 30 Z" />
-      </svg>
 
       {!SPORTS_PAGE_URL && <AdmissionsModal isOpen={enquiryOpen} onClose={() => setEnquiryOpen(false)} />}
     </section>

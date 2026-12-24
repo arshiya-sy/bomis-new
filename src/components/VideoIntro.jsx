@@ -15,13 +15,13 @@ const CONFIG = {
 
   // Where inside the text the "camera" pushes through, as a % of the text's
 
-  // own bounding box. "62% 55%" aims roughly at the upright of the "I" in
+  // own bounding box. "63.3% 55%" is the middle of the upright of the "P" in
 
   // INSPIRE. Try "50% 50%" for a dead-center push, or move it onto any
 
   // other letter.
 
-  zoomOriginX: '62%',
+  zoomOriginX: '63.3%',
 
   zoomOriginY: '55%',
 

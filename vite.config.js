@@ -15,6 +15,14 @@ function enquiryApi() {
         res.end('{"ok":false,"code":"server_error"}')
       })
     })
+    // GET /api/instagram (api/instagram.js → server/instagram.js)
+    server.middlewares.use('/api/instagram', async (req, res) => {
+      const { handleInstagram } = await import('./server/instagram.js')
+      handleInstagram(req, res).catch(() => {
+        res.statusCode = 500
+        res.end('{"ok":false}')
+      })
+    })
   }
   let mode = 'development'
   return {

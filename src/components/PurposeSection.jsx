@@ -354,7 +354,7 @@ export default function PurposeSection() {
 
         {/* Main heading */}
         <h2 className="purpose-heading" ref={headingRef}>
-          Empowering minds,
+          Empowering minds,{' '}
           <br />
           <span>nurturing India’s tomorrow.</span>
         </h2>

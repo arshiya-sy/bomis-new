@@ -1,541 +1,142 @@
 /* ─────────────────────────────────────────────────────────────
-   LEGACY SECTION — compact version
-   Warm-white background, two-column layout
-───────────────────────────────────────────────────────────── */
+   OUR LEGACY & HISTORY
+   Two editorial columns: the school's history on the left, the
+   Vice Chairperson's portrait and quotation on the right.
+   ───────────────────────────────────────────────────────────── */
 
 .legacy-section {
-  position: relative;
+  --legacy-side: clamp(22px, 6vw, 90px);
+
   width: 100%;
-  background: #fafaf8;
-  color: #0b1b3d;
-
-  /* Reduced from 70–120px */
-  padding: clamp(48px, 6vh, 72px) 0;
-
-  overflow: hidden;
+  padding: clamp(48px, 4.2vw, 68px) 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
 
+/* Same left and right page edge as the neighbouring sections. */
 .legacy-container {
-  position: relative;
-
-  /* Slightly narrower overall section */
-  width: min(1200px, 100%);
-
-  margin: 0 auto;
-
-  /* Reduced horizontal padding */
-  padding: 0 clamp(22px, 5vw, 65px);
-
   display: grid;
-
-  /* Keeps left side dominant */
-  grid-template-columns: 64% 1fr;
-
-  /* Reduced column gap */
-  gap: clamp(30px, 4vw, 55px);
-
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 44px;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 0 var(--legacy-side);
 }
 
-.legacy-col {
-  min-width: 0;
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   SHARED TYPE
-───────────────────────────────────────────────────────────── */
+/* ── History ──────────────────────────────────────────────── */
 
 .legacy-eyebrow {
-  font-family: 'Inter', system-ui, sans-serif;
-
+  margin: 0 0 10px;
+  color: var(--color-accent);
   font-size: 11px;
-  font-weight: 800;
-
+  font-weight: 700;
   letter-spacing: 0.16em;
-
-  color: #ef4444;
-
-  /* Reduced */
-  margin-bottom: 10px;
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   LEFT COLUMN
-───────────────────────────────────────────────────────────── */
-
-.legacy-heading-wrap {
-  position: relative;
-  display: inline-block;
-
-  /* Reduced */
-  margin-bottom: 12px;
+  line-height: 18px;
 }
 
 .legacy-heading {
-  font-family: 'Inter', system-ui, sans-serif;
-
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
-
-  /* Smaller heading */
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-
-  color: #0b1b3d;
-
   margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
-
-/* ── Sparkle doodle ── */
-
-.legacy-doodle--sparkle {
-  position: absolute;
-
-  top: -16px;
-  left: -24px;
-
-  width: 22px;
-  height: 22px;
-
-  color: #f5c343;
-
-  pointer-events: none;
-}
-
-
-/* ── Hand-drawn underline ── */
-
-.legacy-doodle--underline {
-  display: block;
-
-  /* Slightly smaller */
-  width: clamp(130px, 17vw, 195px);
-
-  height: auto;
-
-  margin-top: 1px;
-
-  color: #ef4444;
-
-  pointer-events: none;
-}
-
-
-/* ── Subheading ── */
-
-.legacy-subhead {
-  font-family: 'Inter', system-ui, sans-serif;
-
-  font-weight: 600;
-
-  /* Reduced */
-  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
-
+.legacy-lead {
+  max-width: 34em;
+  margin: 22px 0 0;
+  color: var(--color-dark-warm);
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
   line-height: 1.45;
-
-  color: #33477a;
-
-  max-width: 46ch;
-
-  /* Reduced */
-  margin-bottom: 18px;
+  text-wrap: pretty;
 }
-
-
-/* ── Paragraphs ── */
 
 .legacy-para {
-  font-family: 'Inter', system-ui, sans-serif;
-
-  font-weight: 500;
-
-  /* Slightly smaller */
-  font-size: clamp(0.86rem, 1vw, 0.96rem);
-
-  /* More compact */
-  line-height: 1.65;
-
-  color: #0b1b3d;
-
-  opacity: 0.86;
-
-  max-width: 62ch;
-
-  /* Reduced */
-  margin-bottom: 16px;
+  max-width: 38em;
+  margin: 20px 0 0;
+  color: var(--color-text-soft);
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
+  line-height: 1.7;
+  text-wrap: pretty;
 }
 
-.legacy-para:last-of-type {
-  margin-bottom: 0;
+.legacy-lead + .legacy-para {
+  margin-top: 26px;
 }
 
+/* ── Vice Chairperson ─────────────────────────────────────── */
 
-/* ─────────────────────────────────────────────────────────────
-   DECORATIVE DIVIDER
-───────────────────────────────────────────────────────────── */
-
-.legacy-divider {
-  display: flex;
-  align-items: center;
-
-  gap: 10px;
-
-  /* Smaller divider */
-  max-width: 350px;
-
-  /* Reduced vertical spacing */
-  margin: 2px 0 18px;
+.legacy-label {
+  margin: 0 0 16px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 18px;
 }
 
-.legacy-divider__line {
-  flex: 1;
-
-  height: 1px;
-
-  background: #0b1b3d;
-
-  opacity: 0.14;
-}
-
-.legacy-divider__dots {
-  display: flex;
-
-  gap: 5px;
-
-  flex: 0 0 auto;
-}
-
-.legacy-divider__dots span {
-  width: 4px;
-  height: 4px;
-
-  border-radius: 50%;
-
-  background: #ef4444;
-
-  opacity: 0.55;
-}
-
-.legacy-divider__dots span:nth-child(2) {
-  opacity: 0.8;
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   RIGHT COLUMN
-───────────────────────────────────────────────────────────── */
-
-.legacy-col--right {
-  display: flex;
-  flex-direction: column;
-
-  /* Prevent right column becoming unnecessarily wide */
-  max-width: 310px;
-}
-
-
-/* ── Executive Voices subtitle ── */
-
-.legacy-right-subhead {
-  font-family: 'Inter', system-ui, sans-serif;
-
-  font-weight: 400;
-
-  font-size: 0.9rem;
-
-  line-height: 1.25;
-
-  color: #0b1b3d;
-
-  /* Reduced */
-  margin-bottom: 16px;
-
-  max-width: none;
-
-  white-space: nowrap;
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   VICE CHAIRPERSON PHOTO
-───────────────────────────────────────────────────────────── */
-
-.legacy-photo-wrap {
-  position: relative;
-
-  /* Reduced */
-  margin-bottom: 18px;
-}
-
-.legacy-photo {
-  margin: 0;
-
-  /* Slightly smaller radius */
-  border-radius: 16px;
-
-  overflow: hidden;
-
-  /* Keeps portrait shape */
-  aspect-ratio: 4 / 5;
-
-  /* Slightly softer shadow */
-  box-shadow: 0 14px 32px rgba(11, 27, 61, 0.15);
-}
-
-.legacy-photo img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-
+.legacy-portrait {
   display: block;
-}
-
-
-/* ── Arrow doodle ── */
-
-.legacy-doodle--arrow {
-  position: absolute;
-
-  bottom: -14px;
-  left: -18px;
-
-  width: 36px;
-  height: 34px;
-
-  color: #0b1b3d;
-
-  opacity: 0.55;
-
-  pointer-events: none;
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   QUOTE
-───────────────────────────────────────────────────────────── */
-
-.legacy-quote-block {
-  position: relative;
-
-  padding-left: 3px;
-
-  /* Reduced */
-  margin-bottom: 12px;
-}
-
-.legacy-doodle--quote {
-  position: absolute;
-
-  top: -23px;
-  left: -6px;
-
-  width: 46px;
-  height: 36px;
-
-  color: #ef4444;
-
-  opacity: 0.22;
-
-  pointer-events: none;
-
-  z-index: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
 .legacy-quote {
-  position: relative;
+  margin: 24px 0 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--color-dark-warm);
+}
 
-  z-index: 1;
-
-  font-family: 'Inter', system-ui, sans-serif;
-
-  font-weight: 700;
-  font-style: italic;
-
-  /* Smaller quote */
-  font-size: clamp(0.88rem, 0.95vw, 1rem);
-
-  line-height: 1.45;
-
-  color: #0b1b3d;
-
-  max-width: 36ch;
-
+.legacy-quote blockquote,
+.legacy-quote blockquote p {
   margin: 0;
 }
 
+.legacy-quote blockquote p {
+  color: var(--color-dark-warm);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
 
-/* ─────────────────────────────────────────────────────────────
-   ATTRIBUTION
-───────────────────────────────────────────────────────────── */
+.legacy-quote figcaption {
+  margin-top: 14px;
+}
 
-.legacy-attribution {
-  padding-left: 3px;
+.legacy-name,
+.legacy-role {
+  display: block;
+  line-height: 1.45;
 }
 
 .legacy-name {
-  font-family: 'Inter', system-ui, sans-serif;
-
-  font-weight: 800;
-
-  /* Reduced */
-  font-size: 0.94rem;
-
-  color: #0b1b3d;
-
-  margin-bottom: 2px;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 .legacy-role {
-  font-family: 'Inter', system-ui, sans-serif;
-
-  font-weight: 800;
-
-  font-size: 10px;
-
-  letter-spacing: 0.1em;
-
-  color: #ef4444;
-
-  text-transform: uppercase;
+  color: var(--color-text-soft);
+  font-size: 0.9375rem;
 }
 
+/* ── Tablet and desktop: two columns ──────────────────────── */
 
-/* ─────────────────────────────────────────────────────────────
-   TABLET
-───────────────────────────────────────────────────────────── */
-
-@media (max-width: 1023px) {
-
-  .legacy-section {
-    padding: 52px 0;
-  }
-
+@media (min-width: 768px) {
   .legacy-container {
-    grid-template-columns: 60% 1fr;
-
-    gap: clamp(26px, 3vw, 40px);
-
-    padding: 0 clamp(22px, 4vw, 50px);
+    grid-template-columns: minmax(0, 1fr) clamp(284px, 27vw, 384px);
+    column-gap: clamp(44px, 7vw, 104px);
+    align-items: start;
   }
 
-  .legacy-col--right {
-    max-width: 280px;
+  .legacy-portrait {
+    aspect-ratio: 24 / 25;
   }
-
-  .legacy-heading {
-    font-size: clamp(1.8rem, 3.2vw, 2.35rem);
-  }
-
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   MOBILE
-───────────────────────────────────────────────────────────── */
-
-@media (max-width: 767px) {
-
-  .legacy-section {
-    padding: 48px 0;
-  }
-
-  .legacy-container {
-    grid-template-columns: 1fr;
-
-    /* Reduced mobile gap */
-    gap: 36px;
-
-    padding: 0 22px;
-  }
-
-  .legacy-col--left {
-    order: 1;
-  }
-
-  .legacy-col--right {
-    order: 2;
-
-    max-width: 100%;
-  }
-
-  .legacy-heading {
-    font-size: clamp(1.8rem, 8vw, 2.4rem);
-  }
-
-  .legacy-photo {
-    /* Prevent giant portrait image on mobile */
-    aspect-ratio: 5 / 4;
-
-    max-height: 430px;
-  }
-
-  .legacy-doodle--sparkle {
-    top: -14px;
-    left: -16px;
-
-    width: 18px;
-    height: 18px;
-  }
-
-  .legacy-right-subhead {
-    white-space: normal;
-  }
-
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   SMALL MOBILE
-───────────────────────────────────────────────────────────── */
-
-@media (max-width: 480px) {
-
-  .legacy-section {
-    /* Much less empty space */
-    padding: 42px 0;
-  }
-
-  .legacy-container {
-    padding: 0 20px;
-
-    gap: 32px;
-  }
-
-  .legacy-subhead {
-    max-width: 100%;
-
-    font-size: 0.94rem;
-
-    margin-bottom: 16px;
-  }
-
-  .legacy-para {
-    max-width: 100%;
-
-    font-size: 0.88rem;
-
-    line-height: 1.6;
-  }
-
-  .legacy-photo {
-    border-radius: 14px;
-  }
-
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   REDUCED MOTION
-───────────────────────────────────────────────────────────── */
-
-@media (prefers-reduced-motion: reduce) {
-
-  .legacy-section * {
-    transition: none !important;
-  }
-
 }

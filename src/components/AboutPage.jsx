@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import AdmissionsModal from './AdmissionsModal.jsx'
-import { NAV_ITEMS } from './HeroUI.jsx'
+import { LOGO_SRC, NAV_ITEMS } from './HeroUI.jsx'
 import './AboutPage.css'
 
 
@@ -11,7 +11,7 @@ import './AboutPage.css'
 //   • the homepage nav items (NAV_ITEMS exported from HeroUI.jsx)
 //   • the existing AdmissionsModal for both CTAs
 //   • the existing GSAP + ScrollTrigger setup, brand colours,
-//     Inter / Caveat fonts and hand-drawn doodle language
+//     brand theme (src/styles/theme.css) and hand-drawn doodle language
 //
 // All class names are prefixed `about-` so nothing here can leak into
 // (or be affected by) the homepage sections.
@@ -21,7 +21,6 @@ const PAGE_TITLE = 'About Us | Birla Open Minds International School KR Puram'
 const PAGE_DESCRIPTION =
   'Discover Birla Open Minds International School, KR Puram — a learning environment in Bengaluru focused on curiosity, strong academics, creativity, confidence and holistic development.'
 
-const LOGO_SRC = '/images/bomis-logo.png'
 const ANNOUNCEMENT = 'ADMISSIONS OPEN FOR 2027–2028 SESSION'
 const MARQUEE_REPEATS = 10
 
@@ -333,10 +332,9 @@ function AboutHeader() {
             className="about-brand__logo"
             src={LOGO_SRC}
             alt=""
-            width="56"
-            height="56"
+            width="440"
+            height="426"
           />
-          <span className="about-brand__name">BIRLA OPEN MINDS</span>
         </a>
 
         <button

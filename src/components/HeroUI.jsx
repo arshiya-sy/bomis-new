@@ -3,16 +3,16 @@ import AdmissionsModal from './AdmissionsModal.jsx'
 import './HeroUI.css'
 
 /**
- * Homepage hero UI that sits on top of the fullscreen intro video.
- *
- * This component is only mounted by App.jsx AFTER the WE INSPIRE intro has
- * completely finished, so none of it exists in the DOM during the intro.
- * It never touches VideoIntro — it just layers above it.
+ * Homepage hero UI that sits on top of the fullscreen hero video
+ * (HeroVideo), which also runs its fade-in.
  */
 
-// Drop the real logo at public/images/bomis-logo.png and it appears
-// automatically. Until then, a clearly marked placeholder is shown.
-const LOGO_SRC = '/images/bomis-logo.png'
+// Logo shown in the homepage hero.
+const HERO_LOGO_SRC = '/images/bomis-logo.png'
+
+// Same artwork with only the spare white margin trimmed to the clear space
+// the brand guide asks for. Used by the About and Sports headers.
+export const LOGO_SRC = '/images/bomis-logo-header.webp'
 
 const ANNOUNCEMENT = 'ADMISSIONS OPEN FOR 2027–2028 SESSION'
 
@@ -28,7 +28,7 @@ export const NAV_ITEMS = [
   { label: 'ABOUT', href: '/about' },
   { label: 'SPORTS', href: '/sports' },
   // Academics / Contact Us pages are not built yet. Hash hrefs keep these
-  // from reloading the page (and replaying the intro). Swap for real routes
+  // from reloading the page. Swap for real routes
   // when those pages exist.
   // { label: 'ACADEMICS', href: '#academics' },
   { label: 'CONTACT US', href: '#contact' },
@@ -83,15 +83,13 @@ function Brand() {
       ) : (
         <img
           className="hero-brand__logo"
-          src={LOGO_SRC}
+          src={HERO_LOGO_SRC}
           alt="Birla Open Minds International School logo"
           onError={() => setLogoMissing(true)}
         />
       )}
       <div className="hero-brand__text">
         <span className="hero-brand__name">BIRLA OPEN MINDS</span>
-        {/* <span>INTERNATIONAL SCHOOL</span>
-        <span>KR PURAM</span> */}
       </div>
     </div>
   )
@@ -156,10 +154,10 @@ export default function HeroUI() {
       </header>
 
       <section className="hero-content">
-        <h2 className="hero-heading hero-anim" >
+        <h1 className="hero-heading hero-anim">
           <span className="hero-heading__line">WHERE CURIOSITY</span>{' '}
           <span className="hero-heading__line">TAKES FLIGHT.</span>
-        </h2>
+        </h1>
 
         {/* Admissions form/modal comes later — hook the click handler here. */}
         <button

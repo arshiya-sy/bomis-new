@@ -1,430 +1,296 @@
 /* ─────────────────────────────────────────────────────────────
-   FINAL CTA SECTION — "Letter to Parents" + admissions CTA.
-   Plain background, site tokens: #fafaf8, navy #0b1b3d,
-   red #ef4444, cream #fffdf5, gold doodle accent #f5c343.
-   No entrance animations — everything is visible on load.
+   FINAL ADMISSIONS SECTION: a photograph, an invitation to apply,
+   and one closing line of contact details that ends the page.
+   Colours and type come from src/styles/theme.css.
 ───────────────────────────────────────────────────────────── */
 
 .fcta-section {
-  position: relative;
+  --side: clamp(22px, 6vw, 90px);
+  --page-edge: calc(max(0px, (100% - 1320px) / 2) + var(--side));
+  --soft: rgb(var(--rgb-page) / 0.8);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Burgundy space above the photograph. */
+  --photo-inset: 40px;
+
   width: 100%;
-  background: #fafaf8;
-  padding: clamp(60px, 7vw, 90px) 0;
   overflow: hidden;
+  background: var(--color-dark-warm);
+  font-family: var(--font-body);
 }
 
-.fcta-container {
-  position: relative;
-  width: min(1320px, 100%);
-  margin: 0 auto;
-  padding: 0 clamp(22px, 6vw, 90px);
-
+.fcta-invite {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(40px, 5vw, 70px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: var(--photo-inset);
+  color: var(--color-page);
 }
 
-.fcta-col {
-  min-width: 0;
-}
+/* ── Photograph ───────────────────────────────────────────── */
 
-/* ── LEFT — Letter scene ── */
-
-.fcta-col--letter {
-  display: flex;
-  justify-content: center;
-}
-
-.fcta-letter-scene {
+.fcta-photo {
   position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  transition: clip-path 1.2s var(--ease-out);
+  clip-path: inset(0);
+}
+
+/* Taller than its frame, so the head in the near foreground is mostly cropped. */
+.fcta-photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 4 / 5.4;
+  height: 115%;
+  object-fit: cover;
+  object-position: 54% 50%;
+  transition: transform 1.6s var(--ease-out);
 }
 
-.fcta-clip-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
+/* ── Invitation ───────────────────────────────────────────── */
+
+.fcta-text {
+  padding: 36px var(--side) 44px;
 }
 
-.fcta-envelope {
-  position: absolute;
-  top: 9%;
-  left: -6%;
-  right: -5%;
-  bottom: -7%;
-  background: #0b1b3d;
-  border-radius: 14px;
-  transform: rotate(-5deg);
-  box-shadow: 0 24px 46px rgba(11, 27, 61, 0.28);
-}
-
-.fcta-envelope__flap {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 48%;
-  background: #142a5c;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  border-radius: 14px 14px 0 0;
-}
-
-.fcta-paper {
-  position: absolute;
-  inset: 3%;
-  background: #fffdf5;
-  clip-path: url(#fctaLetterClip);
-  transform: rotate(1.6deg);
-  filter: drop-shadow(0 14px 26px rgba(11, 27, 61, 0.16));
-
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.4rem, 1vw, 0.6rem);
-  padding: 12% 12% 9%;
-}
-
-.fcta-doodle {
-  position: absolute;
-  pointer-events: none;
-}
-
-.fcta-doodle--heart {
-  top: 7%;
-  left: 11%;
-  width: 26px;
-  height: 22px;
-  color: #ef4444;
-}
-
-.fcta-doodle--book {
-  top: 11%;
-  right: 8%;
-  width: 44px;
-  height: 32px;
-  color: #0b1b3d;
-  opacity: 0.85;
-}
-
-.fcta-doodle--sparkle {
-  top: 48%;
-  left: 3%;
-  width: 20px;
-  height: 20px;
-  color: #f5c343;
-}
-
-.fcta-doodle--clasp {
-  width: 46px;
-  height: 26px;
-  color: #0b1b3d;
-  opacity: 0.85;
-  flex: 0 0 auto;
-  position: static;
-}
-
-.fcta-letter-title {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
-  font-size: clamp(1.4rem, 2.4vw, 1.95rem);
-  color: #0b1b3d;
-  margin: 1.1rem 0 0;
-}
-
-.fcta-letter-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.fcta-letter-body p {
-  font-family: 'Caveat', cursive;
-  font-weight: 600;
-  font-size: clamp(0.98rem, 1.4vw, 1.15rem);
-  line-height: 1.24;
-  color: #0b1b3d;
-  margin: 0;
-}
-
-.fcta-letter-signoff {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.fcta-letter-signoff__text {
-  font-family: 'Caveat', cursive;
-  font-weight: 600;
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
-  line-height: 1.15;
-  color: #0b1b3d;
-  margin: 0;
-}
-
-.fcta-letter-signoff__text span {
-  font-weight: 700;
-  font-size: 1.25em;
-}
-
-/* ── Connector between the two halves ── */
-
-.fcta-connector {
-  position: absolute;
-
-  left: 35%;
-  top: 2%;
-
-  transform: rotate(-3deg);
-
-  display: flex;
-  align-items: flex-end;
-  gap: 0.15rem;
-
-  color: #0b1b3d;
-
-  z-index: 5;
-  pointer-events: none;
-}
-
-.fcta-connector__arrow {
-  width: 72px;
-  height: 64px;
-
-  color: #ef4444;
-
-  flex: 0 0 auto;
-
-  /* No extra rotation needed */
-  transform: none;
-}
-
-.fcta-connector__text {
-  font-family: 'Caveat', cursive;
-  font-weight: 700;
-
-  font-size: 1.05rem;
-
-  color: #0b1b3d;
-
-  white-space: nowrap;
-}
-
-/* ── RIGHT — Admissions CTA ── */
-
-.fcta-col--info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(12px, 1.6vw, 18px);
+.fcta-text > * {
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-out);
 }
 
 .fcta-eyebrow {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #ef4444;
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .fcta-heading {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.01em;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  font-weight: 700;
   line-height: 1.05;
-  font-size: clamp(2.1rem, 3.8vw, 3.3rem);
-  color: #0b1b3d;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.fcta-letter {
+  max-width: 31rem;
+  margin-top: 24px;
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.fcta-letter p {
   margin: 0;
+  text-wrap: pretty;
 }
 
-.fcta-location {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-  color: #0b1b3d;
-  margin: 0;
+.fcta-letter .fcta-letter__lead {
+  margin-bottom: 10px;
+  color: var(--color-page);
+  font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+  line-height: 1.4;
 }
 
-.fcta-location__icon {
-  width: 18px;
-  height: 21px;
-  color: #ef4444;
-  flex: 0 0 auto;
-}
-
-.fcta-benefits {
-  font-family: 'Inter', system-ui, sans-serif;
+.fcta-ready {
+  margin: 30px 0 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
   font-weight: 700;
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(11, 27, 61, 0.62);
-  margin: -0.3rem 0 0;
-}
-
-.fcta-actions {
-  display: flex;
-  gap: clamp(10px, 1.4vw, 14px);
-  width: 100%;
-  max-width: 380px;
-}
-
-.fcta-action {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.85rem 0.4rem;
-  background: #ffffff;
-  border: 1px solid rgba(11, 27, 61, 0.1);
-  border-radius: 16px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.74rem;
-  letter-spacing: 0.02em;
-  color: #0b1b3d;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.fcta-action:hover {
-  transform: translateY(-2px);
-  border-color: rgba(239, 68, 68, 0.35);
-}
-
-.fcta-action:focus-visible {
-  outline: 2px solid #0b1b3d;
-  outline-offset: 3px;
-}
-
-.fcta-action__icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.fcta-action__icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.fcta-action__label {
-  text-align: center;
+  line-height: 1.3;
 }
 
 .fcta-apply {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: 0.3rem;
-  padding: 1rem 2rem;
-  background: #ef4444;
-  color: #ffffff;
-  border: none;
-  border-radius: 999px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 800;
-  font-size: 0.92rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  justify-content: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-page);
+  color: var(--color-dark-warm);
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
   cursor: pointer;
-  /* box-shadow: 0 12px 26px rgba(239, 68, 68, 0.3); */
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fcta-apply svg {
+  width: 22px;
+  stroke-width: 1.8;
+  transition: transform 0.3s var(--ease-out);
 }
 
 .fcta-apply:hover {
-  transform: translateY(-3px);
-  /* box-shadow: 0 16px 30px rgba(239, 68, 68, 0.36); */
+  background: var(--white);
 }
 
-.fcta-apply:focus-visible {
-  outline: 2px solid #0b1b3d;
-  outline-offset: 4px;
-}
-
-.fcta-apply__arrow {
-  width: 18px;
-  height: 14px;
-  transition: transform 0.25s ease;
-}
-
-.fcta-apply:hover .fcta-apply__arrow {
+.fcta-apply:hover svg {
   transform: translateX(5px);
 }
 
-/* ── Tablet ── */
+/* ── Closing line: where we are, how to reach us ──────────── */
 
-@media (max-width: 980px) {
-  .fcta-container {
-    grid-template-columns: 1fr 1.1fr;
-    gap: clamp(28px, 4vw, 44px);
-  }
-
-  .fcta-letter-scene {
-    max-width: 340px;
-  }
-
-  .fcta-connector {
-    display: none;
-  }
+.fcta-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 48px;
+  margin: 0 var(--side);
+  padding: 26px 0 32px;
+  border-top: 1px solid rgb(var(--rgb-page) / 0.2);
+  color: var(--color-page);
 }
 
-/* ── Mobile — stacked ── */
+.fcta-place p {
+  margin: 0;
+  line-height: 1.5;
+}
 
-@media (max-width: 760px) {
-  .fcta-container {
-    grid-template-columns: 1fr;
+.fcta-place__name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.fcta-place__note {
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.fcta-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(24px, 3vw, 44px);
+}
+
+.fcta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.fcta-link svg {
+  width: 20px;
+  color: var(--gold);
+}
+
+.fcta-link span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding: 3px 0;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+.fcta-link:hover span,
+.fcta-link:focus-visible span {
+  background-size: 100% 1px;
+}
+
+.fcta-apply:focus-visible,
+.fcta-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* ── Entrance ─────────────────────────────────────────────── */
+
+.fcta-invite.is-waiting .fcta-photo {
+  clip-path: inset(0 0 100% 0);
+}
+
+.fcta-invite.is-waiting .fcta-photo img {
+  transform: scale(1.06);
+}
+
+.fcta-invite.is-waiting .fcta-text > * {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.fcta-text > :nth-child(2) { transition-delay: 0.08s; }
+.fcta-text > :nth-child(3) { transition-delay: 0.16s; }
+.fcta-text > :nth-child(4) { transition-delay: 0.24s; }
+.fcta-text > :nth-child(5) { transition-delay: 0.3s; }
+
+/* ── Tablet and desktop: text left, photo to the right edge ─ */
+
+@media (min-width: 768px) {
+  .fcta-section {
+    --photo-inset: clamp(56px, 7.8vw, 96px);
   }
 
-  .fcta-col--letter {
-    order: 1;
+  .fcta-invite {
+    grid-template-columns: 47fr 53fr;
+    min-height: calc(clamp(500px, 42vw, 680px) + var(--photo-inset));
   }
 
-  .fcta-col--info {
+  .fcta-photo {
     order: 2;
-    align-items: flex-start;
+    aspect-ratio: auto;
   }
 
-  .fcta-letter-scene {
-    width: min(88vw, 430px);
-    max-width: 430px;
-    margin: 0 auto clamp(28px, 6vw, 40px);
+  .fcta-text {
+    align-self: center;
+    padding: clamp(40px, 4.2vw, 64px) clamp(32px, 4.5vw, 72px) clamp(40px, 4.2vw, 64px)
+      calc(max(0px, (100vw - 1320px) / 2) + var(--side));
   }
 
-  .fcta-heading {
-    font-size: clamp(2rem, 8vw, 2.6rem);
-  }
-
-  .fcta-actions {
-    max-width: none;
+  .fcta-details {
+    margin: 0 var(--page-edge);
   }
 }
 
-@media (max-width: 420px) {
-  .fcta-actions {
-    gap: 8px;
+/* Desktop: a slightly shorter section, so it fits a laptop screen. */
+@media (min-width: 1024px) {
+  .fcta-section {
+    --photo-inset: 80px;
   }
 
-  .fcta-action {
-    padding: 0.7rem 0.3rem;
-    font-size: 0.68rem;
+  .fcta-invite {
+    min-height: calc(clamp(500px, 37.5vw, 612px) + var(--photo-inset));
   }
 
-  .fcta-action__icon {
-    width: 32px;
-    height: 32px;
+  .fcta-text {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .fcta-apply {
+    width: 100%;
+  }
+
+  .fcta-links {
+    gap: 4px 10px;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (max-width: 379px) {
+  .fcta-link {
+    gap: 6px;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fcta-section * {
+    transition: none;
   }
 }

@@ -6,8 +6,8 @@
     align-items: center;
     overflow: hidden;
 
-    background: #fafaf8;
-    color: #0b1b3d;
+    background: var(--color-page);
+    color: var(--color-text);
   }
 
   .purpose-container {
@@ -36,10 +36,10 @@
 
     transform: translateY(-50%) rotate(-90deg);
 
-    color: rgba(11, 42, 91, 0.025);
+    color: rgb(var(--rgb-burgundy) / 0.03);
 
     font-size: clamp(8rem, 18vw, 20rem);
-    font-weight: 900;
+    font-weight: 700;
 
     letter-spacing: -0.07em;
     line-height: 1;
@@ -48,6 +48,7 @@
 
     pointer-events: none;
     user-select: none;
+    font-family: var(--font-display);
   }
 
 
@@ -58,10 +59,10 @@
   .purpose-eyebrow {
     margin-bottom: 22px;
 
-    color: #ef4444;
+    color: var(--color-accent);
 
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 700;
 
     letter-spacing: 0.24em;
   }
@@ -76,18 +77,18 @@
 
     margin: 0;
 
-    color: #0b1b3d;
+    color: var(--color-text);
 
-    font-size: clamp(3.2rem, 6vw, 6.7rem);
-    font-weight: 800;
+    font-size: clamp(3rem, 5.8vw, 6.4rem);
+    font-weight: 700;
 
-    line-height: 0.96;
+    line-height: 1;
 
-    letter-spacing: -0.055em;
+    letter-spacing: -0.04em;
   }
 
   .purpose-heading span {
-    color: #0b2a5b;
+    color: var(--crimson-ink);
   }
 
 
@@ -100,7 +101,7 @@
 
     border-radius: 100px;
 
-    background: #ef4444;
+    background: var(--color-accent);
   }
 
 
@@ -122,7 +123,7 @@
   .purpose-copy p {
     margin: 0;
 
-    color: #4a5261;
+    color: var(--color-text-soft);
 
     font-size: clamp(1rem, 1.25vw, 1.15rem);
 
@@ -130,7 +131,7 @@
   }
 
   .purpose-copy strong {
-    color: #0b1b3d;
+    color: var(--color-text);
 
     font-weight: 700;
   }
@@ -176,10 +177,10 @@
     opacity: 0.9;
   }
 
-  .doodle--navy { color: #0b1b3d; }
-  .doodle--red { color: #ef4444; }
-  .doodle--yellow { color: #f5b83d; }
-  .doodle--sky { color: #7cc2f2; }
+  .doodle--navy { color: var(--color-text); }
+  .doodle--red { color: var(--color-accent); }
+  .doodle--yellow { color: var(--gold); }
+  .doodle--sky { color: var(--orange); }
 
   .doodle--pencil {
     top: 0%;
@@ -291,10 +292,11 @@
   .purpose-note {
     position: absolute;
 
-    font-family: 'Caveat', 'Segoe Script', cursive;
-    font-weight: 600;
+    font-family: var(--font-note);
+  font-style: italic;
+    font-weight: 700;
 
-    font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+    font-size: clamp(0.96rem, 1.55vw, 1.22rem);
 
     white-space: nowrap;
   }
@@ -303,7 +305,7 @@
     top: 6%;
     left: 6%;
 
-    color: #0b1b3d;
+    color: var(--color-text);
 
     transform: rotate(-6deg);
   }
@@ -312,7 +314,7 @@
     bottom: 40%;
     right: 8%;
 
-    color: #ef4444;
+    color: var(--color-accent);
 
     transform: rotate(4deg);
   }
@@ -342,9 +344,9 @@
     border-radius: 22px;
     overflow: hidden;
 
-    background: #eef0f4;
+    background: var(--color-line);
 
-    box-shadow: 0 18px 50px rgba(11, 27, 61, 0.1);
+    box-shadow: 0 18px 50px rgb(var(--rgb-ink) / 0.1);
   }
 
   .purpose-photo img {
@@ -411,10 +413,10 @@
 
     background: linear-gradient(
       180deg,
-      #ffffff 0%,
-      #f3f7ff 40%,
-      #f4f0ff 70%,
-      #ffffff 100%
+      var(--white) 0%,
+      var(--neutral-wash) 40%,
+      var(--crimson-wash) 70%,
+      var(--white) 100%
     );
   }
 
@@ -427,7 +429,7 @@
 
     border-radius: 40% 40% 0 0 / 100% 100% 0 0;
 
-    box-shadow: 0 -10px 35px rgba(11, 27, 61, 0.05);
+    box-shadow: 0 -10px 35px rgb(var(--rgb-ink) / 0.05);
   }
 
   .cloud-lobe {
@@ -483,22 +485,22 @@
     width: 1px;
     height: 75px;
 
-    background: rgba(11, 27, 61, 0.12);
+    background: rgb(var(--rgb-ink) / 0.12);
   }
 
 
   /* NUMBER */
 
   .purpose-stat__number {
-    color: #0b1b3d;
+    color: var(--color-text);
 
     font-size: clamp(2.8rem, 4.7vw, 5.5rem);
 
-    font-weight: 800;
+    font-weight: 700;
 
     line-height: 1;
 
-    letter-spacing: -0.055em;
+    letter-spacing: -0.045em;
   }
 
 
@@ -507,10 +509,10 @@
   .purpose-stat__label {
     margin-top: 12px;
 
-    color: #ef4444;
+    color: var(--color-accent);
 
     font-size: 0.7rem;
-    font-weight: 800;
+    font-weight: 700;
 
     letter-spacing: 0.2em;
   }
@@ -582,7 +584,7 @@
   .curiosity-doodle--star {
     top: 14%;
     left: 42%;
-    color: #f5b83d;
+    color: var(--gold);
     font-size: clamp(30px, 3vw, 48px);
     transform: rotate(12deg);
   }
@@ -590,19 +592,21 @@
   .curiosity-doodle--math {
     bottom: 25%;
     left: 25%;
-    color: #7cc2f2;
-    font-family: 'Caveat', cursive;
-    font-size: clamp(20px, 2vw, 30px);
-    font-weight: 600;
+    color: var(--orange);
+    font-family: var(--font-note);
+  font-style: italic;
+    font-size: clamp(14.8px, 1.48vw, 22.2px);
+    font-weight: 700;
     transform: rotate(-8deg);
   }
   
   .curiosity-doodle--abc {
     top: 20%;
     right: 28%;
-    color: #ef4444;
-    font-family: 'Caveat', cursive;
-    font-size: clamp(20px, 2vw, 30px);
+    color: var(--color-accent);
+    font-family: var(--font-note);
+  font-style: italic;
+    font-size: clamp(14.8px, 1.48vw, 22.2px);
     font-weight: 700;
     transform: rotate(8deg);
   }
@@ -610,10 +614,11 @@
   .curiosity-doodle--idea {
     bottom: 18%;
     left: 48%;
-    color: #0b1b3d;
-    font-family: 'Caveat', cursive;
-    font-size: clamp(22px, 2.2vw, 34px);
-    font-weight: 600;
+    color: var(--color-text);
+    font-family: var(--font-note);
+  font-style: italic;
+    font-size: clamp(16.28px, 1.63vw, 25.16px);
+    font-weight: 700;
     transform: rotate(-5deg);
   }
 .curiosity-doodles {
@@ -643,7 +648,7 @@
 
   width: clamp(38px, 4vw, 65px);
 
-  color: #f5b83d;
+  color: var(--gold);
 
   transform: rotate(-8deg);
 }
@@ -657,7 +662,7 @@
 
   width: clamp(45px, 5vw, 75px);
 
-  color: #7cc2f2;
+  color: var(--orange);
 
   transform: rotate(10deg);
 }
@@ -671,7 +676,7 @@
 
   width: clamp(22px, 2.5vw, 36px);
 
-  color: #ef4444;
+  color: var(--color-accent);
 
   transform: rotate(8deg);
 }
@@ -685,7 +690,7 @@
 
   width: clamp(18px, 2vw, 30px);
 
-  color: #7cc2f2;
+  color: var(--orange);
 
   transform: rotate(-12deg);
 }
@@ -699,7 +704,7 @@
 
   width: clamp(55px, 6vw, 90px);
 
-  color: #0b1b3d;
+  color: var(--color-text);
 
   transform: rotate(-10deg);
 }
@@ -713,7 +718,7 @@
 
   width: clamp(70px, 7vw, 110px);
 
-  color: #f5b83d;
+  color: var(--gold);
 
   transform: rotate(-5deg);
 }
@@ -755,9 +760,9 @@
     }
 
     .purpose-heading {
-      font-size: clamp(2.7rem, 13vw, 4rem);
+      font-size: clamp(2.4rem, 11.6vw, 4rem);
 
-      line-height: 1;
+      line-height: 1.03;
     }
 
     .purpose-heading br {

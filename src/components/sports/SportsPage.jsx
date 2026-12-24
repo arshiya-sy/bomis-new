@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import AdmissionsModal from '../AdmissionsModal.jsx'
-import { NAV_ITEMS } from '../HeroUI.jsx'
+import { LOGO_SRC, NAV_ITEMS } from '../HeroUI.jsx'
 import SportIcon from './SportIcon.jsx'
 import SportsGallery from './SportsGallery.jsx'
 import { SPORTS, SPORT_BY_ID } from './sportsData.js'
@@ -18,7 +18,6 @@ import './SportsPage.css'
 const PAGE_TITLE = 'Sports | The Playverse | Birla Open Minds International School KR Puram'
 const PAGE_DESCRIPTION =
   'Step into the Playverse at BOMIS KR Puram: swimming in an indoor semi-Olympic-size pool, football, basketball, cricket, pickleball, indoor badminton and skating.'
-const LOGO_SRC = '/images/bomis-logo.png'
 const ANNOUNCEMENT = 'ADMISSIONS OPEN FOR 2027–2028 SESSION'
 const MARQUEE_REPEATS = 10
 const DESKTOP = '(min-width: 900px)'
@@ -96,8 +95,7 @@ function SportsHeader() {
       </div>
       <div className="about-nav">
         <a className="about-brand" href="/" aria-label="Birla Open Minds International School — home">
-          <img className="about-brand__logo" src={LOGO_SRC} alt="" width="56" height="56" />
-          <span className="about-brand__name">BIRLA OPEN MINDS</span>
+          <img className="about-brand__logo" src={LOGO_SRC} alt="" width="440" height="426" />
         </a>
         <button
           type="button"
@@ -492,7 +490,7 @@ export default function SportsPage() {
               LITTLE PLAYERS. <span>BIG DREAMS.</span>
             </h2>
             <p className="pv-ending__copy">Seven sports. One extraordinary playground. Endless opportunities to discover what moves you.</p>
-            <button type="button" className="pv-btn pv-btn--yellow pv-btn--lg" onClick={() => setAdmissionsOpen(true)}>
+            <button type="button" className="pv-btn pv-btn--primary pv-btn--lg" onClick={() => setAdmissionsOpen(true)}>
               BEGIN YOUR BOMIS JOURNEY →
             </button>
           </div>

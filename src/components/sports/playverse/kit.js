@@ -4,14 +4,17 @@
 // ─────────────────────────────────────────────────────────────
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { brand } from '../../../styles/brand.js'
 
+// Brand colours come from src/styles/theme.css; the rest is natural scenery.
 export const PALETTE = {
-  navy: '#0b1b3d',
-  navy2: '#0b2a5b',
-  red: '#ef4444',
-  yellow: '#f5c343',
-  sky: '#7cc2f2',
-  paper: '#fafaf8',
+  ink: brand('neutral-ink'),
+  burgundy: brand('crimson-ink'),
+  crimson: brand('crimson'),
+  crimsonDeep: brand('crimson-deep'),
+  gold: brand('gold'),
+  orange: brand('orange'),
+  paper: brand('neutral-wash'),
   cream: '#f4ead6',
   path: '#f7eedb',
   curb: '#e8d8b6',

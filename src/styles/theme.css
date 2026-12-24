@@ -1,0 +1,98 @@
+/* ─────────────────────────────────────────────────────────────
+   BOMIS BRAND THEME: the single source of truth for colour + type.
+   Values come from the BOMIS Brand Guidelines (Dec 2026), pages 11–12.
+
+   1. Palette tokens   the five brand families, exactly as specified
+   2. Role tokens      what a colour is FOR; components use these
+   3. Channel tokens   for transparency: rgb(var(--rgb-ink) / 0.2)
+
+   JavaScript that needs real colour values (the 3D Playverse) reads these
+   same tokens through src/styles/brand.js.
+
+   Balance: ~80% neutral, ~15% crimson, ~5% orange/gold across the site.
+   Rules: teal is only for confirmations. Never white text on orange; use
+   --on-orange. Orange or gold TEXT on a light background must use the
+   -deep shade. Buttons on burgundy/charcoal need --button-edge.
+   ───────────────────────────────────────────────────────────── */
+
+/* Uses the device's own Arial Black. Archivo Black (open licence, ~10 KB)
+   is downloaded ONLY when no local copy exists, e.g. on phones. */
+@font-face {
+  font-family: 'BOMIS Display';
+  src:
+    local('Arial Black'),
+    local('Arial-Black'),
+    url('/fonts/archivo-black-latin.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* 1. Palette */
+  --crimson-wash: #fff1f0;
+  --crimson-tint: #f6cdcb;
+  --crimson: #a82023;
+  --crimson-deep: #841a20;
+  --crimson-ink: #57131a;
+
+  --orange-wash: #fff2ea;
+  --orange-tint: #ffd4b8;
+  --orange: #ed5a22;
+  --orange-deep: #b43d0d;
+  --orange-ink: #792904;
+
+  --gold-wash: #fff8df;
+  --gold-tint: #ffe8ab;
+  --gold: #f5a623;
+  --gold-deep: #945b00;
+  --gold-ink: #593800;
+
+  --teal-wash: #e7f7f4;
+  --teal-tint: #b8e5df;
+  --teal: #08776e;
+  --teal-deep: #085d58;
+  --teal-ink: #083d39;
+
+  --neutral-wash: #faf9f7;
+  --neutral-tint: #e6e3e0;
+  --neutral: #686461;
+  --neutral-deep: #464340;
+  --neutral-ink: #292827;
+
+  --white: #ffffff;
+  --on-orange: #171717;
+
+  /* 2. Roles */
+  --color-page: var(--neutral-wash);
+  --color-surface: var(--white);
+  --color-line: var(--neutral-tint);
+  --color-text: var(--neutral-ink);
+  --color-text-soft: var(--neutral-deep);
+  --color-text-mute: var(--neutral);
+  --color-accent: var(--crimson);
+  --color-action: var(--crimson);
+  --color-action-hover: var(--crimson-deep);
+  --color-dark: var(--neutral-ink);
+  --color-dark-warm: var(--crimson-ink);
+  --button-edge: rgb(255 255 255 / 0.6);
+
+  /* 3. Channels */
+  --rgb-ink: 41 40 39;
+  --rgb-page: 250 249 247;
+  --rgb-crimson: 168 32 35;
+  --rgb-burgundy: 87 19 26;
+  --rgb-orange: 237 90 34;
+  --rgb-gold: 245 166 35;
+
+  /* Campus logo size, shared by all three headers. The artwork file is
+     440 × 426 including clear space. */
+  --logo-width: clamp(106px, 9.2vw, 134px);
+  --logo-height: calc(var(--logo-width) * 0.9682);
+
+  /* Type */
+  --font-body: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --font-display: 'BOMIS Display', 'Arial Black', Arial, sans-serif;
+  /* Playful notes: always paired with italic + bold. */
+  --font-note: var(--font-body);
+}

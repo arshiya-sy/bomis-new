@@ -11,7 +11,7 @@ import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { gsap } from 'gsap'
 import { buildWorld, ISLAND } from './world.js'
-import { haloGeometry } from './kit.js'
+import { haloGeometry, PALETTE } from './kit.js'
 
 const DEG = Math.PI / 180
 const UP = new THREE.Vector3(0, 1, 0)
@@ -107,7 +107,7 @@ export function createPlayverse(container, opts = {}) {
       continue
     }
     const hg = haloGeometry(z.w + 0.3, z.d + 0.3, 0.9, 0.42)
-    const halo = new THREE.Mesh(hg, haloMat('#f5c343'))
+    const halo = new THREE.Mesh(hg, haloMat(PALETTE.gold))
     halo.position.set(z.x, 0.075, z.z)
     halo.renderOrder = 1
     scene.add(halo)

@@ -158,10 +158,10 @@ const prefersReducedMotion = () =>
 // Hand-drawn object illustrations (viewBox 0 0 80 80)
 // ─────────────────────────────────────────────────────────────
 
-const INK = '#0b1b3d'
-const RED = '#ef4444'
-const YEL = '#f5c343'
-const SKY = '#7cc2f2'
+const INK = 'var(--neutral-ink)'
+const RED = 'var(--crimson)'
+const YEL = 'var(--gold)'
+const ORG = 'var(--orange)'
 
 function ObjectArt({ id }) {
   const common = {
@@ -180,7 +180,7 @@ function ObjectArt({ id }) {
         <svg {...common}>
           <path d="M31 12 H49" />
           <path d="M33 12 V30 L15 62 C12 68 16 70 21 70 H59 C64 70 68 68 65 62 L47 30 V12" fill="#fff" />
-          <path d="M24 54 C32 50 40 58 48 54 C54 52 58 54 60 56 L65 62 C68 68 64 70 59 70 H21 C16 70 12 68 15 62Z" fill={SKY} strokeWidth="2.4" />
+          <path d="M24 54 C32 50 40 58 48 54 C54 52 58 54 60 56 L65 62 C68 68 64 70 59 70 H21 C16 70 12 68 15 62Z" fill={ORG} strokeWidth="2.4" />
           <circle cx="36" cy="46" r="3.2" fill="#fff" strokeWidth="2" />
           <circle cx="45" cy="38" r="2.4" fill="#fff" strokeWidth="2" />
           <circle cx="42" cy="26" r="1.8" strokeWidth="2" stroke={RED} />
@@ -195,7 +195,7 @@ function ObjectArt({ id }) {
           />
           <circle cx="26" cy="30" r="5" fill={RED} strokeWidth="2" />
           <circle cx="40" cy="24" r="5" fill={YEL} strokeWidth="2" />
-          <circle cx="54" cy="30" r="5" fill={SKY} strokeWidth="2" />
+          <circle cx="54" cy="30" r="5" fill={ORG} strokeWidth="2" />
           <circle cx="23" cy="45" r="4" fill="#fff" strokeWidth="2" />
           <path d="M60 66 L72 46" strokeWidth="3.4" stroke={RED} />
           <path d="M72 46 L75 41" strokeWidth="3.4" />
@@ -215,7 +215,7 @@ function ObjectArt({ id }) {
       return (
         <svg {...common}>
           <path d="M40 28 C32 21 20 21 9 25 V58 C20 54 32 54 40 61Z" fill="#fff" />
-          <path d="M40 28 C48 21 60 21 71 25 V58 C60 54 48 54 40 61Z" fill={SKY} />
+          <path d="M40 28 C48 21 60 21 71 25 V58 C60 54 48 54 40 61Z" fill={ORG} />
           <path d="M40 28 V61" />
           <path d="M16 33 C21 32 26 33 32 36 M16 41 C21 40 26 41 32 44 M16 49 C21 48 26 49 32 52" strokeWidth="1.8" />
           <path d="M40 4 L41.8 9.6 L47.4 11.4 L41.8 13.2 L40 18.8 L38.2 13.2 L32.6 11.4 L38.2 9.6Z" fill={YEL} strokeWidth="1.8" />
@@ -233,7 +233,7 @@ function ObjectArt({ id }) {
           <path d="M29 53 H43 M31 59 H41" />
           <path d="M31 40 L33.5 31 L38 38 L40.5 30" stroke={RED} strokeWidth="2.2" />
           <path d="M36 2 V-1 M11 12 L15 16 M61 12 L57 16 M6 31 H12 M60 31 H66" strokeWidth="2.2" />
-          <path d={gearPath({ cx: 63, cy: 58, ro: 11, ri: 8, n: 7 })} fill={SKY} strokeWidth="2.2" />
+          <path d={gearPath({ cx: 63, cy: 58, ro: 11, ri: 8, n: 7 })} fill={ORG} strokeWidth="2.2" />
           <circle cx="63" cy="58" r="3.2" fill="#fff" strokeWidth="2" />
         </svg>
       )
@@ -243,7 +243,7 @@ function ObjectArt({ id }) {
           <path d="M16 64 C24 52 56 52 64 64Z" fill="#fff" />
           <path d="M40 56 C40 46 40 36 41 26" />
           <path d="M41 36 C30 38 22 32 20 22 C32 20 40 26 41 36Z" fill={YEL} />
-          <path d="M41 30 C50 30 58 24 60 14 C48 14 41 20 41 30Z" fill={SKY} />
+          <path d="M41 30 C50 30 58 24 60 14 C48 14 41 20 41 30Z" fill={ORG} />
           <circle cx="29" cy="60" r="1.6" fill={INK} />
           <circle cx="50" cy="61" r="1.6" fill={INK} />
           <path d="M66 36 C70 40 70 46 66 50" strokeWidth="2" stroke={RED} />
@@ -293,7 +293,7 @@ function Machine({ display, funnelRef, svgRef }) {
 
       {/* gears sit behind the body so the body overlaps them */}
       <g className="cm-gear cm-gear--a">
-        <path d={gearPath(GEAR_A)} fill={SKY} />
+        <path d={gearPath(GEAR_A)} fill={ORG} />
         <circle cx={GEAR_A.cx} cy={GEAR_A.cy} r="14" fill="#fff" />
         <circle cx={GEAR_A.cx} cy={GEAR_A.cy} r="4" fill={INK} />
       </g>
@@ -303,10 +303,10 @@ function Machine({ display, funnelRef, svgRef }) {
         <circle cx={GEAR_B.cx} cy={GEAR_B.cy} r="3.5" fill={INK} />
       </g>
 
-      {/* pipes (outer ink + inner sky tube + moving flow overlay) */}
+      {/* pipes (outer ink + inner orange tube + moving flow overlay) */}
       <g className="cm-pipes">
         <path d="M152 190 C108 190 92 168 92 138 C92 108 118 98 150 98" strokeWidth="15" />
-        <path d="M152 190 C108 190 92 168 92 138 C92 108 118 98 150 98" stroke={SKY} strokeWidth="7" />
+        <path d="M152 190 C108 190 92 168 92 138 C92 108 118 98 150 98" stroke={ORG} strokeWidth="7" />
         <path
           className="cm-flow"
           d="M152 190 C108 190 92 168 92 138 C92 108 118 98 150 98"
@@ -316,7 +316,7 @@ function Machine({ display, funnelRef, svgRef }) {
         />
         <circle cx="156" cy="98" r="11" fill={RED} />
         <path d="M402 214 C440 214 462 200 466 176" strokeWidth="15" />
-        <path d="M402 214 C440 214 462 200 466 176" stroke={SKY} strokeWidth="7" />
+        <path d="M402 214 C440 214 462 200 466 176" stroke={ORG} strokeWidth="7" />
         <path
           className="cm-flow"
           d="M402 214 C440 214 462 200 466 176"
@@ -357,16 +357,16 @@ function Machine({ display, funnelRef, svgRef }) {
 
       {/* display window */}
       <rect x="148" y="214" width="146" height="84" rx="14" fill={INK} />
-      <rect x="156" y="222" width="130" height="68" rx="9" fill="#10244f" stroke="none" />
+      <rect x="156" y="222" width="130" height="68" rx="9" fill="var(--crimson-ink)" stroke="none" />
       <g className="cm-display-flash">
-        <rect x="156" y="222" width="130" height="68" rx="9" fill={SKY} stroke="none" opacity="0" />
+        <rect x="156" y="222" width="130" height="68" rx="9" fill={ORG} stroke="none" opacity="0" />
       </g>
-      <text x="221" y="272" textAnchor="middle" className="cm-display" fill={SKY} stroke="none">
+      <text x="221" y="272" textAnchor="middle" className="cm-display" fill={ORG} stroke="none">
         {display}
       </text>
       <circle className="cm-led cm-led--r" cx="312" cy="226" r="5.5" fill={RED} strokeWidth="2.4" />
       <circle className="cm-led cm-led--y" cx="312" cy="244" r="5.5" fill={YEL} strokeWidth="2.4" />
-      <circle className="cm-led cm-led--s" cx="312" cy="262" r="5.5" fill={SKY} strokeWidth="2.4" />
+      <circle className="cm-led cm-led--s" cx="312" cy="262" r="5.5" fill={ORG} strokeWidth="2.4" />
 
       {/* knob */}
       <g className="cm-knob-ticks" strokeWidth="2.4">
@@ -415,7 +415,7 @@ function Machine({ display, funnelRef, svgRef }) {
             className="cm-spark"
             data-x={x}
             data-y={y}
-            fill={i % 3 === 0 ? RED : i % 3 === 1 ? YEL : SKY}
+            fill={i % 3 === 0 ? RED : i % 3 === 1 ? YEL : ORG}
             d={`M${x} ${y - 11} C${x + 1} ${y - 4} ${x + 2} ${y - 1} ${x + 9} ${y} C${x + 2} ${y + 1} ${x + 1} ${y + 4} ${x} ${y + 11} C${x - 1} ${y + 4} ${x - 2} ${y + 1} ${x - 9} ${y} C${x - 2} ${y - 1} ${x - 1} ${y - 4} ${x} ${y - 11}Z`}
           />
         ))}

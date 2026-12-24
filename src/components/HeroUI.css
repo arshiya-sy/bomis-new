@@ -5,18 +5,15 @@
    ───────────────────────────────────────────────────────────────────────── */
 
 .hero-ui {
-  /* NOTE: the base project defines no brand palette. These are the only
-     colour values used by the hero UI — set them to the BOMIS brand colours
-     here and everything updates. */
-  --bomis-primary: #0b2a5b; /* PLACEHOLDER navy — replace with brand colour */
+  /* The hero keeps its original navy/white look and Inter type. Only the
+     announcement strip follows the brand theme (styles/theme.css). */
+  --bomis-primary: #0b2a5b;
   --hero-text: #ffffff;
   --hero-pad-x: clamp(1.25rem, 5vw, 4.5rem);
 
-  /* HeroUI only ever mounts once the intro has already resolved (App.jsx
-     gates it behind introDone), so it never needs to be pinned to the
-     viewport the way VideoIntro does mid-animation. Absolute here means it
-     occupies the same spot over the video within .hero-shell, but scrolls
-     away with Section 1 instead of permanently covering Section 2. */
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Sits over the video within .hero-shell and scrolls away with it. */
   position: absolute;
   inset: 0;
   z-index: 10;
@@ -34,7 +31,7 @@
   pointer-events: auto;
 }
 
-/* ── Entrance (plays once, when the component mounts after the intro) ── */
+/* ── Entrance (plays once on load, run by HeroVideo) ── */
 .hero-anim {
   opacity: 0;
   visibility: hidden;
@@ -82,7 +79,8 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--bomis-primary);
+  font-family: var(--font-body);
+  background: var(--color-dark-warm);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -107,7 +105,7 @@
   padding-right: 1.5rem;
   white-space: nowrap;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.2em;
   line-height: 1;
 }

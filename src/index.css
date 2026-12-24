@@ -9,12 +9,12 @@ body,
 #root {
   width: 100%;
   height: 100%;
-  background: #ffffff;
+  background: var(--white);
   overflow-x: hidden;
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
