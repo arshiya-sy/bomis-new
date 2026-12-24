@@ -70,6 +70,9 @@ const pictureLoads = (src) =>
 
 // Resolves to a full set of posts whose pictures have loaded, or null.
 async function loadPosts(signal) {
+  // The GitHub Pages preview has no server to ask.
+  if (import.meta.env.MODE === 'github-pages') return null
+
   try {
     const res = await fetch('/api/instagram', { signal })
     const { posts } = res.ok ? await res.json() : {}

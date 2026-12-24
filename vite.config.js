@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { PAGES_MODE, githubPages, pagesBase } from './scripts/github-pages.js'
 
 // Local `npm run dev` / `npm run preview` only: serve POST /api/enquiry with
 // the same code Vercel runs (api/enquiry.js → server/enquiry.js), reading the
@@ -40,6 +41,12 @@ function enquiryApi() {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
-  plugins: [react(), enquiryApi()],
+export default defineConfig(({ mode }) => {
+  // `npm run build:pages` only. Vercel and `npm run build` never take this path.
+  if (mode === PAGES_MODE) {
+    const base = pagesBase()
+    return { base, build: { outDir: 'dist-pages' }, plugins: [githubPages(base), react()] }
+  }
+
+  return { plugins: [react(), enquiryApi()] }
 })

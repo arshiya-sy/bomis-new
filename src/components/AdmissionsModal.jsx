@@ -77,6 +77,13 @@ export default function AdmissionsModal({ isOpen, onClose }) {
     event.preventDefault()
     if (status === 'sending') return
 
+    // The GitHub Pages preview has no server, so the details are not sent anywhere.
+    if (import.meta.env.MODE === 'github-pages') {
+      setStatus('error')
+      setErrorText('This is a preview of our website, so enquiries can’t be sent from here. Please call us on +91 81054 66633.')
+      return
+    }
+
     const key = JSON.stringify(formData)
     if (!submissionRef.current.id || submissionRef.current.key !== key) {
       submissionRef.current = { id: newSubmissionId(), key }
