@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import AdmissionsModal from './AdmissionsModal.jsx'
 import './FinalCTASection.css'
 
@@ -55,34 +55,12 @@ const IconArrow = () => (
 
 export default function FinalCTASection() {
   const [admissionsOpen, setAdmissionsOpen] = useState(false)
-  const inviteRef = useRef(null)
-
-  // One quiet entrance: the photo uncovers and the text settles. Without
-  // JavaScript, or with reduced motion, everything is simply visible.
-  useEffect(() => {
-    const el = inviteRef.current
-    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return undefined
-    el.classList.add('is-waiting')
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        el.classList.remove('is-waiting')
-        observer.disconnect()
-      },
-      { rootMargin: '0px 0px -18% 0px' },
-    )
-    observer.observe(el)
-    return () => {
-      observer.disconnect()
-      el.classList.remove('is-waiting')
-    }
-  }, [])
 
   const openAdmissions = () => setAdmissionsOpen(true)
 
   return (
     <section className="fcta-section" aria-labelledby="fcta-heading">
-      <div className="fcta-invite" ref={inviteRef}>
+      <div className="fcta-invite">
         <div className="fcta-photo">
           <img
             src="/images/admissions/reading-1800.webp"

@@ -31,8 +31,6 @@
   position: relative;
   aspect-ratio: 5 / 4;
   overflow: hidden;
-  transition: clip-path 1.2s var(--ease-out);
-  clip-path: inset(0);
 }
 
 /* Taller than its frame, so the head in the near foreground is mostly cropped. */
@@ -44,17 +42,12 @@
   height: 115%;
   object-fit: cover;
   object-position: 54% 50%;
-  transition: transform 1.6s var(--ease-out);
 }
 
 /* ── Invitation ───────────────────────────────────────────── */
 
 .fcta-text {
   padding: 36px var(--side) 44px;
-}
-
-.fcta-text > * {
-  transition: opacity 0.8s ease, transform 0.9s var(--ease-out);
 }
 
 .fcta-eyebrow {
@@ -205,26 +198,6 @@
   outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
-
-/* ── Entrance ─────────────────────────────────────────────── */
-
-.fcta-invite.is-waiting .fcta-photo {
-  clip-path: inset(0 0 100% 0);
-}
-
-.fcta-invite.is-waiting .fcta-photo img {
-  transform: scale(1.06);
-}
-
-.fcta-invite.is-waiting .fcta-text > * {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.fcta-text > :nth-child(2) { transition-delay: 0.08s; }
-.fcta-text > :nth-child(3) { transition-delay: 0.16s; }
-.fcta-text > :nth-child(4) { transition-delay: 0.24s; }
-.fcta-text > :nth-child(5) { transition-delay: 0.3s; }
 
 /* ── Tablet and desktop: text left, photo to the right edge ─ */
 
