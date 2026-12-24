@@ -179,6 +179,7 @@ export default function InstagramSection() {
         <div className="instagram-track">
           <InstagramGroup items={items} />
           <InstagramGroup items={items} duplicate />
+          <InstagramGroup items={items} duplicate />
         </div>
       </div>
     </section>

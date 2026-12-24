@@ -42,7 +42,7 @@
 .instagram-track {
   display: flex;
   width: max-content;
-  animation: instagram-marquee 35s linear infinite;
+  animation: instagram-marquee 32s linear infinite;
   will-change: transform;
 }
 
@@ -54,24 +54,27 @@
 @media (prefers-reduced-motion: reduce) {
   .instagram-track {
     animation-play-state: paused;
+    padding-left: clamp(78px, 12vw, 220px); /* standing still: clear of the icon */
   }
 }
 
+/* Three identical groups; moving by exactly one makes the loop seamless, and
+   the other two keep very wide screens filled. */
 @keyframes instagram-marquee {
   from {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(calc(-100% / 3), 0, 0);
   }
 }
 
 .instagram-group {
   display: flex;
   flex-shrink: 0;
-  gap: clamp(16px, 1.8vw, 24px);
-  padding-left: clamp(120px, 12vw, 220px);
-  padding-right: clamp(8px, 0.9vw, 12px);
+  --instagram-gap: clamp(16px, 1.8vw, 24px);
+  gap: var(--instagram-gap);
+  padding-right: var(--instagram-gap); /* same space between groups as between photos */
 }
 
 /* Individual photo card — always sharp, clickable, clean by default */
@@ -197,8 +200,7 @@
   }
 
   .instagram-group {
-    padding-left: 20vw;
-    gap: 14px;
+    --instagram-gap: 14px;
   }
 
   .instagram-card {
