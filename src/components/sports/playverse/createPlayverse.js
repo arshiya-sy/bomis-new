@@ -88,6 +88,8 @@ export function createPlayverse(container, opts = {}) {
 
   const world = buildWorld({ aniso: Math.min(8, renderer.capabilities.getMaxAnisotropy()) })
   scene.add(world.root)
+  // sky: false shows the park on a plain background (no clouds or balloon)
+  if (opts.sky === false) world.sky.forEach((o) => (o.visible = false))
   world.update(0.6, 0)
 
   // ── zones: halos + hit map ────────────────────────────────
@@ -396,6 +398,7 @@ export function createPlayverse(container, opts = {}) {
       ...overviewView(),
       duration: 3.2,
       delay: 0.5,
+      paused: !!opts.holdIntro, // startIntro() plays it once the park is on screen
       ease: 'power2.inOut',
       onUpdate: () => (dirty = true),
       onComplete: () => {
@@ -451,6 +454,12 @@ export function createPlayverse(container, opts = {}) {
       tween = gsap.to(view, { ...(selected ? zoneView(selected) : overviewView()), duration: reduced ? 0 : 0.6, ease: 'power2.out', onUpdate: () => (dirty = true) })
     },
     screenOf,
+    startIntro() {
+      if (!introTween?.paused()) return
+      // end on the view that fits the current free area
+      Object.assign(introTween.vars, overviewView())
+      introTween.invalidate().play()
+    },
     skipIntro,
     // pause / resume the render loop (e.g. while the page is covered by a modal)
     setPaused(v) {

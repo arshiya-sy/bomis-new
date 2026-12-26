@@ -17,9 +17,9 @@ export default function HeroVideo() {
   }, [])
 
   useEffect(() => {
-    const ui = rootRef.current.parentElement
-    const all = (sel) =>
-      ui.querySelectorAll(sel.split(',').map((s) => `.hero-ui ${s.trim()}`).join(', '))
+    // The header sits outside the hero (it stays on screen), so look from the page.
+    const page = rootRef.current.closest('.app-root')
+    const all = (sel) => page.querySelectorAll(sel)
 
     const ctx = gsap.context(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -36,7 +36,7 @@ export default function HeroVideo() {
 
       // Nav, heading, CTA: fade + small rise, light stagger.
       gsap.fromTo(
-        all('.hero-nav, .hero-heading, .hero-cta'),
+        all('.site-bar, .hero-heading, .hero-cta'),
         { autoAlpha: 0, y: 10 },
         {
           duration: 0.9,

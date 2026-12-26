@@ -256,7 +256,6 @@ export default function PurposeSection() {
   const photoLeftRef = useRef(null)
   const photoCenterRef = useRef(null)
   const photoRightRef = useRef(null)
-  const cloudsRef = useRef(null)
   const doodleWrapRef = useRef(null)
   const noteWrapRef = useRef(null)
 
@@ -279,7 +278,6 @@ export default function PurposeSection() {
         // gsap.set(photoLeftRef.current, { opacity: 0, y: 40, rotate: -13 })
         // gsap.set(photoCenterRef.current, { opacity: 0, y: 30, scale: 0.94 })
         // gsap.set(photoRightRef.current, { opacity: 0, y: 40, rotate: 13 })
-        gsap.set(cloudsRef.current, { opacity: 0, y: 24 })
         // if (doodles.length) gsap.set(doodles, { opacity: 0, scale: 0.6 })
         if (notes.length) gsap.set(notes, { opacity: 0, y: 8 })
 
@@ -310,7 +308,7 @@ export default function PurposeSection() {
         //   { opacity: 1, y: 0, rotate: 6, duration: 0.7 },
         //   '-=0.55'
         // )
-        tl.to(cloudsRef.current, { opacity: 1, y: 0, duration: 0.8 }, '-=0.3')
+        tl.to({}, { duration: 0.8 }, '-=0.3') // keeps the timing of what follows
         if (doodles.length) {
           tl.to(
             doodles,

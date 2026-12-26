@@ -17,41 +17,39 @@ const ph = (file, small, large, width, height, sport, alt) => ({
 })
 
 // Every photo is the school's own (public/images/sports).
+// Students playing come first; the places they play follow.
 const PHOTOS = [
-  ph('swimming-wide', 960, 1600, 1600, 1067, 'Swimming', 'The indoor, semi-Olympic-size swimming pool at BOMIS KR Puram'),
-  ph('football', 600, 960, 960, 1200, 'Football', 'The artificial-turf football field at BOMIS KR Puram'),
-  ph('cricket', 640, 1200, 1200, 750, 'Cricket', 'The cricket practice nets at BOMIS KR Puram'),
-  ph('swimming-kids', 720, 1280, 1280, 780, 'Swimming', 'Students learning to swim in the school pool'),
-  ph('pickleball', 520, 900, 900, 900, 'Pickleball', 'Pickleball courts at BOMIS KR Puram'),
-  ph('skating', 640, 1100, 1100, 733, 'Skating', 'Students skating on the BOMIS KR Puram sports court'),
-  ph('badminton', 520, 900, 900, 1050, 'Indoor Badminton', 'The indoor badminton courts at BOMIS KR Puram'),
-  ph('court-kids', 720, 1280, 1280, 848, 'Basketball', 'Students playing on the basketball court'),
   ph('football-action', 720, 1280, 1280, 853, 'Football', 'Students playing football on the turf'),
-  ph('basketball', 560, 900, 900, 900, 'Basketball', 'A basketball hoop on the BOMIS KR Puram campus'),
+  ph('swimming-kids', 720, 1280, 1280, 780, 'Swimming', 'Students learning to swim in the school pool'),
+  ph('skating', 640, 1100, 1100, 733, 'Skating', 'Students skating on the BOMIS KR Puram sports court'),
+  ph('court-kids', 720, 1280, 1280, 848, 'Basketball', 'Students playing on the basketball court'),
   ph('swimming-laps', 720, 1280, 1280, 690, 'Swimming', 'A student swimming laps in the school pool'),
+  ph('cricket', 640, 1200, 1200, 750, 'Cricket', 'The cricket practice nets at BOMIS KR Puram'),
   ph('swimming-tall', null, 720, 720, 900, 'Swimming', 'Lanes of the indoor swimming pool'),
+  ph('pickleball', 520, 900, 900, 900, 'Pickleball', 'Pickleball courts at BOMIS KR Puram'),
+  ph('badminton', 520, 900, 900, 1050, 'Indoor Badminton', 'The indoor badminton courts at BOMIS KR Puram'),
+  ph('swimming-wide', 960, 1600, 1600, 1067, 'Swimming', 'The indoor, semi-Olympic-size swimming pool at BOMIS KR Puram'),
+  ph('basketball', 560, 900, 900, 900, 'Basketball', 'A basketball hoop on the BOMIS KR Puram campus'),
+  ph('football', 600, 960, 960, 1200, 'Football', 'The artificial-turf football field at BOMIS KR Puram'),
 ]
 
 // [photo index, tile aspect ratio (width / row height), object-position]
+// Row A: students, close to each photo's own proportions. Row B: the places.
 const ROW_A = [
   [0, 1.5, '50% 50%'],
-  [1, 0.8, '50% 60%'],
-  [2, 1.6, '50% 55%'],
-  [3, 1.55, '50% 50%'],
-  [4, 1.0, '50% 50%'],
-  [5, 1.5, '40% 50%'],
-  [6, 1.0, '50% 50%'],
-  [7, 1.45, '50% 50%'],
+  [1, 1.64, '50% 50%'],
+  [3, 1.5, '50% 50%'],
+  [4, 1.85, '50% 50%'],
+  [2, 1.5, '50% 50%'],
 ]
 const ROW_B = [
-  [8, 1.5, '50% 50%'],
-  [9, 0.85, '45% 50%'],
-  [10, 1.75, '50% 50%'],
-  [6, 1.3, '50% 70%'],
-  [5, 1.0, '30% 50%'],
-  [11, 0.8, '50% 50%'],
-  [2, 1.1, '70% 50%'],
-  [4, 1.45, '50% 60%'],
+  [5, 1.6, '50% 50%'],
+  [6, 0.8, '50% 50%'],
+  [7, 1.2, '50% 60%'],
+  [8, 1, '50% 60%'],
+  [9, 1.5, '50% 50%'],
+  [10, 1, '50% 50%'],
+  [11, 1, '50% 70%'],
 ]
 
 function Row({ tiles, dir, onOpen, ready }) {
@@ -67,7 +65,7 @@ function Row({ tiles, dir, onOpen, ready }) {
             tabIndex={copy ? -1 : 0}
             aria-label={copy ? undefined : `Enlarge photo: ${p.sport}`}
           >
-            {ready && <img src={p.src} srcSet={p.srcSet} sizes="(max-width: 700px) 320px, 640px" alt={copy ? '' : p.alt} width={p.width} height={p.height} decoding="async" style={{ objectPosition: pos }} draggable="false" />}
+            {ready && <img src={p.src} srcSet={p.srcSet} sizes="(max-width: 700px) 360px, 640px" alt={copy ? '' : p.alt} width={p.width} height={p.height} decoding="async" style={{ objectPosition: pos }} draggable="false" />}
             <span className="pvg-tile__tag" aria-hidden="true">
               {p.sport}
             </span>
@@ -142,6 +140,7 @@ function Lightbox({ index, onClose, onStep }) {
 export default function SportsGallery() {
   const [open, setOpen] = useState(null)
   const [ready, setReady] = useState(false)
+  const [paused, setPaused] = useState(false)
   const triggerRef = useRef(null)
   const sectionRef = useRef(null)
 
@@ -180,18 +179,14 @@ export default function SportsGallery() {
     <section className="pvg" aria-labelledby="pvg-title" ref={sectionRef}>
       <div className="pvg-head">
         <h2 className="pvg-title" id="pvg-title">
-          EVERY GAME HAS A <span>STORY.</span>
+          Every game has a story.
         </h2>
-        <p className="pvg-note">
-          Here&rsquo;s where the magic happens!
-          <svg className="pvg-note__arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
-            <path d="M4 8c16 0 30 6 36 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-            <path d="M32 27l8 7 4-10" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </p>
+        <button type="button" className="pvg-pause" onClick={() => setPaused((p) => !p)}>
+          {paused ? 'Play gallery' : 'Pause gallery'}
+        </button>
       </div>
 
-      <div className="pvg-rows">
+      <div className={`pvg-rows${paused ? ' is-paused' : ''}`}>
         <Row tiles={ROW_A} dir="left" onOpen={openPhoto} ready={ready} />
         <Row tiles={ROW_B} dir="right" onOpen={openPhoto} ready={ready} />
       </div>

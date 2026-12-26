@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import AdmissionsModal from './AdmissionsModal.jsx'
 import './FinalCTASection.css'
 
@@ -53,13 +53,78 @@ const IconArrow = () => (
   </svg>
 )
 
+// "Contact Us" in every menu links to /#contact, which is this section.
+// • On the homepage the click scrolls here smoothly.
+// • From another page the homepage opens here.
+// Photos further up load along the way and change the page's height, so the
+// position is kept until the page settles or the visitor takes over. The room
+// for the sticky bar comes from scroll-padding-top on #root.
+const TAKE_OVER = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+
+function useContactLink(ref) {
+  useEffect(() => {
+    const section = ref.current
+    let release = () => {}
+
+    const go = (smooth) => {
+      release()
+      const scroll = (behavior) => section.scrollIntoView({ block: 'start', behavior })
+      scroll(smooth ? 'smooth' : 'instant')
+
+      let last = section.getBoundingClientRect().top
+      let still = 0
+      let moved = false
+      let arrived = !smooth
+      let left = smooth ? 30 : 60 // checks after arriving, ten a second
+      const timer = window.setInterval(() => {
+        if (arrived) {
+          scroll('instant')
+          left -= 1
+          if (left === 0) release()
+          return
+        }
+        // The smooth scroll is over once the section has stopped moving.
+        const top = section.getBoundingClientRect().top
+        moved = moved || top !== last
+        still = top === last ? still + 1 : 0
+        last = top
+        arrived = still >= (moved ? 3 : 12)
+      }, 100)
+      release = () => {
+        window.clearInterval(timer)
+        TAKE_OVER.forEach((name) => window.removeEventListener(name, release))
+      }
+      TAKE_OVER.forEach((name) => window.addEventListener(name, release, { passive: true }))
+    }
+
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      if (!e.target.closest?.('a[href$="#contact"]')) return
+      e.preventDefault()
+      window.history.replaceState(window.history.state, '', '#contact')
+      // Keyboard and screen reader users continue from this section too.
+      section.setAttribute('tabindex', '-1')
+      section.focus({ preventScroll: true })
+      go(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    }
+    document.addEventListener('click', onClick)
+    if (window.location.hash === '#contact') go(false)
+    return () => {
+      document.removeEventListener('click', onClick)
+      release()
+    }
+  }, [ref])
+}
+
 export default function FinalCTASection() {
+  const sectionRef = useRef(null)
+  useContactLink(sectionRef)
   const [admissionsOpen, setAdmissionsOpen] = useState(false)
 
   const openAdmissions = () => setAdmissionsOpen(true)
 
   return (
-    <section className="fcta-section" aria-labelledby="fcta-heading">
+    <section id="contact" ref={sectionRef} className="fcta-section" aria-labelledby="fcta-heading">
       <div className="fcta-invite">
         <div className="fcta-photo">
           <img

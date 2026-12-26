@@ -655,6 +655,7 @@ export function buildWorld(q) {
     root,
     kit,
     zones,
+    sky: [...clouds, balloon],
     update(t, dt) {
       for (const u of updaters) u(t, dt)
     },

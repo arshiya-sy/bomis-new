@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import './CommunitySection.css'
 
-// `video` is the original file. `backup` is the school's own recording of the
-// same parent on Cloudinary, which the browser uses if the original cannot be
-// reached. The thumbnails are stills from those recordings.
+// `video` is the school's own recording on Cloudinary. `backup` is the original
+// upload, which the browser tries only if the recording cannot be reached (its
+// storage has been refusing requests). The thumbnails are stills from the
+// recordings.
 const ORIGINALS = 'https://9rewliac2b6cpcaq.public.blob.vercel-storage.com'
 const RECORDINGS = 'https://res.cloudinary.com/dspezarxg/video/upload/q_auto,w_720'
 
@@ -11,22 +12,22 @@ const testimonials = [
   {
     name: 'Mrs. Vijayashree',
     relation: 'Parent of Charvi 9A',
-    video: `${ORIGINALS}/testimonial-1.mp4`,
-    backup: `${RECORDINGS}/v1786178509/IMG_4743_jax7et.mp4`,
+    video: `${RECORDINGS}/v1786178509/IMG_4743_jax7et.mp4`,
+    backup: `${ORIGINALS}/testimonial-1.mp4`,
     still: 'vijayashree',
   },
   {
     name: 'Mrs. Sanchita',
     relation: 'Parent of Tanishi 8A (Sports Captain)',
-    video: `${ORIGINALS}/testimonial-2.mp4`,
-    backup: `${RECORDINGS}/v1786178478/IMG_4744_mexbsp.mp4`,
+    video: `${RECORDINGS}/v1786178478/IMG_4744_mexbsp.mp4`,
+    backup: `${ORIGINALS}/testimonial-2.mp4`,
     still: 'sanchita',
   },
   {
     name: 'Mrs. Smitasru',
     relation: 'Parent of Kian Raj 5A',
-    video: `${ORIGINALS}/testimonial-3.mp4`,
-    backup: `${RECORDINGS}/v1786178483/IMG_4742_joyter.mp4`,
+    video: `${RECORDINGS}/v1786178483/IMG_4742_joyter.mp4`,
+    backup: `${ORIGINALS}/testimonial-3.mp4`,
     still: 'smitasru',
   },
 ]

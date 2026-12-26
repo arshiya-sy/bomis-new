@@ -218,6 +218,13 @@
     flex: 0 0 32%;
   }
 
+  /* The photo starts below the sticky header (58px), so the face stays in view. */
+  .curiosity-final-image img {
+    height: calc(100% - 56px);
+    margin-top: 56px;
+    object-position: 50% 15%;
+  }
+
   .curiosity-final-content {
     flex: 1 1 auto;
     min-height: 0;

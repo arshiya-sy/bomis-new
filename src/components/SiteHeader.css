@@ -1,0 +1,325 @@
+/* ─────────────────────────────────────────────────────────────
+   SITE HEADER: one bar for Home, About and Sports.
+   Flat burgundy, square corners, no shadows. Type is the brand's Arial.
+───────────────────────────────────────────────────────────── */
+
+:root {
+  --strip-height: 34px;
+  --bar-full: 88px;
+  --bar-compact: 56px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --bar-full: 72px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --strip-height: 30px;
+    --bar-full: 68px;
+  }
+}
+
+/* Links and focused controls stop below the bar instead of under it. */
+#root:has(.site-header) {
+  scroll-padding-top: var(--bar-compact);
+}
+
+/* Above every section (the highest is 30), below pop-ups (1000). */
+.site-header {
+  --bar: var(--bar-full);
+  --ease: 0.35s ease;
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--bar-full);
+  color: var(--white);
+  font-family: var(--font-body);
+  pointer-events: none;
+}
+
+/* Home: no height of its own, starting just under the announcement strip. */
+.site-header--overlay {
+  display: flow-root;
+  height: 0;
+  margin: var(--strip-height) 0 calc(-1 * var(--strip-height));
+}
+
+.site-header.is-compact {
+  --bar: var(--bar-compact);
+}
+
+.site-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--bar);
+  padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+  border-bottom: 1px solid transparent;
+  transition: height var(--ease), background-color var(--ease), border-color var(--ease);
+}
+
+.site-header.is-solid .site-bar {
+  background-color: var(--color-dark-warm);
+  border-bottom-color: rgb(255 255 255 / 0.14);
+  pointer-events: auto;
+}
+
+.site-bar a,
+.site-bar button {
+  pointer-events: auto;
+}
+
+.site-bar :focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+/* ── Logo and school name ─────────────────────────────────── */
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-right: auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-brand__logo {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--white);
+  transition: width var(--ease), height var(--ease);
+}
+
+/* The original logo, shown a little closer so it reads at this size. */
+.site-brand__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.24) translateY(1.4%);
+}
+
+.site-header.is-compact .site-brand__logo {
+  width: 42px;
+  height: 42px;
+}
+
+.site-brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.site-brand__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.site-brand__sub {
+  font-size: 0.78125rem;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.84);
+}
+
+/* ── Links ────────────────────────────────────────────────── */
+
+.site-menu ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 2.7vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu__link {
+  display: block;
+  padding: 10px 0;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+/* The line under a link: gold for this page, white on hover. */
+.site-menu__link span {
+  padding-bottom: 6px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s ease;
+}
+
+.site-menu__link:hover span,
+.site-menu__link:focus-visible span {
+  background-size: 100% 1px;
+}
+
+.site-menu__link[aria-current='page'] span {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 100% 2px;
+}
+
+/* ── Admissions ───────────────────────────────────────────── */
+
+.site-cta {
+  height: 42px;
+  padding: 0 22px;
+  border: 1px solid var(--white);
+  border-radius: 0;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: height var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.site-cta--bar {
+  margin-left: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.site-header.is-solid .site-cta,
+.site-cta:hover {
+  background: var(--white);
+  color: var(--color-dark-warm);
+}
+
+.site-header.is-solid .site-cta:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+.site-header.is-compact .site-cta--bar {
+  height: 38px;
+}
+
+.site-cta--menu,
+.site-burger {
+  display: none;
+}
+
+/* Over the video only: just enough to keep thin white text readable. */
+.site-header--overlay:not(.is-solid) .site-brand__text,
+.site-header--overlay:not(.is-solid) .site-menu__link {
+  text-shadow: 0 0 8px rgb(0 0 0 / 0.35);
+}
+
+/* ── Tablets and phones: menu button ──────────────────────── */
+
+@media (max-width: 900px) {
+  .site-brand__logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .site-burger {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: 0 -11px 0 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .site-burger span {
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    top: 21px;
+    height: 2px;
+    background: var(--white);
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+  .site-burger span:nth-child(1) { transform: translateY(-7px); }
+  .site-burger span:nth-child(3) { transform: translateY(7px); }
+
+  .is-open .site-burger span:nth-child(1) { transform: rotate(45deg); }
+  .is-open .site-burger span:nth-child(2) { opacity: 0; }
+  .is-open .site-burger span:nth-child(3) { transform: rotate(-45deg); }
+
+  .site-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--bar));
+    overflow-y: auto;
+    padding: 6px clamp(1.25rem, 5vw, 4.5rem) 24px;
+    background: var(--color-dark-warm);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  }
+
+  .is-open .site-menu {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .site-menu ul {
+    display: block;
+  }
+
+  .site-menu li {
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+
+  .site-menu__link {
+    padding: 17px 0;
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-brand {
+    gap: 11px;
+  }
+
+  .site-brand__logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .site-brand__name {
+    font-size: 1.0625rem;
+  }
+
+  .site-brand__sub {
+    font-size: 0.75rem;
+  }
+
+  .site-cta--bar {
+    display: none;
+  }
+
+  .site-cta--menu {
+    display: block;
+    width: 100%;
+    height: 50px;
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header * {
+    transition: none !important;
+  }
+}

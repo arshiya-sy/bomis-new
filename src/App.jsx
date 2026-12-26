@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import HeroVideo from './components/HeroVideo.jsx'
 import HeroUI from './components/HeroUI.jsx'
+import SiteHeader from './components/SiteHeader.jsx'
 import PurposeSection from './components/PurposeSection.jsx'
 import NEPSection from './components/NEPSection.jsx'
 import DayAtBomis from './components/DayAtBomis.jsx'
@@ -43,6 +44,7 @@ function App() {
 
   return (
     <div className="app-root">
+      <SiteHeader current="/" overlay />
       <div className="hero-shell">
         <HeroVideo />
         <HeroUI />

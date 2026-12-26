@@ -56,7 +56,7 @@ function LearningJourney() {
   const [open, setOpen] = useState(-1)
 
   return (
-    <section className="journey-section" aria-labelledby="journey-heading">
+    <section id="academics" className="journey-section" aria-labelledby="journey-heading">
       <header className="journey-header">
         <span className="journey-eyebrow">K1 TO GRADE 10</span>
         <h2 className="journey-heading" id="journey-heading">The Learning Journey</h2>

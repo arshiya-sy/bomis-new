@@ -41,8 +41,9 @@ export function githubPages(base) {
         .replace(new RegExp(`(["'\`]|, )/(?=(?:${FOLDERS})/)`, 'g'), `$1${base}`)
         // '/about' and '/sports', both as links and where App.jsx reads the route
         .replace(new RegExp(`(["'\`])/(${PAGES.join('|')})\\1`, 'g'), `$1${base}$2$1`)
-        // links to the homepage
-        .replace(/(href(?:=|: ))(["'])\/\2/g, `$1$2${base}$2`)
+        // links to the homepage, or to a section of it ('/#contact'), and the
+        // header's current="/" that marks the active page
+        .replace(/((?:href|current)(?:=|: ))(["'])\/(#[\w-]+)?\2/g, `$1$2${base}$3$2`)
       return out === code ? null : { code: out, map: null }
     },
 
